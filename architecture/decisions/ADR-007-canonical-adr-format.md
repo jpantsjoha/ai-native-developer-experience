@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted — 2026-11-30. Decision owner: JP (`@jpantsjoha`), accepted on 2026-11-30.
+Accepted — 2026-11-30. Decision owner: JP (`@jpantsjoha`).
 
 ## Context
 

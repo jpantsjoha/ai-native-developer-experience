@@ -135,6 +135,28 @@ class RecordsGuardTests(unittest.TestCase):
         git(self.repo, "add", "app.py")
         self.assertEqual(fire(self.script, "", "--staged", cwd=self.repo).returncode, 0)
 
+    def test_case_insensitive_protected_paths_are_denied(self) -> None:
+        for rel in ("docs/status.md", "DOCS/STATUS.MD", "changelog.md"):
+            with self.subTest(edit=rel):
+                self.assertEqual(decision(fire(self.script, self.edit(rel))), "deny")
+        for cmd in ("echo x >> docs/status.md", "echo x >> DOCS/STATUS.MD",
+                    "echo x >> changelog.md"):
+            with self.subTest(bash=cmd):
+                payload = {"tool_name": "Bash", "cwd": str(self.repo),
+                           "tool_input": {"command": cmd}}
+                self.assertEqual(decision(fire(self.script, payload)), "deny")
+        # Mixed-case parent directory component still resolves to the protected relative path.
+        upper_parent = {"tool_name": "Edit", "cwd": str(self.repo),
+                        "tool_input": {"file_path": str(self.repo).upper() + "/docs/status.md"}}
+        self.assertEqual(decision(fire(self.script, upper_parent)), "deny")
+        # Fallback text heuristic (without bashwrites.py) also matches case-insensitively.
+        with tempfile.TemporaryDirectory() as isolated:
+            standalone = Path(isolated) / "records-guard.py"
+            shutil.copy2(self.script, standalone)
+            payload = {"tool_name": "Bash", "cwd": str(self.repo),
+                       "tool_input": {"command": "echo x >> docs/status.md"}}
+            self.assertEqual(decision(fire(standalone, payload)), "deny")
+
 
 class UiContextTests(unittest.TestCase):
     def setUp(self) -> None:

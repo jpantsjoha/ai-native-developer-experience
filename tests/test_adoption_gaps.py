@@ -38,7 +38,8 @@ class GitCase(unittest.TestCase):
         self.global_config = self.base / "gitconfig-global"
         self.global_config.write_text("[user]\n\temail = t@example.test\n\tname = t\n")
         self.env = {**os.environ, "GIT_CONFIG_GLOBAL": str(self.global_config),
-                    "GIT_CONFIG_NOSYSTEM": "1", "HOME": str(self.base / "home")}
+                    "GIT_CONFIG_NOSYSTEM": "1", "HOME": str(self.base / "home"),
+                    "PYTHONDONTWRITEBYTECODE": "1"}
         (self.base / "home").mkdir()
 
     def tearDown(self) -> None:

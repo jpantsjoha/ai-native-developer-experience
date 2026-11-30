@@ -115,6 +115,56 @@ class MigrateTests(unittest.TestCase):
             self.assertEqual((root / "HITL/OPERATOR/Master-TODO.md").read_text(), q)
             self.assertEqual(src.read_bytes(), before)
 
+    def test_migrate_refuses_unignored_target_in_git_repo(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            src = root / "status.md"
+            src.write_text(self.SRC)
+            dry = run("migrate", "--root", str(root), "--source", str(src))
+            self.assertEqual(dry.returncode, 0)
+            self.assertIn("WARNING:", dry.stderr)
+            self.assertFalse((root / "HITL/OPERATOR").exists())
+            r = run("migrate", "--root", str(root), "--source", str(src), "--yes",
+                    "--today", "2026-11-26")
+            self.assertEqual(r.returncode, 1)
+            self.assertIn("not git-ignored", r.stderr)
+            self.assertFalse((root / "HITL/OPERATOR").exists())
+
+    def test_migrate_refuses_tracked_target_in_git_repo(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = make_repo(Path(d))
+            q = root / "HITL/OPERATOR/Master-TODO.md"
+            q.write_text(HEAD)
+            subprocess.run(["git", "-C", str(root), "add", "-f", str(q)], check=True)
+            src = root / "status.md"
+            src.write_text(self.SRC)
+            r = run("migrate", "--root", str(root), "--source", str(src), "--yes",
+                    "--today", "2026-11-26")
+            self.assertEqual(r.returncode, 1)
+            self.assertIn("tracked by git", r.stderr)
+            self.assertEqual(q.read_text(), HEAD)
+
+    def test_migrate_creates_dir_when_ignored_and_works_outside_git(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            (root / ".gitignore").write_text("/HITL/OPERATOR/*\n!/HITL/OPERATOR/README.md\n")
+            src = root / "status.md"
+            src.write_text(self.SRC)
+            r = run("migrate", "--root", str(root), "--source", str(src), "--yes",
+                    "--today", "2026-11-26")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertTrue((root / "HITL/OPERATOR/Master-TODO.md").is_file())
+        with tempfile.TemporaryDirectory() as d:
+            bare = Path(d)
+            src = bare / "status.md"
+            src.write_text(self.SRC)
+            r = run("migrate", "--root", str(bare), "--source", str(src), "--yes",
+                    "--today", "2026-11-26")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertTrue((bare / "HITL/OPERATOR/Master-TODO.md").is_file())
+
 
 class RepoTests(unittest.TestCase):
     def test_this_repo_ignores_queue_and_commits_readme(self):

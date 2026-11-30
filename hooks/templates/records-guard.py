@@ -132,9 +132,10 @@ def on_records_branch(branch: str | None, patterns: list[str]) -> bool:
 
 def is_protected(path: str, cwd: str, protected: list[str]) -> bool:
     absolute = path if os.path.isabs(path) else os.path.join(cwd, path)
-    rel = os.path.relpath(os.path.realpath(absolute), os.path.realpath(cwd))
+    rel = os.path.relpath(os.path.realpath(absolute).casefold(),
+                          os.path.realpath(cwd).casefold())
     rel = rel.replace(os.sep, "/")
-    return any(rel == p or fnmatch.fnmatch(rel, p) for p in protected)
+    return any(rel == p.casefold() or fnmatch.fnmatchcase(rel, p.casefold()) for p in protected)
 
 
 NOISE_REDIRECTS = re.compile(r"(?:&>|\d*>>?)\s*/dev/(?:null|stderr|stdout)|\d*>&\d+")
@@ -142,8 +143,9 @@ NOISE_REDIRECTS = re.compile(r"(?:&>|\d*>>?)\s*/dev/(?:null|stderr|stdout)|\d*>&
 
 def command_writes_protected(command: str, protected: list[str]) -> str | None:
     command_for_hints = NOISE_REDIRECTS.sub(" ", command)
+    lowered = command.casefold()
     for target in protected:
-        if target in command and WRITE_HINTS.search(command_for_hints):
+        if target.casefold() in lowered and WRITE_HINTS.search(command_for_hints):
             return target
     return None
 

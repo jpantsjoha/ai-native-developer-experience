@@ -21,15 +21,12 @@ owns publication state; a version in a manifest alone is not publication. See th
 
 ## Merged, not yet released
 
-Nothing: all merged changes are included in `v0.8.0` above.
+No product changes; records-only updates since `v0.8.0`.
 
 ## Active policy and recent decisions
 
-- **Control-scope freeze (30 November 2026):** Policy owned by
-  [ROADMAP](ROADMAP.md) — net-new defensive and code-quality controls are frozen while
-  **Milestone 3** (including its exempt first deliverable, the reserved `OUT-001` outcome
-  schema and `validate_delivery.py` check, plus a bounded delivery-value trial) takes
-  priority for `v0.9.0`; surgical defect fixes to shipped `v0.8.0` controls remain allowed.
+- **Control-scope freeze (30 November 2026):** Policy, exemptions and exit rule are owned
+  by [ROADMAP](ROADMAP.md) (Milestone 3 is the active priority for `v0.9.0`).
 - **[ADR-007](../architecture/decisions/ADR-007-canonical-adr-format.md) accepted
   (30 November 2026):** JP ratified the canonical ADR format and Python 3.9+ local floor
   decision (shipped in `v0.7.1`,
@@ -40,12 +37,14 @@ Nothing: all merged changes are included in `v0.8.0` above.
 - **Design harness and `v0.8.0` defect fixes:** `design-steward`, `literal_ratchet.py`,
   hook templates and existing-repo adoption flags landed in
   [v0.8.0](https://github.com/jpantsjoha/ai-native-developer-experience/releases/tag/v0.8.0)
-  (first adopter: DevDash). Immediate exempt bug-fix slice (next PR, ordered by severity):
+  (first adopter: DevDash). Immediate exempt bug-fix slice (next PR, ordered by severity;
+  `CHANGELOG.md` `0.8.0` stays immutable post-tag and fixes will be recorded when shipped):
   - **High —** [issue #53](https://github.com/jpantsjoha/ai-native-developer-experience/issues/53)
     (control-bypass defect: `records-guard.py` case-insensitive path matching on macOS),
   - **High —** [issue #54](https://github.com/jpantsjoha/ai-native-developer-experience/issues/54)
     (uncommitted-queue defect: `hitl_queue.py migrate` must verify `git check-ignore`
-    before writing),
+    before writing; until patched, run `git check-ignore HITL/OPERATOR/Master-TODO.md`
+    before `--yes`),
   - **Medium —** [issue #55](https://github.com/jpantsjoha/ai-native-developer-experience/issues/55)
     (macOS test portability: `tests/test_adoption_gaps.py` disposable temp-`HOME`
     `Library/` false failure; does not touch host `~/.claude`).

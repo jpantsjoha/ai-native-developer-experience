@@ -4,7 +4,9 @@
 validate: checks every queue file under HITL/OPERATOR/ and skips cleanly (exit 0)
           when none exists, as on a fresh clone or in CI.
 migrate:  copies open items from a named source file into the queue. Without --yes
-          it only lists what it would copy. It never edits the source file.
+          it only lists what it would copy. It never edits the source file. Inside a
+          git repository, --yes refuses to write unless the target path is git-ignored
+          and untracked.
 """
 
 from __future__ import annotations
@@ -95,7 +97,10 @@ def check_table(text: str, label: str) -> list[str]:
 
 
 def git(root: Path, *args: str) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
+    try:
+        return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
+    except FileNotFoundError:
+        return subprocess.CompletedProcess(["git", *args], 127, "", "git not found")
 
 
 def _git_queue_errors(root: Path, rel: str, in_git: bool | None = None) -> list[str]:
@@ -105,9 +110,15 @@ def _git_queue_errors(root: Path, rel: str, in_git: bool | None = None) -> list[
         return []
     errors: list[str] = []
     if git(root, "ls-files", "--error-unmatch", rel).returncode == 0:
-        errors.append(f"{rel}: is tracked by git; queue files must never be committed")
+        errors.append(
+            f"{rel}: is tracked by git; queue files must never be committed "
+            f"(run: git rm --cached {rel})"
+        )
     if git(root, "check-ignore", "-q", rel).returncode != 0:
-        errors.append(f"{rel}: is not git-ignored")
+        errors.append(
+            f"{rel}: is not git-ignored "
+            f"(add /{QUEUE_DIR.as_posix()}/* to .gitignore)"
+        )
     return errors
 
 
@@ -200,7 +211,7 @@ def migrate(root: Path, source: Path, queue: str, role: str, yes: bool, today: s
     if git_errs:
         for err in git_errs:
             print(f"ERROR: {err}", file=sys.stderr)
-        print(f"ERROR: refusing to write {rel}; add /{QUEUE_DIR.as_posix()}/* to .gitignore first",
+        print(f"ERROR: refusing to write {rel}; resolve the git errors above first",
               file=sys.stderr)
         return 1
     target.parent.mkdir(parents=True, exist_ok=True)

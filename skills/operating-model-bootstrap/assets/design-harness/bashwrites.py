@@ -188,12 +188,12 @@ def _group(g: list[str], body: str, cwd: str, env: dict[str, str], found: list[s
     if not g:
         return cwd
     # wrappers that hand the real command on
-    while g and os.path.basename(g[0]) in {"sudo", "env", "command", "exec", "nohup", "time", "xargs", "nice"}:
-        g = [t for t in g[1:] if not t.startswith("-") or t == "-"] if os.path.basename(g[0]) != "env" else \
+    while g and os.path.basename(g[0]).lower() in {"sudo", "env", "command", "exec", "nohup", "time", "xargs", "nice"}:
+        g = [t for t in g[1:] if not t.startswith("-") or t == "-"] if os.path.basename(g[0]).lower() != "env" else \
             [t for t in g[1:] if not t.startswith("-") and not ASSIGN.match(t)]
     if not g:
         return cwd
-    cmd = os.path.basename(g[0])
+    cmd = os.path.basename(g[0]).lower()
     args = g[1:]
     if cmd in ("cd", "pushd"):
         if args:

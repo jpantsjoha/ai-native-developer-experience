@@ -25,6 +25,9 @@ that path; config and branch come from that checkout. A path in no git checkout 
 Config (optional) `.devex/records-guard.json`:
   {"protected": ["docs/ROADMAP.md", "docs/STATUS.md", "CHANGELOG.md"],
    "branch_patterns": ["records/*", "records-*"]}
+Protected paths are matched case-insensitively and NFC-normalised on all platforms so
+case- or Unicode-insensitive filesystems (APFS, NTFS, host bind mounts) cannot bypass
+the guard via differently cased paths or command names.
 Bash writes are resolved statically: `cd`, `git -C`, globs, variables, `bash -c` and
 interpreter one-liners are followed (see bashwrites.py); if that module is absent the old
 text heuristic (a protected name plus a write indicator) is the only check, and it is
@@ -42,6 +45,7 @@ import os
 import re
 import subprocess
 import sys
+import unicodedata
 
 DEFAULT_PROTECTED = ["ROADMAP.md", "STATUS.md", "CHANGELOG.md",
                      "docs/ROADMAP.md", "docs/STATUS.md"]
@@ -49,7 +53,8 @@ DEFAULT_BRANCHES = ["records/*", "records-*"]
 EDIT_TOOLS = {"Edit", "Write", "MultiEdit", "NotebookEdit"}
 WRITE_HINTS = re.compile(
     r"(>>?|\btee\b|\bsed\s+(?:-[a-zA-Z]*i|--in-place)|\bperl\s+-[a-zA-Z]*i|\bmv\b|\bcp\b"
-    r"|\brm\b|\btruncate\b|\bdd\b|\bpython[0-9.]*\b.*\bwrite|\bgit\s+(?:checkout|restore)\b)"
+    r"|\brm\b|\btruncate\b|\bdd\b|\bpython[0-9.]*\b.*\bwrite|\bgit\s+(?:checkout|restore)\b)",
+    re.IGNORECASE,
 )
 
 
@@ -130,12 +135,17 @@ def on_records_branch(branch: str | None, patterns: list[str]) -> bool:
     return branch is not None and any(fnmatch.fnmatch(branch, p) for p in patterns)
 
 
+def _norm_path(text: str) -> str:
+    """Case-fold and NFC-normalise so case/Unicode-insensitive filesystems (APFS/NTFS) cannot bypass."""
+    return unicodedata.normalize("NFC", text).casefold()
+
+
 def is_protected(path: str, cwd: str, protected: list[str]) -> bool:
     absolute = path if os.path.isabs(path) else os.path.join(cwd, path)
-    rel = os.path.relpath(os.path.realpath(absolute).casefold(),
-                          os.path.realpath(cwd).casefold())
+    rel = os.path.relpath(_norm_path(os.path.realpath(absolute)),
+                          _norm_path(os.path.realpath(cwd)))
     rel = rel.replace(os.sep, "/")
-    return any(rel == p.casefold() or fnmatch.fnmatchcase(rel, p.casefold()) for p in protected)
+    return any(rel == _norm_path(p) or fnmatch.fnmatchcase(rel, _norm_path(p)) for p in protected)
 
 
 NOISE_REDIRECTS = re.compile(r"(?:&>|\d*>>?)\s*/dev/(?:null|stderr|stdout)|\d*>&\d+")
@@ -143,9 +153,9 @@ NOISE_REDIRECTS = re.compile(r"(?:&>|\d*>>?)\s*/dev/(?:null|stderr|stdout)|\d*>&
 
 def command_writes_protected(command: str, protected: list[str]) -> str | None:
     command_for_hints = NOISE_REDIRECTS.sub(" ", command)
-    lowered = command.casefold()
+    normalised = _norm_path(command)
     for target in protected:
-        if target.casefold() in lowered and WRITE_HINTS.search(command_for_hints):
+        if _norm_path(target) in normalised and WRITE_HINTS.search(command_for_hints):
             return target
     return None
 

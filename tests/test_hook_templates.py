@@ -140,7 +140,10 @@ class RecordsGuardTests(unittest.TestCase):
             with self.subTest(edit=rel):
                 self.assertEqual(decision(fire(self.script, self.edit(rel))), "deny")
         for cmd in ("echo x >> docs/status.md", "echo x >> DOCS/STATUS.MD",
-                    "echo x >> changelog.md"):
+                    "echo x >> changelog.md", "CP app.py DOCS/STATUS.MD",
+                    "/BIN/CP app.py docs/status.md",
+                    "SED -i '' s/a/b/ DOCS/STATUS.MD",
+                    "TEE DOCS/STATUS.MD"):
             with self.subTest(bash=cmd):
                 payload = {"tool_name": "Bash", "cwd": str(self.repo),
                            "tool_input": {"command": cmd}}
@@ -149,13 +152,17 @@ class RecordsGuardTests(unittest.TestCase):
         upper_parent = {"tool_name": "Edit", "cwd": str(self.repo),
                         "tool_input": {"file_path": str(self.repo).upper() + "/docs/status.md"}}
         self.assertEqual(decision(fire(self.script, upper_parent)), "deny")
-        # Fallback text heuristic (without bashwrites.py) also matches case-insensitively.
+        # Fallback text heuristic (without bashwrites.py) also matches case-insensitively
+        # on both protected paths and uppercase write command names.
         with tempfile.TemporaryDirectory() as isolated:
             standalone = Path(isolated) / "records-guard.py"
             shutil.copy2(self.script, standalone)
-            payload = {"tool_name": "Bash", "cwd": str(self.repo),
-                       "tool_input": {"command": "echo x >> docs/status.md"}}
-            self.assertEqual(decision(fire(standalone, payload)), "deny")
+            for cmd in ("echo x >> DOCS/STATUS.MD", "CP app.py DOCS/STATUS.MD",
+                        "echo x >> changelog.md"):
+                with self.subTest(fallback=cmd):
+                    payload = {"tool_name": "Bash", "cwd": str(self.repo),
+                               "tool_input": {"command": cmd}}
+                    self.assertEqual(decision(fire(standalone, payload)), "deny")
 
 
 class UiContextTests(unittest.TestCase):

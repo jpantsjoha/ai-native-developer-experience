@@ -1,3 +1,4 @@
+import os
 import subprocess
 import sys
 import tempfile
@@ -15,9 +16,11 @@ GOOD = ("| Choose the retention period | decision | data owner | #41 | #38; M2 |
         "2026-11-20 | - | STATUS |\n")
 
 
-def run(*args, cwd=None):
+def run(*args, cwd=None, env=None):
+    merged = {**os.environ, "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_NOSYSTEM": "1",
+              **(env or {})}
     return subprocess.run([sys.executable, str(SCRIPT), *args], capture_output=True,
-                          text=True, cwd=cwd)
+                          text=True, cwd=cwd, env=merged)
 
 
 def make_repo(tmp: Path) -> Path:
@@ -143,6 +146,7 @@ class MigrateTests(unittest.TestCase):
                     "--today", "2026-11-26")
             self.assertEqual(r.returncode, 1)
             self.assertIn("tracked by git", r.stderr)
+            self.assertIn("git rm --cached", r.stderr)
             self.assertEqual(q.read_text(), HEAD)
 
     def test_migrate_creates_dir_when_ignored_and_works_outside_git(self):
@@ -157,11 +161,12 @@ class MigrateTests(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertTrue((root / "HITL/OPERATOR/Master-TODO.md").is_file())
         with tempfile.TemporaryDirectory() as d:
-            bare = Path(d)
+            bare = Path(d).resolve()
             src = bare / "status.md"
             src.write_text(self.SRC)
             r = run("migrate", "--root", str(bare), "--source", str(src), "--yes",
-                    "--today", "2026-11-26")
+                    "--today", "2026-11-26",
+                    env={"GIT_CEILING_DIRECTORIES": str(bare.parent)})
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertTrue((bare / "HITL/OPERATOR/Master-TODO.md").is_file())
 

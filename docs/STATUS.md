@@ -2,10 +2,10 @@
 
 ## Current release
 
-As of 26 November 2026 the latest published release is
-[v0.7.1](https://github.com/jpantsjoha/ai-native-developer-experience/releases/tag/v0.7.1)
-(released 26 November 2026; tag on the [release pull request 49](https://github.com/jpantsjoha/ai-native-developer-experience/pull/49)
-merge commit, tree identical to the reviewed candidate). The 0.6 line onward keeps the rename backward compatible: `devex-charter` for new
+As of 30 November 2026 the latest published release is
+[v0.8.0](https://github.com/jpantsjoha/ai-native-developer-experience/releases/tag/v0.8.0)
+(released 26 November 2026; tag on the [release pull request 51](https://github.com/jpantsjoha/ai-native-developer-experience/pull/51)
+merge commit `8dd02df`, GitHub release verified). The 0.6 line onward keeps the rename backward compatible: `devex-charter` for new
 installs, `join-the-team` as a legacy alias. Existing installations do not update
 automatically: follow the [migration guide](install/rebrand.md). The tag/release record
 owns publication state; a version in a manifest alone is not publication. See the
@@ -13,46 +13,43 @@ owns publication state; a version in a manifest alone is not publication. See th
 
 ## Merged, not yet released
 
-- **0.8.0** is the release candidate in this public pull request: the manifests read
-  0.8.0 and the CHANGELOG carries its section. Publication is recorded here only after the
-  `v0.8.0` tag and GitHub release are verified. It carries `design-steward` (27 skills),
-  the literal ratchet, the hook templates and the adoption gaps (development pull requests
-  29, 31 and 37), and the operator-queue tooling (development pull request 35). Release
-  approved by JP on 26 November 2026. See the [CHANGELOG](../CHANGELOG.md).
-
-0.7.1 was released on 26 November 2026 (tag `v0.7.1`). It carries
-[pull request 46](https://github.com/jpantsjoha/ai-native-developer-experience/pull/46)
-(the three session commands enter through `delivery-orchestrator`, a fail-closed
-`make typecheck`, Python 3.9+, ADR skills aligned with the validator) and
-[pull request 45](https://github.com/jpantsjoha/ai-native-developer-experience/pull/45)
-(companion and tool references re-verified, a context-graph lane, `chrome-devtools-mcp`
-1.14.0). Waits on JP: accept or amend
-[ADR-007](../architecture/decisions/ADR-007-canonical-adr-format.md) (Proposed).
+Nothing: 0.8.0 was released on 26 November 2026 (tag `v0.8.0`, public pull request 51).
+It carries `design-steward` (27 skills), `scripts/literal_ratchet.py`, the hook templates
+and existing-repo adoption flags (`--adopt-only`, `--register-settings`, `--install-precommit`,
+`--make-targets`), and the operator-queue validator and migration tooling (`scripts/hitl_queue.py`,
+`HITL/OPERATOR/README.md`, `make hitl`).
+[ADR-007](../architecture/decisions/ADR-007-canonical-adr-format.md) (canonical ADR format
+and Python 3.9+ local floor, shipped in v0.7.1) was accepted by JP on 30 November 2026.
 See the [CHANGELOG](../CHANGELOG.md).
 
 ## In progress
 
-- **Design harness (24 November 2026):** `design-steward`, the literal ratchet and three hook
-  templates (development pull requests 29 and 31), in the 0.8.0 candidate. The
-  adoption gaps found adopting it into DevDash (issue 32) merged on 26 November 2026 (development pull
-  request 37): adopt-only bootstrap, settings and pre-commit writers, path-owner hooks, a
-  resolved Bash-write detector, and a raise check that fails closed on an unresolvable base
-  ref. Open: issue 38 (keep `.claude/settings.json` formatting on registration; cosmetic).
-  Not blocked.
-
+- **Control-scope freeze (decided by JP, 30 November 2026):** Net-new defensive and
+  code-quality controls (new skills, hooks, or ratchets) are frozen until **`OUT-001`**
+  (a small Value Outcome Contract specification and validator check) and a **bounded
+  Milestone 3 delivery-value trial** produce objective evidence. Surgical bug fixes to
+  already-shipped `v0.8.0` controls remain allowed. The next minor release (`v0.9.0`) is
+  scoped around proving value outcomes, not adding controls.
+- **Design harness (shipped in v0.8.0):** `design-steward`, `literal_ratchet.py`, hook
+  templates and existing-repo adoption flags landed in [v0.8.0](https://github.com/jpantsjoha/ai-native-developer-experience/releases/tag/v0.8.0)
+  (first adopter: DevDash). Open follow-ups: issue 38 (keep `.claude/settings.json`
+  formatting on registration; cosmetic), updating both C4X diagrams to include
+  `design-steward` (currently 26 of 27 skills drawn), and surgical bug fixes to shipped
+  `v0.8.0` guards and macOS test isolation (`tests/test_adoption_gaps.py:227`).
 - **Adoption modes and the human-in-the-loop queue**: specification
   [AMH-001](../requirements/ADOPTION-MODES-HITL.md) and
   [ADR-006](../architecture/decisions/ADR-006-adoption-modes-and-hitl-queue.md) were
-  accepted on 20 November 2026 (development pull request 14). Its routing rule is built,
-  as the next entry says. The queue validator and idempotent migration command
-  (`scripts/hitl_queue.py`, run in `make check`) and this repository's own adoption are built
-  (development pull request 35, issue 11, 26 November 2026); DevDash adopted the same
-  contract and will read the queue. Bootstrap creation of the queue (#5) and team mode (#6, #7) are not
-  built. It is milestone 5 on the [roadmap](ROADMAP.md).
-- **The orchestrator as the default entry**: released in 0.7.0
-  (development pull requests 19 and 22). Each of the 24 specialist skills names
-  `delivery-orchestrator` as its entry and the check that proves its output, or says there
-  is none. Measured on Claude Code and Codex. See the
+  accepted on 20 November 2026. Built: orchestrator entry (FR-6, `v0.7.0`), operator-queue
+  validator and idempotent migration command (`scripts/hitl_queue.py`, `HITL/OPERATOR/README.md`,
+  `make hitl`, `v0.8.0`) and this repository's own queue adoption. Not built: solo/team
+  adoption modes in the profile (FR-1), bootstrap queue creation (FR-2), escalation/collect/clear
+  (FR-5), skill maintainer (FR-7) and outside-context adapter rule (FR-8). Milestone 5 on the
+  [roadmap](ROADMAP.md).
+- **The orchestrator as the default entry**: released in 0.7.0 (session commands aligned in
+  0.7.1, [pull request 46](https://github.com/jpantsjoha/ai-native-developer-experience/pull/46)).
+  Each of the 25 specialist skills names `delivery-orchestrator` as its entry and the check
+  that proves its output, or says there is none. Measured on Claude Code and Codex prior to
+  `design-steward` (24 specialists covered; `design-steward` prompt pending). See the
   [routing evaluation](../evals/routing/README.md).
 
 The offline `make planning` gate (part of `make check`) validates the declared delivery

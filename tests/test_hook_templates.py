@@ -135,6 +135,62 @@ class RecordsGuardTests(unittest.TestCase):
         git(self.repo, "add", "app.py")
         self.assertEqual(fire(self.script, "", "--staged", cwd=self.repo).returncode, 0)
 
+    def test_case_insensitive_protected_paths_are_denied(self) -> None:
+        for rel in ("docs/status.md", "DOCS/STATUS.MD", "changelog.md"):
+            with self.subTest(edit=rel):
+                self.assertEqual(decision(fire(self.script, self.edit(rel))), "deny")
+        for cmd in ("echo x >> docs/status.md", "echo x >> DOCS/STATUS.MD",
+                    "echo x >> changelog.md", "CP app.py DOCS/STATUS.MD",
+                    "/BIN/CP app.py docs/status.md",
+                    "SED -i '' s/a/b/ DOCS/STATUS.MD",
+                    "TEE DOCS/STATUS.MD",
+                    "COMMAND cp app.py docs/STATUS.md",
+                    "Command tee docs/STATUS.md",
+                    "COMMAND cd /tmp; cp app.py docs/STATUS.md",
+                    "env cd /tmp; cp app.py docs/STATUS.md",
+                    "/usr/bin/cd /tmp; cp app.py docs/STATUS.md",
+                    "CD /tmp; cp app.py docs/STATUS.md",
+                    "CD /tmp && cp app.py docs/STATUS.md",
+                    "PUSHD /tmp; cp app.py docs/STATUS.md"):
+            with self.subTest(bash=cmd):
+                payload = {"tool_name": "Bash", "cwd": str(self.repo),
+                           "tool_input": {"command": cmd}}
+                self.assertEqual(decision(fire(self.script, payload)), "deny")
+        # Mixed-case parent directory component still resolves to the protected relative path.
+        upper_parent = {"tool_name": "Edit", "cwd": str(self.repo),
+                        "tool_input": {"file_path": os.path.realpath(self.repo).upper() + "/docs/status.md"}}
+        self.assertEqual(decision(fire(self.script, upper_parent)), "deny")
+        # bashwrites-only resolution: uppercase wrapper + write verb + variable after cd,
+        # under a config without bare filenames so only static path resolution can catch it.
+        (self.repo / ".devex").mkdir(exist_ok=True)
+        (self.repo / ".devex/records-guard.json").write_text(
+            json.dumps({"protected": ["docs/STATUS.md", "docs/caf\u00e9.md"],
+                        "branch_patterns": ["records/*"]}))
+        bashwrites_only = {"tool_name": "Bash", "cwd": str(self.repo),
+                           "tool_input": {"command": "cd docs && T=status.md ENV FOO=1 CP ../app.py $T"}}
+        self.assertEqual(decision(fire(self.script, bashwrites_only)), "deny")
+        # Unicode NFD input matches NFC-configured protected path.
+        self.assertEqual(decision(fire(self.script, self.edit("docs/cafe\u0301.md"))), "deny")
+        # Negative cases: plain read and near-miss sibling path remain allowed.
+        for cmd in ("cat docs/status.md", "echo x >> docs/status.md.bak"):
+            with self.subTest(allowed=cmd):
+                payload = {"tool_name": "Bash", "cwd": str(self.repo),
+                           "tool_input": {"command": cmd}}
+                self.assertIsNone(decision(fire(self.script, payload)))
+        # Fallback text heuristic (without bashwrites.py) also matches case-insensitively
+        # on both protected paths and uppercase write command names; a near-miss sibling
+        # triggers the substring fallback only when bashwrites.py is genuinely absent.
+        with tempfile.TemporaryDirectory() as isolated:
+            standalone = Path(isolated) / "records-guard.py"
+            shutil.copy2(self.script, standalone)
+            self.assertFalse((Path(isolated) / "bashwrites.py").exists())
+            for cmd in ("echo x >> DOCS/STATUS.MD", "CP app.py DOCS/STATUS.MD",
+                        "echo x >> docs/status.md.bak"):
+                with self.subTest(fallback=cmd):
+                    payload = {"tool_name": "Bash", "cwd": str(self.repo),
+                               "tool_input": {"command": cmd}}
+                    self.assertEqual(decision(fire(standalone, payload)), "deny")
+
 
 class UiContextTests(unittest.TestCase):
     def setUp(self) -> None:

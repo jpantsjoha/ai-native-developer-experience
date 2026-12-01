@@ -37,4 +37,5 @@ python3 scripts/hitl_queue.py migrate --source <file> [--yes]
 ```
 
 `validate` skips cleanly when no queue file exists. `migrate` lists what it would copy
-and writes only with `--yes`; it never edits the source file.
+and writes only with `--yes`; it never edits the source file. Inside a Git repository,
+`migrate --yes` refuses to write unless the target queue path is git-ignored and untracked.

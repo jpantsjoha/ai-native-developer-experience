@@ -4,13 +4,17 @@
 validate: checks every queue file under HITL/OPERATOR/ and skips cleanly (exit 0)
           when none exists, as on a fresh clone or in CI.
 migrate:  copies open items from a named source file into the queue. Without --yes
-          it only lists what it would copy. It never edits the source file.
+          it only lists what it would copy. It never edits the source file. Inside a
+          git repository, --yes refuses to write unless the target path is git-ignored
+          and untracked.
 """
 
 from __future__ import annotations
 
 import argparse
+import os
 import re
+import shlex
 import subprocess
 import sys
 from datetime import date
@@ -95,7 +99,50 @@ def check_table(text: str, label: str) -> list[str]:
 
 
 def git(root: Path, *args: str) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
+    try:
+        return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
+    except OSError as exc:
+        return subprocess.CompletedProcess(["git", *args], 127, "", str(exc))
+
+
+def _has_git_marker(root: Path) -> bool:
+    ceilings = {
+        Path(entry).resolve()
+        for entry in os.environ.get("GIT_CEILING_DIRECTORIES", "").split(os.pathsep)
+        if entry
+    }
+    resolved = root.resolve()
+    for parent in (resolved, *resolved.parents):
+        if (parent / ".git").exists():
+            return True
+        if parent in ceilings:
+            break
+    return False
+
+
+def _git_queue_errors(root: Path, rel: str, probe: subprocess.CompletedProcess | None = None) -> list[str]:
+    if probe is None:
+        probe = git(root, "rev-parse", "--git-dir")
+    if probe.returncode != 0:
+        if _has_git_marker(root):
+            detail = f": {probe.stderr.strip()}" if probe.stderr.strip() else ""
+            return [
+                f"{rel}: .git exists but git check failed (exit {probe.returncode}{detail}); "
+                f"cannot verify git-ignore status"
+            ]
+        return []
+    errors: list[str] = []
+    if git(root, "ls-files", "--error-unmatch", rel).returncode == 0:
+        errors.append(
+            f"{rel}: is tracked by git; queue files must never be committed "
+            f"(run: git rm --cached {shlex.quote(rel)})"
+        )
+    if git(root, "check-ignore", "-q", rel).returncode != 0:
+        errors.append(
+            f"{rel}: is not git-ignored "
+            f"(add /{QUEUE_DIR.as_posix()}/* and !/{QUEUE_DIR.as_posix()}/README.md to .gitignore)"
+        )
+    return errors
 
 
 def validate(root: Path) -> int:
@@ -104,14 +151,10 @@ def validate(root: Path) -> int:
         print("hitl queue: none present, skipped")
         return 0
     errors: list[str] = []
-    in_git = git(root, "rev-parse", "--git-dir").returncode == 0
+    probe = git(root, "rev-parse", "--git-dir")
     for path in files:
         rel = path.relative_to(root).as_posix()
-        if in_git:
-            if git(root, "ls-files", "--error-unmatch", rel).returncode == 0:
-                errors.append(f"{rel}: is tracked by git; queue files must never be committed")
-            if git(root, "check-ignore", "-q", rel).returncode != 0:
-                errors.append(f"{rel}: is not git-ignored")
+        errors += _git_queue_errors(root, rel, probe=probe)
         errors += check_table(path.read_text(encoding="utf-8"), rel)
     for err in errors:
         print(f"ERROR: {err}", file=sys.stderr)
@@ -180,10 +223,20 @@ def migrate(root: Path, source: Path, queue: str, role: str, yes: bool, today: s
             it["Item"], it["Type"], role, it["Ref"], it["Unblocks"], "-",
             it["Reversibility"], it["Recommendation"], today, "-", record,
         ])
-    print(f"{len(rows)} open item(s) from {source.name}; target {target.relative_to(root)}")
+    rel = target.relative_to(root).as_posix()
+    print(f"{len(rows)} open item(s) from {source.name}; target {rel}")
+    git_errs = _git_queue_errors(root, rel)
     if not yes:
+        for err in git_errs:
+            print(f"WARNING: {err}", file=sys.stderr)
         print("dry run: pass --yes to copy; the source file is never edited")
         return 0
+    if git_errs:
+        for err in git_errs:
+            print(f"ERROR: {err}", file=sys.stderr)
+        print(f"ERROR: refusing to write {rel}; resolve the git errors above first",
+              file=sys.stderr)
+        return 1
     target.parent.mkdir(parents=True, exist_ok=True)
     added = 0
     if target.exists():

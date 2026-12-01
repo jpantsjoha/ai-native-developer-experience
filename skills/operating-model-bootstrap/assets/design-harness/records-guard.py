@@ -25,9 +25,9 @@ that path; config and branch come from that checkout. A path in no git checkout 
 Config (optional) `.devex/records-guard.json`:
   {"protected": ["docs/ROADMAP.md", "docs/STATUS.md", "CHANGELOG.md"],
    "branch_patterns": ["records/*", "records-*"]}
-Protected paths are matched case-insensitively and NFC-normalised on all platforms so
-case- or Unicode-insensitive filesystems (APFS, NTFS, host bind mounts) cannot bypass
-the guard via differently cased paths or command names.
+Protected paths are matched with Unicode NFC normalisation and case-folding on all
+platforms (covering case and NFC/NFD differences on APFS and NTFS; platform-specific
+forms such as Windows 8.3 short names or alternate data streams are not resolved).
 Bash writes are resolved statically: `cd`, `git -C`, globs, variables, `bash -c` and
 interpreter one-liners are followed (see bashwrites.py); if that module is absent the old
 text heuristic (a protected name plus a write indicator) is the only check, and it is

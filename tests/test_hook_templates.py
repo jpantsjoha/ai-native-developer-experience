@@ -146,6 +146,9 @@ class RecordsGuardTests(unittest.TestCase):
                     "TEE DOCS/STATUS.MD",
                     "COMMAND cp app.py docs/STATUS.md",
                     "Command tee docs/STATUS.md",
+                    "COMMAND cd /tmp; cp app.py docs/STATUS.md",
+                    "env cd /tmp; cp app.py docs/STATUS.md",
+                    "/usr/bin/cd /tmp; cp app.py docs/STATUS.md",
                     "CD /tmp; cp app.py docs/STATUS.md",
                     "CD /tmp && cp app.py docs/STATUS.md",
                     "PUSHD /tmp; cp app.py docs/STATUS.md"):

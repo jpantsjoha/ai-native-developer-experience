@@ -12,6 +12,7 @@ migrate:  copies open items from a named source file into the queue. Without --y
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import shlex
 import subprocess
@@ -100,15 +101,22 @@ def check_table(text: str, label: str) -> list[str]:
 def git(root: Path, *args: str) -> subprocess.CompletedProcess:
     try:
         return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
-    except FileNotFoundError:
-        return subprocess.CompletedProcess(["git", *args], 127, "", "git not found")
+    except OSError as exc:
+        return subprocess.CompletedProcess(["git", *args], 127, "", str(exc))
 
 
 def _has_git_marker(root: Path) -> bool:
+    ceilings = {
+        Path(entry).resolve()
+        for entry in os.environ.get("GIT_CEILING_DIRECTORIES", "").split(os.pathsep)
+        if entry
+    }
     resolved = root.resolve()
     for parent in (resolved, *resolved.parents):
         if (parent / ".git").exists():
             return True
+        if parent in ceilings:
+            break
     return False
 
 
@@ -117,8 +125,9 @@ def _git_queue_errors(root: Path, rel: str, probe: subprocess.CompletedProcess |
         probe = git(root, "rev-parse", "--git-dir")
     if probe.returncode != 0:
         if _has_git_marker(root):
+            detail = f": {probe.stderr.strip()}" if probe.stderr.strip() else ""
             return [
-                f"{rel}: .git exists but git check failed (exit {probe.returncode}); "
+                f"{rel}: .git exists but git check failed (exit {probe.returncode}{detail}); "
                 f"cannot verify git-ignore status"
             ]
         return []

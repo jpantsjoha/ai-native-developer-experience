@@ -187,9 +187,13 @@ def _group(g: list[str], body: str, cwd: str, env: dict[str, str], found: list[s
     g = [_vars(t, env) for t in g]
     if not g:
         return cwd
-    # wrappers that hand the real command on (exec exact; external binaries incl. /usr/bin/command case-folded)
+    # wrappers that hand the real command on (exec exact; external binaries incl. /usr/bin/command case-folded).
+    # Only unqualified, exact-case `command` and `time` preserve shell-builtin cwd semantics.
+    can_change_cwd = True
     while g and (os.path.basename(g[0]) == "exec"
                  or os.path.basename(g[0]).lower() in {"sudo", "env", "command", "nohup", "time", "xargs", "nice"}):
+        if g[0] not in {"command", "time"}:
+            can_change_cwd = False
         base = os.path.basename(g[0]).lower()
         g = [t for t in g[1:] if not t.startswith("-") or t == "-"] if base != "env" else \
             [t for t in g[1:] if not t.startswith("-") and not ASSIGN.match(t)]
@@ -198,7 +202,7 @@ def _group(g: list[str], body: str, cwd: str, env: dict[str, str], found: list[s
     raw_cmd = os.path.basename(g[0])
     cmd = raw_cmd.lower()
     args = g[1:]
-    if raw_cmd in ("cd", "pushd"):
+    if can_change_cwd and g[0] in ("cd", "pushd"):
         if args:
             cwd = _resolve(args[0], cwd)
         return cwd
@@ -211,9 +215,9 @@ def _group(g: list[str], body: str, cwd: str, env: dict[str, str], found: list[s
             found.extend(_expand(m.group(1) or m.group(2), cwd))
     flags = [t for t in args if t.startswith("-")]
     operands = [t for t in args if not t.startswith("-") and t not in (">", ">>", "<", "<<")]
-    if cmd in SHELLS or raw_cmd == "eval":
+    if cmd in SHELLS or g[0] == "eval":
         code = None
-        if raw_cmd == "eval":
+        if g[0] == "eval":
             code = " ".join(args)
         else:
             for i, t in enumerate(args):

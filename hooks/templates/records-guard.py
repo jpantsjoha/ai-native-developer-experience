@@ -158,9 +158,9 @@ NOISE_REDIRECTS = re.compile(r"(?:&>|\d*>>?)\s*/dev/(?:null|stderr|stdout)|\d*>&
 
 def command_writes_protected(command: str, protected: list[str]) -> str | None:
     command_for_hints = NOISE_REDIRECTS.sub(" ", command)
-    normalised = _norm_path(command)
+    normalised = _norm_path(command.replace("\\", "/"))
     for target in protected:
-        if _norm_path(target) in normalised and WRITE_HINTS.search(command_for_hints):
+        if _norm_path(target.replace("\\", "/")) in normalised and WRITE_HINTS.search(command_for_hints):
             return target
     return None
 

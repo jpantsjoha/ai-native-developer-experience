@@ -21,7 +21,15 @@ owns publication state; a version in a manifest alone is not publication. See th
 
 ## Merged, not yet released
 
-No product changes; records-only updates since `v0.8.0`.
+- **0.8.1** is the patch release candidate in
+  [pull request 56](https://github.com/jpantsjoha/ai-native-developer-experience/pull/56):
+  the manifests read `0.8.1` and [CHANGELOG](../CHANGELOG.md) carries its section. It
+  ships [pull request 57](https://github.com/jpantsjoha/ai-native-developer-experience/pull/57)
+  (fixing [#53](https://github.com/jpantsjoha/ai-native-developer-experience/issues/53),
+  [#54](https://github.com/jpantsjoha/ai-native-developer-experience/issues/54), and
+  [#55](https://github.com/jpantsjoha/ai-native-developer-experience/issues/55)), the
+  `ADR-007` acceptance, and the 30 November 2026 control-scope freeze. Publication is
+  recorded under Current release once the `v0.8.1` tag and GitHub release are verified.
 
 ## Active policy and recent decisions
 
@@ -34,21 +42,13 @@ No product changes; records-only updates since `v0.8.0`.
 
 ## In progress
 
-- **Design harness and `v0.8.0` defect fixes:** `design-steward`, `literal_ratchet.py`,
-  hook templates and existing-repo adoption flags landed in
+- **Design harness follow-ups:** `design-steward`, `literal_ratchet.py`, hook templates
+  and existing-repo adoption flags landed in
   [v0.8.0](https://github.com/jpantsjoha/ai-native-developer-experience/releases/tag/v0.8.0)
-  (first adopter: DevDash). Immediate exempt bug-fix slice (next PR, ordered by severity;
-  `CHANGELOG.md` `0.8.0` stays immutable post-tag and fixes will be recorded when shipped):
-  - **High —** [issue #53](https://github.com/jpantsjoha/ai-native-developer-experience/issues/53)
-    (control-bypass defect: `records-guard.py` case-insensitive path matching on macOS),
-  - **High —** [issue #54](https://github.com/jpantsjoha/ai-native-developer-experience/issues/54)
-    (uncommitted-queue defect: `hitl_queue.py migrate` must verify `git check-ignore`
-    before writing; until patched, run `git check-ignore HITL/OPERATOR/Master-TODO.md`
-    before `--yes`),
-  - **Medium —** [issue #55](https://github.com/jpantsjoha/ai-native-developer-experience/issues/55)
-    (macOS test portability: `tests/test_adoption_gaps.py` disposable temp-`HOME`
-    `Library/` false failure; does not touch host `~/.claude`).
-  Lower-priority follow-ups: [issue #52](https://github.com/jpantsjoha/ai-native-developer-experience/issues/52)
+  (first adopter: DevDash); the three `v0.8.0` defects (#53, #54, #55) are fixed on `main`
+  in [pull request 57](https://github.com/jpantsjoha/ai-native-developer-experience/pull/57)
+  for `v0.8.1`. Remaining open follow-ups:
+  [issue #52](https://github.com/jpantsjoha/ai-native-developer-experience/issues/52)
   (first-setup `make doctor` warnings), updating both C4X diagrams to include
   `design-steward` (26 of 27 skills currently drawn), and preserving `.claude/settings.json`
   formatting on registration (cosmetic, tracked in development issue 38).

@@ -10,6 +10,42 @@ packaging version (originally `join-the-team`, now DevEx Charter) declared in th
 
 ## [Unreleased]
 
+## [0.8.1](https://github.com/jpantsjoha/ai-native-developer-experience/releases/tag/v0.8.1) — 2026-12-01
+
+### Fixed
+
+- `records-guard` and `bashwrites` (plus synced `operating-model-bootstrap` design-harness
+  mirrors): match protected paths with Unicode canonical caseless normalisation
+  (`NFD -> casefold -> NFD`) and normalised Windows pattern slashes, case-fold external
+  write verbs and pass-through wrappers (including `/usr/bin/command`) while keeping shell
+  builtins (`cd`, `pushd`, `eval`, `exec`) exact-case and preventing wrapped or
+  path-qualified `cd` (`COMMAND cd`, `env cd`, `/usr/bin/cd`) from shifting tracked `cwd`.
+  Closes [#53](https://github.com/jpantsjoha/ai-native-developer-experience/issues/53)
+  ([pull request 57](https://github.com/jpantsjoha/ai-native-developer-experience/pull/57)).
+- `scripts/hitl_queue.py` and `HITL/OPERATOR/README.md`: refuse `migrate --yes` before
+  creating directories or writing if the target queue path is tracked by Git or not
+  git-ignored, warn during dry-run, and fail closed in both `validate` and `migrate` when a
+  `.git` marker exists but `git` fails or is unavailable.
+  Closes [#54](https://github.com/jpantsjoha/ai-native-developer-experience/issues/54)
+  ([pull request 57](https://github.com/jpantsjoha/ai-native-developer-experience/pull/57)).
+- `tests/test_adoption_gaps.py`: set `PYTHONDONTWRITEBYTECODE=1` in the isolated subprocess
+  environment so stock macOS `/usr/bin/python3` does not write
+  `~/Library/Caches/com.apple.python/*.pyc` into the temporary `HOME`, restoring 100% pass
+  on stock macOS Python 3.9.6 (311 tests OK).
+  Closes [#55](https://github.com/jpantsjoha/ai-native-developer-experience/issues/55)
+  ([pull request 57](https://github.com/jpantsjoha/ai-native-developer-experience/pull/57)).
+
+### Changed
+
+- [ADR-007](architecture/decisions/ADR-007-canonical-adr-format.md) (canonical ADR format
+  and macOS Python 3.9+ floor, shipped in `v0.7.1`) accepted by JP on 30 November 2026
+  ([pull request 56](https://github.com/jpantsjoha/ai-native-developer-experience/pull/56)).
+- Control-scope freeze recorded in [docs/ROADMAP.md](docs/ROADMAP.md) (accepted by JP on
+  30 November 2026): net-new defensive and code-quality controls are frozen while
+  Milestone 3 (`OUT-001` Value Outcome Contract and a bounded delivery-value trial) takes
+  priority for `v0.9.0`
+  ([pull request 56](https://github.com/jpantsjoha/ai-native-developer-experience/pull/56)).
+
 ## [0.8.0](https://github.com/jpantsjoha/ai-native-developer-experience/releases/tag/v0.8.0) — 2026-11-26
 
 ### Added

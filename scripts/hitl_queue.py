@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import shlex
 import subprocess
 import sys
 from datetime import date
@@ -103,16 +104,25 @@ def git(root: Path, *args: str) -> subprocess.CompletedProcess:
         return subprocess.CompletedProcess(["git", *args], 127, "", "git not found")
 
 
-def _git_queue_errors(root: Path, rel: str, in_git: bool | None = None) -> list[str]:
-    if in_git is None:
-        in_git = git(root, "rev-parse", "--git-dir").returncode == 0
-    if not in_git:
+def _has_git_marker(root: Path) -> bool:
+    for parent in (root, *root.parents):
+        if (parent / ".git").exists():
+            return True
+    return False
+
+
+def _git_queue_errors(root: Path, rel: str, probe: subprocess.CompletedProcess | None = None) -> list[str]:
+    if probe is None:
+        probe = git(root, "rev-parse", "--git-dir")
+    if probe.returncode == 127 and _has_git_marker(root):
+        return [f"{rel}: .git exists but git binary is unavailable; cannot verify git-ignore status"]
+    if probe.returncode != 0:
         return []
     errors: list[str] = []
     if git(root, "ls-files", "--error-unmatch", rel).returncode == 0:
         errors.append(
             f"{rel}: is tracked by git; queue files must never be committed "
-            f"(run: git rm --cached {rel})"
+            f"(run: git rm --cached {shlex.quote(rel)})"
         )
     if git(root, "check-ignore", "-q", rel).returncode != 0:
         errors.append(
@@ -128,10 +138,10 @@ def validate(root: Path) -> int:
         print("hitl queue: none present, skipped")
         return 0
     errors: list[str] = []
-    in_git = git(root, "rev-parse", "--git-dir").returncode == 0
+    probe = git(root, "rev-parse", "--git-dir")
     for path in files:
         rel = path.relative_to(root).as_posix()
-        errors += _git_queue_errors(root, rel, in_git=in_git)
+        errors += _git_queue_errors(root, rel, probe=probe)
         errors += check_table(path.read_text(encoding="utf-8"), rel)
     for err in errors:
         print(f"ERROR: {err}", file=sys.stderr)

@@ -143,7 +143,10 @@ class RecordsGuardTests(unittest.TestCase):
                     "echo x >> changelog.md", "CP app.py DOCS/STATUS.MD",
                     "/BIN/CP app.py docs/status.md",
                     "SED -i '' s/a/b/ DOCS/STATUS.MD",
-                    "TEE DOCS/STATUS.MD"):
+                    "TEE DOCS/STATUS.MD",
+                    "CD /tmp; cp app.py docs/STATUS.md",
+                    "CD /tmp && cp app.py docs/STATUS.md",
+                    "PUSHD /tmp; cp app.py docs/STATUS.md"):
             with self.subTest(bash=cmd):
                 payload = {"tool_name": "Bash", "cwd": str(self.repo),
                            "tool_input": {"command": cmd}}
@@ -170,11 +173,14 @@ class RecordsGuardTests(unittest.TestCase):
                            "tool_input": {"command": cmd}}
                 self.assertIsNone(decision(fire(self.script, payload)))
         # Fallback text heuristic (without bashwrites.py) also matches case-insensitively
-        # on both protected paths and uppercase write command names.
+        # on both protected paths and uppercase write command names; a near-miss sibling
+        # triggers the substring fallback only when bashwrites.py is genuinely absent.
         with tempfile.TemporaryDirectory() as isolated:
             standalone = Path(isolated) / "records-guard.py"
             shutil.copy2(self.script, standalone)
-            for cmd in ("echo x >> DOCS/STATUS.MD", "CP app.py DOCS/STATUS.MD"):
+            self.assertFalse((Path(isolated) / "bashwrites.py").exists())
+            for cmd in ("echo x >> DOCS/STATUS.MD", "CP app.py DOCS/STATUS.MD",
+                        "echo x >> docs/status.md.bak"):
                 with self.subTest(fallback=cmd):
                     payload = {"tool_name": "Bash", "cwd": str(self.repo),
                                "tool_input": {"command": cmd}}

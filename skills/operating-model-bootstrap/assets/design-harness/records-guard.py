@@ -25,9 +25,10 @@ that path; config and branch come from that checkout. A path in no git checkout 
 Config (optional) `.devex/records-guard.json`:
   {"protected": ["docs/ROADMAP.md", "docs/STATUS.md", "CHANGELOG.md"],
    "branch_patterns": ["records/*", "records-*"]}
-Protected paths are matched with Unicode NFC normalisation and case-folding on all
-platforms (covering case and NFC/NFD differences on APFS and NTFS; platform-specific
-forms such as Windows 8.3 short names or alternate data streams are not resolved).
+Protected paths are matched with Unicode canonical caseless normalisation (NFD +
+casefold) on all platforms so mixed-case and NFC/NFD path variants are treated
+consistently (platform-specific forms such as Windows 8.3 short names, alternate data
+streams, or filesystem-private folding tables are not resolved).
 Bash writes are resolved statically: `cd`, `git -C`, globs, variables, `bash -c` and
 interpreter one-liners are followed (see bashwrites.py); if that module is absent the old
 text heuristic (a protected name plus a write indicator) is the only check, and it is
@@ -136,8 +137,8 @@ def on_records_branch(branch: str | None, patterns: list[str]) -> bool:
 
 
 def _norm_path(text: str) -> str:
-    """Case-fold and NFC-normalise so case/Unicode-insensitive filesystems (APFS/NTFS) cannot bypass."""
-    return unicodedata.normalize("NFC", text).casefold()
+    """Unicode canonical caseless form (NFD -> casefold -> NFD) for cross-platform path matching."""
+    return unicodedata.normalize("NFD", unicodedata.normalize("NFD", text).casefold())
 
 
 def is_protected(path: str, cwd: str, protected: list[str]) -> bool:

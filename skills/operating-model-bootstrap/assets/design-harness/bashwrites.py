@@ -187,9 +187,9 @@ def _group(g: list[str], body: str, cwd: str, env: dict[str, str], found: list[s
     g = [_vars(t, env) for t in g]
     if not g:
         return cwd
-    # wrappers that hand the real command on (shell builtins exact; external binaries case-folded)
-    while g and (os.path.basename(g[0]) in {"command", "exec"}
-                 or os.path.basename(g[0]).lower() in {"sudo", "env", "nohup", "time", "xargs", "nice"}):
+    # wrappers that hand the real command on (exec exact; external binaries incl. /usr/bin/command case-folded)
+    while g and (os.path.basename(g[0]) == "exec"
+                 or os.path.basename(g[0]).lower() in {"sudo", "env", "command", "nohup", "time", "xargs", "nice"}):
         base = os.path.basename(g[0]).lower()
         g = [t for t in g[1:] if not t.startswith("-") or t == "-"] if base != "env" else \
             [t for t in g[1:] if not t.startswith("-") and not ASSIGN.match(t)]

@@ -17,7 +17,10 @@ GOOD = ("| Choose the retention period | decision | data owner | #41 | #38; M2 |
 
 
 def _hermetic_env(extra=None):
-    base = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
+    base = {k: v for k, v in os.environ.items()
+            if k not in {"GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE"}}
+    base["GIT_CONFIG_GLOBAL"] = os.devnull
+    base["GIT_CONFIG_NOSYSTEM"] = "1"
     if extra:
         base.update(extra)
     return base
@@ -180,6 +183,21 @@ class MigrateTests(unittest.TestCase):
                     env={"GIT_CEILING_DIRECTORIES": str(bare.parent)})
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertTrue((bare / "HITL/OPERATOR/Master-TODO.md").is_file())
+
+    def test_git_marker_fails_closed_when_git_binary_missing(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = make_repo(Path(d))
+            src = root / "status.md"
+            src.write_text(self.SRC)
+            mig = run("migrate", "--root", str(root), "--source", str(src), "--yes",
+                      "--today", "2026-11-26", env={"PATH": ""})
+            self.assertEqual(mig.returncode, 1)
+            self.assertIn("cannot verify git-ignore status", mig.stderr)
+            self.assertFalse((root / "HITL/OPERATOR/Master-TODO.md").exists())
+            (root / "HITL/OPERATOR/Master-TODO.md").write_text(HEAD + GOOD)
+            val = run("validate", "--root", str(root), env={"PATH": ""})
+            self.assertEqual(val.returncode, 1)
+            self.assertIn("cannot verify git-ignore status", val.stderr)
 
 
 class RepoTests(unittest.TestCase):

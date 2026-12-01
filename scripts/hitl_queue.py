@@ -105,7 +105,8 @@ def git(root: Path, *args: str) -> subprocess.CompletedProcess:
 
 
 def _has_git_marker(root: Path) -> bool:
-    for parent in (root, *root.parents):
+    resolved = root.resolve()
+    for parent in (resolved, *resolved.parents):
         if (parent / ".git").exists():
             return True
     return False
@@ -114,9 +115,12 @@ def _has_git_marker(root: Path) -> bool:
 def _git_queue_errors(root: Path, rel: str, probe: subprocess.CompletedProcess | None = None) -> list[str]:
     if probe is None:
         probe = git(root, "rev-parse", "--git-dir")
-    if probe.returncode == 127 and _has_git_marker(root):
-        return [f"{rel}: .git exists but git binary is unavailable; cannot verify git-ignore status"]
     if probe.returncode != 0:
+        if _has_git_marker(root):
+            return [
+                f"{rel}: .git exists but git check failed (exit {probe.returncode}); "
+                f"cannot verify git-ignore status"
+            ]
         return []
     errors: list[str] = []
     if git(root, "ls-files", "--error-unmatch", rel).returncode == 0:
@@ -127,7 +131,7 @@ def _git_queue_errors(root: Path, rel: str, probe: subprocess.CompletedProcess |
     if git(root, "check-ignore", "-q", rel).returncode != 0:
         errors.append(
             f"{rel}: is not git-ignored "
-            f"(add /{QUEUE_DIR.as_posix()}/* to .gitignore)"
+            f"(add /{QUEUE_DIR.as_posix()}/* and !/{QUEUE_DIR.as_posix()}/README.md to .gitignore)"
         )
     return errors
 

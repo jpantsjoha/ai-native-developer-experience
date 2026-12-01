@@ -146,7 +146,11 @@ def is_protected(path: str, cwd: str, protected: list[str]) -> bool:
     rel = os.path.relpath(_norm_path(os.path.realpath(absolute)),
                           _norm_path(os.path.realpath(cwd)))
     rel = rel.replace(os.sep, "/")
-    return any(rel == _norm_path(p) or fnmatch.fnmatchcase(rel, _norm_path(p)) for p in protected)
+    for pattern in protected:
+        norm_pat = _norm_path(pattern.replace("\\", "/"))
+        if rel == norm_pat or fnmatch.fnmatchcase(rel, norm_pat):
+            return True
+    return False
 
 
 NOISE_REDIRECTS = re.compile(r"(?:&>|\d*>>?)\s*/dev/(?:null|stderr|stdout)|\d*>&\d+")

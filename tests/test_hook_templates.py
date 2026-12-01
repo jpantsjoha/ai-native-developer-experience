@@ -144,6 +144,8 @@ class RecordsGuardTests(unittest.TestCase):
                     "/BIN/CP app.py docs/status.md",
                     "SED -i '' s/a/b/ DOCS/STATUS.MD",
                     "TEE DOCS/STATUS.MD",
+                    "COMMAND cp app.py docs/STATUS.md",
+                    "Command tee docs/STATUS.md",
                     "CD /tmp; cp app.py docs/STATUS.md",
                     "CD /tmp && cp app.py docs/STATUS.md",
                     "PUSHD /tmp; cp app.py docs/STATUS.md"):

@@ -2,58 +2,68 @@
 
 ## Current release
 
-As of 26 November 2026 the latest published release is
-[v0.7.1](https://github.com/jpantsjoha/ai-native-developer-experience/releases/tag/v0.7.1)
-(released 26 November 2026; tag on the [release pull request 49](https://github.com/jpantsjoha/ai-native-developer-experience/pull/49)
-merge commit, tree identical to the reviewed candidate). The 0.6 line onward keeps the rename backward compatible: `devex-charter` for new
+As of 30 November 2026 the latest published release is
+[v0.8.0](https://github.com/jpantsjoha/ai-native-developer-experience/releases/tag/v0.8.0)
+(released 26 November 2026; annotated tag `bed252cecf652b3a23b367b6450c5d3441f10c5e` on the
+[release pull request 51](https://github.com/jpantsjoha/ai-native-developer-experience/pull/51)
+merge commit `8dd02dfb2eb1a2e95d7df46b06c51cd2f64f2e54`, tree
+`e55cca8215e5cadaa3d031d5f3af40a0ab077de6` identical to reviewed candidate `3d2e094`, GitHub
+release verified). It carries `design-steward` (27 skills), `scripts/literal_ratchet.py`,
+the hook templates and existing-repo adoption flags (`--adopt-only`, `--register-settings`,
+`--install-precommit`, `--make-targets`), and the operator-queue validator and migration
+tooling (`scripts/hitl_queue.py`, `HITL/OPERATOR/README.md`, `make hitl`).
+The 0.6 line onward keeps the rename backward compatible: `devex-charter` for new
 installs, `join-the-team` as a legacy alias. Existing installations do not update
 automatically: follow the [migration guide](install/rebrand.md). The tag/release record
 owns publication state; a version in a manifest alone is not publication. See the
-[source-release decision](../architecture/decisions/ADR-003-source-release.md).
+[source-release decision](../architecture/decisions/ADR-003-source-release.md) and the
+[CHANGELOG](../CHANGELOG.md).
 
 ## Merged, not yet released
 
-- **0.8.0** is the release candidate in this public pull request: the manifests read
-  0.8.0 and the CHANGELOG carries its section. Publication is recorded here only after the
-  `v0.8.0` tag and GitHub release are verified. It carries `design-steward` (27 skills),
-  the literal ratchet, the hook templates and the adoption gaps (development pull requests
-  29, 31 and 37), and the operator-queue tooling (development pull request 35). Release
-  approved by JP on 26 November 2026. See the [CHANGELOG](../CHANGELOG.md).
+- **0.8.1** is the patch release candidate in
+  [pull request 56](https://github.com/jpantsjoha/ai-native-developer-experience/pull/56):
+  the manifests read `0.8.1` and [CHANGELOG](../CHANGELOG.md) carries its section. It
+  ships [pull request 57](https://github.com/jpantsjoha/ai-native-developer-experience/pull/57)
+  (fixing [#53](https://github.com/jpantsjoha/ai-native-developer-experience/issues/53),
+  [#54](https://github.com/jpantsjoha/ai-native-developer-experience/issues/54), and
+  [#55](https://github.com/jpantsjoha/ai-native-developer-experience/issues/55)), the
+  `ADR-007` acceptance, and the 30 November 2026 control-scope freeze. Publication is
+  recorded under Current release once the `v0.8.1` tag and GitHub release are verified.
 
-0.7.1 was released on 26 November 2026 (tag `v0.7.1`). It carries
-[pull request 46](https://github.com/jpantsjoha/ai-native-developer-experience/pull/46)
-(the three session commands enter through `delivery-orchestrator`, a fail-closed
-`make typecheck`, Python 3.9+, ADR skills aligned with the validator) and
-[pull request 45](https://github.com/jpantsjoha/ai-native-developer-experience/pull/45)
-(companion and tool references re-verified, a context-graph lane, `chrome-devtools-mcp`
-1.14.0). Waits on JP: accept or amend
-[ADR-007](../architecture/decisions/ADR-007-canonical-adr-format.md) (Proposed).
-See the [CHANGELOG](../CHANGELOG.md).
+## Active policy and recent decisions
+
+- **Control-scope freeze (30 November 2026):** Policy, exemptions and exit rule are owned
+  by [ROADMAP](ROADMAP.md) (Milestone 3 is the active priority for `v0.9.0`).
+- **[ADR-007](../architecture/decisions/ADR-007-canonical-adr-format.md) accepted
+  (30 November 2026):** JP ratified the canonical ADR format and Python 3.9+ local floor
+  decision (shipped in `v0.7.1`,
+  [pull request 46](https://github.com/jpantsjoha/ai-native-developer-experience/pull/46)).
 
 ## In progress
 
-- **Design harness (24 November 2026):** `design-steward`, the literal ratchet and three hook
-  templates (development pull requests 29 and 31), in the 0.8.0 candidate. The
-  adoption gaps found adopting it into DevDash (issue 32) merged on 26 November 2026 (development pull
-  request 37): adopt-only bootstrap, settings and pre-commit writers, path-owner hooks, a
-  resolved Bash-write detector, and a raise check that fails closed on an unresolvable base
-  ref. Open: issue 38 (keep `.claude/settings.json` formatting on registration; cosmetic).
-  Not blocked.
-
+- **Design harness follow-ups:** `design-steward`, `literal_ratchet.py`, hook templates
+  and existing-repo adoption flags landed in
+  [v0.8.0](https://github.com/jpantsjoha/ai-native-developer-experience/releases/tag/v0.8.0)
+  (first adopter: DevDash); the three `v0.8.0` defects (#53, #54, #55) are fixed on `main`
+  in [pull request 57](https://github.com/jpantsjoha/ai-native-developer-experience/pull/57)
+  for `v0.8.1`. Remaining open follow-ups:
+  [issue #52](https://github.com/jpantsjoha/ai-native-developer-experience/issues/52)
+  (first-setup `make doctor` warnings), updating both C4X diagrams to include
+  `design-steward` (26 of 27 skills currently drawn), and preserving `.claude/settings.json`
+  formatting on registration (cosmetic, tracked in development issue 38).
 - **Adoption modes and the human-in-the-loop queue**: specification
   [AMH-001](../requirements/ADOPTION-MODES-HITL.md) and
   [ADR-006](../architecture/decisions/ADR-006-adoption-modes-and-hitl-queue.md) were
-  accepted on 20 November 2026 (development pull request 14). Its routing rule is built,
-  as the next entry says. The queue validator and idempotent migration command
-  (`scripts/hitl_queue.py`, run in `make check`) and this repository's own adoption are built
-  (development pull request 35, issue 11, 26 November 2026); DevDash adopted the same
-  contract and will read the queue. Bootstrap creation of the queue (#5) and team mode (#6, #7) are not
-  built. It is milestone 5 on the [roadmap](ROADMAP.md).
-- **The orchestrator as the default entry**: released in 0.7.0
-  (development pull requests 19 and 22). Each of the 24 specialist skills names
-  `delivery-orchestrator` as its entry and the check that proves its output, or says there
-  is none. Measured on Claude Code and Codex. See the
-  [routing evaluation](../evals/routing/README.md).
+  accepted on 20 November 2026. Milestone 5 on the [roadmap](ROADMAP.md) owns the
+  FR-by-FR built vs. paused inventory (net-new controls paused under the 30 November 2026
+  scope freeze).
+- **The orchestrator as the default entry**: released in 0.7.0 (session commands aligned in
+  0.7.1, [pull request 46](https://github.com/jpantsjoha/ai-native-developer-experience/pull/46)).
+  All 25 specialist skills (including `design-steward`) pass `tests/test_orchestrator_entry.py`
+  for entry and proof declarations. Live routing evaluation on Claude Code and Codex
+  predates `design-steward` (24 specialists covered; `design-steward` prompt pending). See
+  the [routing evaluation](../evals/routing/README.md).
 
 The offline `make planning` gate (part of `make check`) validates the declared delivery
 records: required documents, stable IDs, lifecycle states, parents, dependencies,

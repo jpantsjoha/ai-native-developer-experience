@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed — 2026-11-25. Decision owner: JP (`@jpantsjoha`).
+Accepted — 2026-11-30 (Proposed 2026-11-25; ratifies the `v0.7.1` [PR #46](https://github.com/jpantsjoha/ai-native-developer-experience/pull/46) implementation). Decision owner: JP (`@jpantsjoha`).
 
 ## Context
 

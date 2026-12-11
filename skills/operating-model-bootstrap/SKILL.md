@@ -111,6 +111,24 @@ Do not fabricate answers to populate any of these files. An honest `unknown — 
 required before: Y` is better than a plausible-sounding invention that will mislead every
 agent that later reads the profile.
 
+### Adoption stages and the week-six TSA
+
+An engagement moves through three adoption stages as the harness takes on its context.
+They are separate from the profile's `Adoption status`: that stays `seed` until R2/R3
+work needs `active`, whatever the stage. Record each stage change in `docs/STATUS.md`.
+
+| Stage | What is true | By |
+|---|---|---|
+| **Initialised** | The initializer has run and the team, roster and documentation repository are named. That repository exists with a README saying what lives where, a designs folder and a decision-record folder. The baseline ADR is `Proposed`; the first status entry records the open unknowns | End of week one |
+| **Customised** | The harness is personalised to the client's documentation: the seven areas hold verified facts or owned unknowns, and the documentation repository carries the templates the team will use (high- and low-level design, release notes, the client presentation template and its design language). The tech lead has started the target solution architecture (TSA) from `the-architect`'s [template](../the-architect/references/TSA-TEMPLATE.md) | End of week four |
+| **Enabled** | **The tech lead has agreed TSA v1**: purpose and North Star, horizons, capabilities with their SOW position and epic, containers today and at the target, gaps linked to ADRs. Agents cross-check new work against it for scope delta (see `delivery-orchestrator`) | **End of week six** |
+
+The weeks count from the engagement's start, not from the day the harness was installed.
+The TSA is due by the end of week six whatever else is ready; a late TSA is recorded in
+`docs/STATUS.md` with an owner and a new date, not skipped. Keep the checklist where the
+team can see it, or automate it with a read-only check that reports each item and what
+is overdue; either way it warns, it does not gate merges.
+
 ## Portability boundary
 
 The operating model is model-, vendor-, and IDE-agnostic. Thin surface adapters only make
@@ -264,6 +282,9 @@ Before completion:
 - Lightweight surface adapters plus drift enforcement.
 - Durable checkpoint for active R2/R3 work.
 - Exact-candidate evidence manifest for active R2/R3 work.
+- By the end of week six, a target solution architecture agreed by the tech lead, in the
+  engagement's documentation repository, and a `docs/STATUS.md` entry recording the move
+  to Enabled.
 - Validation evidence and explicitly owned unresolved platform/operator actions.
 - Updated project status, changelog, and architecture/runbook documentation when the
   operating contract or delivery flow changes.

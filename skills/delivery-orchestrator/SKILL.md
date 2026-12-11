@@ -56,6 +56,20 @@ question; do not answer it from memory.
 | The issue tracker | The scope and Definition of Done of each piece of work |
 | The human queue (`HITL/OPERATOR/`, where the project has adopted it) | Decisions and actions waiting on this person |
 | The project profile and `DELIVERY-WORKFLOW.md` | Authority, risk tiers and the checks this project runs |
+| The target solution architecture (the path in the profile's `the-architect` row, for example `docs/tsa/TSA.md` in the documentation repository) | Where the solution is going and what the SOW covers; the test of scope delta |
+
+## Cross-check new work against the TSA
+
+Before planning a new requirement, ticket, design or ask, read the TSA and say which row
+covers it: **aligned** (an agreed capability, `In SOW: Yes`, with an epic), **partly
+covered** (`Partly` in the SOW, only discussed, or no epic yet), **scope delta** (no
+capability covers it, or `In SOW: No`) or **contradicts** (it works against the North Star
+or an agreed target container). Quote the row. Anything other than aligned goes to the
+tech lead and product owner as a warning with that evidence; `product-owner` and
+`the-architect` own the decision, and the work is built only once a decision is recorded.
+An agent never changes a capability's SOW position itself. Where an engagement past week
+six has no TSA, say so and offer to start one with `the-architect`.
+The [TSA template](../the-architect/references/TSA-TEMPLATE.md) has the full table.
 
 ## Who asks, and which roles answer
 

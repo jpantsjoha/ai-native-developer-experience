@@ -38,7 +38,7 @@ capability, epic or SOW position to fill a row.
 # <Engagement or product name> — target solution architecture
 
 **Version:** <0.1 draft | 1.0 agreed | …>
-**Status:** <draft | agreed for planning | superseded by vN>
+**Status:** <draft | agreed | superseded by vN>
 **Owner:** <tech lead role> · **Contributors:** <architects, product owner, agents>
 **Last reviewed:** <YYYY-MM-DD> · **Next review:** <cadence or trigger>
 **Contract basis:** <SOW / acceptance record reference>

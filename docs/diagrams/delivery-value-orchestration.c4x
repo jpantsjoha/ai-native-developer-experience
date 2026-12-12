@@ -1,6 +1,6 @@
 %%{ c4: container }%%
 graph TB
-%% DevEx Charter: how delivery work flows through the 27 skills, and where humans decide.
+%% DevEx Charter: how delivery work flows through the 28 skills, and where humans decide.
 %% Draw: node <c4x>/cli/c4x.cjs render --theme c4-model <this file> -o delivery-value-orchestration.svg
 
 Person(owner, "Product owner", "1 Intent and acceptance")
@@ -20,6 +20,7 @@ System_Boundary(agree, "2 Agree the work") {
     Container(cxo, "cxo-oversight", "AI skill", "Value, cost and risk")
     Container(spec, "spec-first-delivery", "AI skill", "Plan and design before code")
     Container(arch, "the-architect", "AI skill", "Trade-offs and ADRs")
+    Container(tsa, "target-solution-architecture", "AI skill", "Week-six TSA and SA deltas")
     Container(tests, "test-strategy", "AI skill", "Maps acceptance to checks")
     Container(gov, "governance-guardrail", "AI skill", "Policy, before and after build")
     Container(cost, "cost-guardrail", "AI skill", "Spend, before and after build")
@@ -32,6 +33,7 @@ System_Boundary(build, "3 Build") {
     Container(mcp, "mcp-server-scaffold", "AI skill", "Bounded tool seams")
     Container(fe, "frontend-performance-audit", "AI skill", "Measured page performance")
     Container(perf, "system-performance-guardrail", "AI skill", "Machine load checks")
+    Container(design, "design-steward", "AI skill", "Design baseline and tokens")
     Container(lanes, "get-it-done", "AI skill", "Builder lanes, one ticket each")
 }
 
@@ -64,6 +66,8 @@ cxo -.->|Challenges value for| po
 po ==>|Hands requirements to| spec
 spec ==>|Requests design from| arch
 lead -->|Decides ADRs with| arch
+lead -->|Agrees TSA with| tsa
+tsa -.->|Grounds scope for| orch
 arch -->|Maps coverage with| tests
 arch -->|Checks policy with| gov
 arch -->|Checks spend with| cost
@@ -75,6 +79,7 @@ adk -->|Advises builders in| lanes
 mcp -->|Provides seams to| lanes
 fe -->|Reports measures to| lanes
 perf -->|Guards load for| lanes
+design -->|Guides UI tokens in| lanes
 sme -->|Answers halts in| lanes
 lanes ==>|Submits work to| domain
 tests -->|Supplies checks to| domain

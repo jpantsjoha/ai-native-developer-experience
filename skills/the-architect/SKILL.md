@@ -15,6 +15,25 @@ This skill is for decisions that persist — the ones that are expensive to reve
 - Deciding how to handle a cross-cutting concern (auth, observability, multi-tenancy, data residency)
 - Designing an integration boundary between systems
 - Anything that warrants an ADR
+- Writing or revising the engagement's target solution architecture (TSA)
+
+## Target solution architecture (TSA)
+
+Every engagement writes a TSA by the end of week six: the shared "where we're going" that
+people and agents steer by, because a statement of work is too generic to. The
+[`target-solution-architecture`](../target-solution-architecture/SKILL.md) skill creates,
+updates and reviews it, with its outline, C4 views, delta tracker and review. This skill
+owns the decisions the TSA's "Gaps and decisions" table points to: each one is an ADR.
+
+- **The tech lead owns it.** The tech lead accepts each version and keeps it current;
+  agents draft, diagram and cross-check, but never accept a version or change a
+  capability's SOW position.
+- **Refine, don't rewrite.** Review it at each phase gate, before an architecture board
+  or steering meeting, and whenever an ADR, a scope decision or a client ask changes a
+  capability, a container or the North Star. Bump the version and add a revision row;
+  record each decision as its own ADR and link it from the gaps table.
+- **It stays a target.** Draw what is agreed solid and what is only discussed dashed.
+  Dates, owners and ticket status belong in the delivery tracker, not here.
 
 ## Procedure
 
@@ -91,6 +110,8 @@ decision without its guardrail checklist is an unreviewed decision.
 - `architecture/decisions/ADR-NNN-<slug>.md` (`Proposed` until the accountable human accepts it)
 - Trade-off summary (can be included in the ADR or a separate HLD section)
 - Updated `architecture/HLD-<feature>.md` if the decision changes the HLD
+- The engagement's TSA in its documentation repository (for example `docs/tsa/TSA.md`),
+  first agreed by the end of week six and revised as decisions land
 
 ## Guardrails
 

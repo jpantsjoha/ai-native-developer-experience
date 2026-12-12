@@ -10,6 +10,38 @@ packaging version (originally `join-the-team`, now DevEx Charter) declared in th
 
 ## [Unreleased]
 
+## [0.9.0](https://github.com/jpantsjoha/ai-native-developer-experience/releases/tag/v0.9.0) — 2026-12-12
+
+### Added
+
+- `target-solution-architecture` skill: creates, updates and reviews an engagement's target
+  solution architecture (TSA) from its intent, with an eleven-section outline, C4 views as
+  text (C4X), a solution architecture tracker that records deltas by vector (scope, build,
+  design, sources, naming, funding, platform, standards), and a facts, coherence, research
+  and quality review before a version leaves draft. The TSA outline moves here from
+  `the-architect`. Exempted from the control-scope freeze by JP on 12 December 2026.
+- Week-six TSA milestone in `operating-model-bootstrap` (initialised, customised, enabled),
+  with opt-in deterministic `foundations-check` and `foundations-config` SessionStart /
+  CLI templates (`hooks/templates/foundations-check.py`, `make foundations`,
+  `--adopt foundations-check --adopt foundations-config --register-settings`) that report
+  the week-4/6 TSA milestone, 30-day review freshness, and open/aging SA-tracker deltas by
+  vector; TSA cross-check, architect delta nudge, and routing table entry in
+  `delivery-orchestrator` (pinned by `test_routing_table_lists_every_skill`).
+- Linked repositories, canonical systems of record (source of truth), and external
+  context/connector sources (`record` vs `signal`) tables in
+  `PROJECT-OPERATING-PROFILE.template.md` and `/devex-charter:init`; draft specification
+  [TCO-001](requirements/TEAM-CONTEXT-ONRAMP.md) for teammate on-ramp (`--join`) and
+  cross-host context parity.
+- Updated both C4X diagrams (`operating-model.c4x` upgraded to the vertical four-band
+  partner/challenger layout; `delivery-value-orchestration.c4x` updated with
+  `design-steward` and `target-solution-architecture`) and re-rendered both SVGs for all
+  28 skills.
+- Added [ABOUT.md](ABOUT.md) explaining the PDLC-over-SDLC thesis, management habits,
+  honest team-size scope (solo, GDE community validation, and two ~12-person team
+  deliveries), and links to the companion Substack essays, website, book and LinkedIn;
+  added Charter definition, default documentation structure and source-of-truth choice
+  to [README.md](README.md).
+
 ## [0.8.1](https://github.com/jpantsjoha/ai-native-developer-experience/releases/tag/v0.8.1) — 2026-12-01
 
 ### Fixed

@@ -118,7 +118,7 @@ class PackagingTests(unittest.TestCase):
     def test_hooks_are_not_registered_globally(self) -> None:
         for manifest in ("hooks.json", "hooks/hooks.json"):
             text = (ROOT / manifest).read_text()
-            for name in ("records-guard", "ui-context", "post-edit-ratchet"):
+            for name in ("records-guard", "ui-context", "post-edit-ratchet", "foundations-check"):
                 self.assertNotIn(name, text)
 
 

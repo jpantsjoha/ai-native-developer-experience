@@ -1,0 +1,13 @@
+{
+  "_about": "Opt-in week-six TSA and SA-tracker foundations check for .devex/hooks/foundations-check.py. Set start_date to your engagement or project start date (YYYY-MM-DD) to activate.",
+  "start_date": "",
+  "docs_repo": ".",
+  "tsa_path": "docs/tsa/TSA.md",
+  "sa_tracker_path": "docs/tsa/sa-tracker.md",
+  "reminder_from_week": 4,
+  "due_week": 6,
+  "freshness_days": 30,
+  "delta_age_days": 14,
+  "delta_count_threshold": 3,
+  "override": null
+}

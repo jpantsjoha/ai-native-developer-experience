@@ -96,6 +96,41 @@ evidence is a stop, not a prompt to improvise; silence never converts to permiss
 Escalation rule: insufficient evidence at any gate = the lane stops, the question is
 recorded with an owner and a resolving trigger, and the roster role is tagged.
 
+## Linked repositories and external context sources
+
+Codify where canonical truth lives and which sibling repos or external tools the team
+shares, so every teammate (whether on Claude Code, Antigravity, Kimi Code or Codex, with
+enterprise or personal connectors) grounds on the same project context. Replace
+placeholders with verified facts, `not applicable — <reason>`, or
+`not yet established — owner: <role>; required before: <trigger>`.
+
+### Linked repositories
+
+| Repository | Role (`harness`, `docs`, `app`, `services`, `infra`) | Default branch | Local relative path |
+|---|---|---|---|
+| <repo name or `not applicable — single repository`> | <role> | <main> | <`../repo-name`> |
+
+### Canonical systems of record (source of truth)
+
+| Artefact | System of record | Exact location (path, repo, board or space) | Owner (role) |
+|---|---|---|---|
+| Work tracking (epics, tickets, status) | <GitHub Issues + `ROADMAP.md`/`STATUS.md` (default) \| Jira \| Linear \| GitLab> | <URL, project key or path> | <role> |
+| Architecture, ADRs and TSA | <this repo (default) \| separate docs/KB repo \| Confluence \| Notion> | <path or space URL> | <role> |
+| Written requirements and contract (SOW, PRD, RDD) | <this repo (default) \| Google Drive \| SharePoint \| Confluence> | <path, folder ID or URL> | <role> |
+| Design language and visuals | <repo tokens (default) \| Figma \| Miro> | <path or board URL> | <role> |
+
+### External context and connector sources
+
+`record` sources are read-only canonical truth. `signal` sources (meeting notes such as
+Granola or Zoom, email, Slack/Teams, Miro workshops) may inform questions and draft
+deltas, but **never** change scope or architecture until checked against Vision and the
+TSA and recorded in a canonical `record`. If a teammate's host lacks a connector, the
+agent states that the source is unavailable and never guesses its contents.
+
+| Source | Canonical project scope (folder, board, channel or query) | Authority (`record` \| `signal`) | Connector / fallback |
+|---|---|---|---|
+| <e.g. Google Workspace (Drive / Gmail), MS 365 (SharePoint / Outlook), Granola, Zoom, Miro, or `not applicable — repo only`> | <exact folder, board, project key or channel> | <record \| signal> | <MCP server / plugin / read-only browser> |
+
 ## Risk tier overrides
 
 | Tier | Project examples | Required evidence |
@@ -151,6 +186,7 @@ never grants authority.
 | Acceptance-to-check coverage | `test-strategy` | <path or equivalent> | <owner / trigger> |
 | Decomposition and routing | `delivery-orchestrator` | <path or equivalent> | <owner / trigger> |
 | System design and ADRs | `the-architect` | <path or equivalent> | <owner / trigger> |
+| Target solution architecture and its delta tracker | `target-solution-architecture` | <docs repo>/docs/tsa/ | <tech lead / by week six, monthly, on each delta> |
 | Requirements and acceptance contract | `spec-first-delivery` | <path or equivalent> | <owner / trigger> |
 | Adversarial self-refutation | `adversarial-gate` | <path or equivalent> | <owner / trigger> |
 | Domain-specific correctness | `domain-validator` | <path or equivalent> | <owner / trigger> |

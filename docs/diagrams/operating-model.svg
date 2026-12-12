@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 2167.5 2180" role="img">
-  <rect x="0" y="0" width="2167.5" height="2180" fill="#FFFFFF" />
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1930 2740" role="img">
+  <rect x="0" y="0" width="1930" height="2740" fill="#FFFFFF" />
   
       <defs>
         <filter id="drop-shadow" x="-20%" y="-20%" width="140%" height="140%">
@@ -27,281 +27,321 @@
   
   <g class="diagram-content" transform="translate(0, 0)">
     <g class="boundaries">
-<g class="boundary" data-id="people-who-set-goals-boundary-0" data-label-position="bottom-left" data-label-reserve="48" data-label-min-width="163">
-    <rect x="537.50" y="60.00" width="1580.00" height="268.00"
+<g class="boundary" data-id="people-decide-boundary-0" data-label-position="bottom-left" data-label-reserve="48" data-label-min-width="115">
+    <rect x="40.00" y="60.00" width="1840.00" height="274.00"
           rx="8" ry="8"
           fill="none"
           stroke="#1168BD"
           stroke-width="1"
           opacity="1" />
-    <text x="547.50" y="302.00"
+    <text x="50.00" y="308.00"
           fill="#1168BD"
           font-size="14"
           font-family="Arial, sans-serif"
-          font-weight="bold">People who set goals</text>
-    <text class="boundary-type" x="547.50" y="318.00"
+          font-weight="bold">People decide</text>
+    <text class="boundary-type" x="50.00" y="324.00"
           fill="#1168BD"
           font-size="12"
           font-family="Arial, sans-serif">[Enterprise]</text>
   </g>
-<g class="boundary" data-id="devex-charter:-one-ai-delivery-team-boundary-1" data-label-position="bottom-left" data-label-reserve="48" data-label-min-width="262">
-    <rect x="40.00" y="433.50" width="1690.00" height="1484.50"
+<g class="boundary" data-id="agent-partners-prepare:-22-skills-routed-in-sequence-boundary-1" data-label-position="bottom-left" data-label-reserve="48" data-label-min-width="371">
+    <rect x="714.48" y="419.00" width="430.30" height="1754.50"
           rx="8" ry="8"
           fill="none"
           stroke="#1168BD"
           stroke-width="1"
           opacity="1" />
-    <text x="50.00" y="1892.00"
+    <text x="724.48" y="2147.50"
           fill="#1168BD"
           font-size="14"
           font-family="Arial, sans-serif"
-          font-weight="bold">DevEx Charter: one AI delivery team</text>
-    <text class="boundary-type" x="50.00" y="1908.00"
+          font-weight="bold">Agent partners prepare: 22 skills routed in sequence</text>
+    <text class="boundary-type" x="724.48" y="2163.50"
+          fill="#1168BD"
+          font-size="12"
+          font-family="Arial, sans-serif">[Software System]</text>
+  </g>
+<g class="boundary" data-id="independent-challengers:-6-skills-reporting-to-deciders-boundary-2" data-label-position="bottom-left" data-label-reserve="48" data-label-min-width="385">
+    <rect x="111.25" y="2233.00" width="890.00" height="238.00"
+          rx="8" ry="8"
+          fill="none"
+          stroke="#1168BD"
+          stroke-width="1"
+          opacity="1" />
+    <text x="121.25" y="2445.00"
+          fill="#1168BD"
+          font-size="14"
+          font-family="Arial, sans-serif"
+          font-weight="bold">Independent challengers: 6 skills reporting to deciders</text>
+    <text class="boundary-type" x="121.25" y="2461.00"
+          fill="#1168BD"
+          font-size="12"
+          font-family="Arial, sans-serif">[Software System]</text>
+  </g>
+<g class="boundary" data-id="deterministic-checks-prove;-records-carry-the-state-boundary-3" data-label-position="bottom-left" data-label-reserve="48" data-label-min-width="363">
+    <rect x="1061.25" y="2226.00" width="605.00" height="252.00"
+          rx="8" ry="8"
+          fill="none"
+          stroke="#1168BD"
+          stroke-width="1"
+          opacity="1" />
+    <text x="1071.25" y="2452.00"
+          fill="#1168BD"
+          font-size="14"
+          font-family="Arial, sans-serif"
+          font-weight="bold">Deterministic checks prove; records carry the state</text>
+    <text class="boundary-type" x="1071.25" y="2468.00"
           fill="#1168BD"
           font-size="12"
           font-family="Arial, sans-serif">[Software System]</text>
   </g>
     </g>
     <g class="nodes">
-<g class="node" data-id="solo" data-shape="person" data-type-label="Person" >
-    <rect x="577.50" y="181.60" width="200.00" height="98.40" rx="36.00" ry="36.00" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
-    <circle cx="677.50" cy="155.20" r="35.20" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
-<text data-field="label" x="677.50" y="222.80" fill="#297E06" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Solo owner</text>
-    <text data-field="technology" x="677.50" y="238.80" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Person]</text>
-    <text data-field="description" x="677.50" y="254.80" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Holds every role alone</text>
+<g class="node" data-id="anyone" data-shape="person" data-type-label="Person" >
+    <rect x="80.00" y="183.91" width="200.00" height="102.09" rx="36.00" ry="36.00" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
+    <circle cx="180.00" cy="156.52" r="36.52" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
+<text data-field="label" x="180.00" y="218.96" fill="#297E06" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Anyone with a goal</text>
+    <text data-field="technology" x="180.00" y="234.96" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Person]</text>
+    <text data-field="description" x="180.00" y="250.96" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif"><tspan x="180.00" y="250.96">Any seat, or a solo owner</tspan><tspan x="180.00" y="266.96">holding them all</tspan></text>
   </g>
 <g class="node" data-id="owner" data-shape="person" data-type-label="Person" >
-    <rect x="837.50" y="181.60" width="200.00" height="98.40" rx="36.00" ry="36.00" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
-    <circle cx="937.50" cy="155.20" r="35.20" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
-<text data-field="label" x="937.50" y="222.80" fill="#297E06" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Product owner</text>
-    <text data-field="technology" x="937.50" y="238.80" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Person]</text>
-    <text data-field="description" x="937.50" y="254.80" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Intent and acceptance</text>
+    <rect x="340.00" y="183.91" width="200.00" height="102.09" rx="36.00" ry="36.00" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
+    <circle cx="440.00" cy="156.52" r="36.52" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
+<text data-field="label" x="440.00" y="218.96" fill="#297E06" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Product owner</text>
+    <text data-field="technology" x="440.00" y="234.96" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Person]</text>
+    <text data-field="description" x="440.00" y="250.96" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif"><tspan x="440.00" y="250.96">Accepts the requirement</tspan><tspan x="440.00" y="266.96">baseline</tspan></text>
   </g>
-<g class="node" data-id="director" data-shape="person" data-type-label="Person" >
-    <rect x="1097.50" y="181.60" width="200.00" height="98.40" rx="36.00" ry="36.00" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
-    <circle cx="1197.50" cy="155.20" r="35.20" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
-<text data-field="label" x="1197.50" y="222.80" fill="#297E06" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Delivery director</text>
-    <text data-field="technology" x="1197.50" y="238.80" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Person]</text>
-    <text data-field="description" x="1197.50" y="254.80" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Scope, progress and value</text>
-  </g>
-<g class="node" data-id="tech" data-shape="person" data-type-label="Person" >
-    <rect x="1357.50" y="181.60" width="200.00" height="98.40" rx="36.00" ry="36.00" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
-    <circle cx="1457.50" cy="155.20" r="35.20" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
-<text data-field="label" x="1457.50" y="222.80" fill="#297E06" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Technical lead</text>
-    <text data-field="technology" x="1457.50" y="238.80" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Person]</text>
-    <text data-field="description" x="1457.50" y="254.80" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Design and build goals</text>
-  </g>
-<g class="node" data-id="qa" data-shape="person" data-type-label="Person" >
-    <rect x="1617.50" y="181.60" width="200.00" height="98.40" rx="36.00" ry="36.00" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
-    <circle cx="1717.50" cy="155.20" r="35.20" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
-<text data-field="label" x="1717.50" y="222.80" fill="#297E06" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">QA lead</text>
-    <text data-field="technology" x="1717.50" y="238.80" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Person]</text>
-    <text data-field="description" x="1717.50" y="254.80" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Proof and quality goals</text>
+<g class="node" data-id="arch" data-shape="person" data-type-label="Person" >
+    <rect x="600.00" y="183.91" width="200.00" height="102.09" rx="36.00" ry="36.00" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
+    <circle cx="700.00" cy="156.52" r="36.52" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
+<text data-field="label" x="700.00" y="218.96" fill="#297E06" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Lead architect</text>
+    <text data-field="technology" x="700.00" y="234.96" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Person]</text>
+    <text data-field="description" x="700.00" y="250.96" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif"><tspan x="700.00" y="250.96">Decides designs, TSA and</tspan><tspan x="700.00" y="266.96">ADRs</tspan></text>
   </g>
 <g class="node" data-id="sme" data-shape="person" data-type-label="Person" >
-    <rect x="1877.50" y="181.60" width="200.00" height="98.40" rx="36.00" ry="36.00" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
-    <circle cx="1977.50" cy="155.20" r="35.20" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
-<text data-field="label" x="1977.50" y="222.80" fill="#297E06" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Data or SRE specialist</text>
-    <text data-field="technology" x="1977.50" y="238.80" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Person]</text>
-    <text data-field="description" x="1977.50" y="254.80" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Domain and platform goals</text>
+    <rect x="860.00" y="184.60" width="200.00" height="98.40" rx="36.00" ry="36.00" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
+    <circle cx="960.00" cy="158.20" r="35.20" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
+<text data-field="label" x="960.00" y="225.80" fill="#297E06" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Domain lead</text>
+    <text data-field="technology" x="960.00" y="241.80" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Person]</text>
+    <text data-field="description" x="960.00" y="257.80" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Answers a halted lane</text>
+  </g>
+<g class="node" data-id="qa" data-shape="person" data-type-label="Person" >
+    <rect x="1120.00" y="184.60" width="200.00" height="98.40" rx="36.00" ry="36.00" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
+    <circle cx="1220.00" cy="158.20" r="35.20" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
+<text data-field="label" x="1220.00" y="225.80" fill="#297E06" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">QA lead</text>
+    <text data-field="technology" x="1220.00" y="241.80" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Person]</text>
+    <text data-field="description" x="1220.00" y="257.80" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Judges what counts as proof</text>
+  </g>
+<g class="node" data-id="operator" data-shape="person" data-type-label="Person" >
+    <rect x="1380.00" y="184.60" width="200.00" height="98.40" rx="36.00" ry="36.00" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
+    <circle cx="1480.00" cy="158.20" r="35.20" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
+<text data-field="label" x="1480.00" y="225.80" fill="#297E06" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Operator or SRE</text>
+    <text data-field="technology" x="1480.00" y="241.80" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Person]</text>
+    <text data-field="description" x="1480.00" y="257.80" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Approves release and rollback</text>
+  </g>
+<g class="node" data-id="sponsor" data-shape="person" data-type-label="Person" >
+    <rect x="1640.00" y="183.91" width="200.00" height="102.09" rx="36.00" ry="36.00" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
+    <circle cx="1740.00" cy="156.52" r="36.52" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
+<text data-field="label" x="1740.00" y="218.96" fill="#297E06" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Sponsor</text>
+    <text data-field="technology" x="1740.00" y="234.96" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Person]</text>
+    <text data-field="description" x="1740.00" y="250.96" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif"><tspan x="1740.00" y="250.96">Judges whether the value</tspan><tspan x="1740.00" y="266.96">moved</tspan></text>
   </g>
 <g class="node" data-id="setup" data-type-label="Container" >
-    <rect x="760.00" y="493.50" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
-<text data-field="label" x="880.00" y="550.50" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Setup roles</text>
-    <text data-field="technology" x="880.00" y="566.50" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: 2 skills]</text>
-    <text data-field="description" x="880.00" y="582.50" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Orient and adopt the contract</text>
+    <rect x="814.50" y="479.00" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="934.50" y="536.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Setup partner</text>
+    <text data-field="technology" x="934.50" y="552.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: 2 skills]</text>
+    <text data-field="description" x="934.50" y="568.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Orients the session, adopts the contract</text>
   </g>
-<g class="node" data-id="orch" data-type-label="Container" >
-    <rect x="760.00" y="690.00" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
-<text data-field="label" x="880.00" y="747.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">delivery-orchestrator</text>
-    <text data-field="technology" x="880.00" y="763.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: Entry point]</text>
-    <text data-field="description" x="880.00" y="779.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Plans, routes, tracks the goal</text>
+<g class="node" data-id="coord" data-type-label="Container" >
+    <rect x="814.50" y="639.00" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="934.50" y="688.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Delivery coordinator</text>
+    <text data-field="technology" x="934.50" y="704.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: 1 skill, the entry point]</text>
+    <text data-field="description" x="934.50" y="720.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif"><tspan x="934.50" y="720.00">Reads records, TSA, tracker and queue;</tspan><tspan x="934.50" y="736.00">routes work; flags drift. Decides nothing</tspan></text>
   </g>
 <g class="node" data-id="product" data-type-label="Container" >
-    <rect x="80.00" y="900.00" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
-<text data-field="label" x="200.00" y="957.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Product roles</text>
-    <text data-field="technology" x="200.00" y="973.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: 2 skills]</text>
-    <text data-field="description" x="200.00" y="989.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Vision, scope, acceptance</text>
-  </g>
-<g class="node" data-id="oversight" data-type-label="Container" >
-    <rect x="380.00" y="900.00" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
-<text data-field="label" x="500.00" y="957.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Oversight roles</text>
-    <text data-field="technology" x="500.00" y="973.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: 3 skills]</text>
-    <text data-field="description" x="500.00" y="989.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Value, policy and spend</text>
+    <rect x="814.50" y="918.00" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="934.50" y="967.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">1 Product partner</text>
+    <text data-field="technology" x="934.50" y="983.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: 2 skills]</text>
+    <text data-field="description" x="934.50" y="999.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif"><tspan x="934.50" y="999.00">Drafts vision, journeys, versioned</tspan><tspan x="934.50" y="1015.00">requirements</tspan></text>
   </g>
 <g class="node" data-id="design" data-type-label="Container" >
-    <rect x="680.00" y="900.00" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
-<text data-field="label" x="800.00" y="957.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Architecture roles</text>
-    <text data-field="technology" x="800.00" y="973.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: 4 skills]</text>
-    <text data-field="description" x="800.00" y="989.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Decisions, cloud, agent design</text>
+    <rect x="814.50" y="1116.00" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="934.50" y="1173.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">2 Architecture partner</text>
+    <text data-field="technology" x="934.50" y="1189.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: 5 skills]</text>
+    <text data-field="description" x="934.50" y="1205.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Drafts TSA, C4 views, designs and ADRs</text>
   </g>
 <g class="node" data-id="build" data-type-label="Container" >
-    <rect x="1300.00" y="900.00" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
-<text data-field="label" x="1420.00" y="957.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Build roles</text>
-    <text data-field="technology" x="1420.00" y="973.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: 1 skill]</text>
-    <text data-field="description" x="1420.00" y="989.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Builder lanes, one ticket each</text>
+    <rect x="814.50" y="1326.00" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="934.50" y="1375.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">3 Builder lanes</text>
+    <text data-field="technology" x="934.50" y="1391.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: 2 skills]</text>
+    <text data-field="description" x="934.50" y="1407.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif"><tspan x="934.50" y="1407.00">One ticket each; design language and</tspan><tspan x="934.50" y="1423.00">tokens</tspan></text>
   </g>
-<g class="node" data-id="quality" data-type-label="Container" >
-    <rect x="1300.00" y="1146.00" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
-<text data-field="label" x="1420.00" y="1203.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Quality roles</text>
-    <text data-field="technology" x="1420.00" y="1219.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: 4 skills]</text>
-    <text data-field="description" x="1420.00" y="1235.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Checks, red team, review</text>
+<g class="node" data-id="assure" data-type-label="Container" >
+    <rect x="814.50" y="1536.00" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="934.50" y="1593.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">4 Assurance partner</text>
+    <text data-field="technology" x="934.50" y="1609.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: 1 skill]</text>
+    <text data-field="description" x="934.50" y="1625.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Maps journeys and criteria to checks</text>
   </g>
-<g class="node" data-id="ops" data-type-label="Container" >
-    <rect x="1440.00" y="1320.00" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
-<text data-field="label" x="1560.00" y="1377.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Release and SRE roles</text>
-    <text data-field="technology" x="1560.00" y="1393.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: 7 skills]</text>
-    <text data-field="description" x="1560.00" y="1409.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Readiness, release, operations</text>
+<g class="node" data-id="release" data-type-label="Container" >
+    <rect x="864.77" y="1716.50" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="984.77" y="1765.50" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">5 Release and operations partner</text>
+    <text data-field="technology" x="984.77" y="1781.50" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: 7 skills]</text>
+    <text data-field="description" x="984.77" y="1797.50" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif"><tspan x="984.77" y="1797.50">Prepares go or no-go, rollback,</tspan><tspan x="984.77" y="1813.50">operations</tspan></text>
   </g>
 <g class="node" data-id="record" data-type-label="Container" >
-    <rect x="1450.00" y="1530.00" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
-<text data-field="label" x="1570.00" y="1587.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Record roles</text>
-    <text data-field="technology" x="1570.00" y="1603.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: 2 skills]</text>
-    <text data-field="description" x="1570.00" y="1619.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Status and session close</text>
+    <rect x="754.48" y="1995.50" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="874.48" y="2052.50" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">6 Record keepers</text>
+    <text data-field="technology" x="874.48" y="2068.50" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: 2 skills]</text>
+    <text data-field="description" x="874.48" y="2084.50" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Status from evidence</text>
+  </g>
+<g class="node" data-id="value" data-type-label="Container" >
+    <rect x="151.25" y="2293.00" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="271.25" y="2350.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Value challenger</text>
+    <text data-field="technology" x="271.25" y="2366.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: 1 skill]</text>
+    <text data-field="description" x="271.25" y="2382.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Is it worth it? Who owns the outcome?</text>
+  </g>
+<g class="node" data-id="guard" data-type-label="Container" >
+    <rect x="436.25" y="2293.00" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="556.25" y="2350.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Policy and cost guardrails</text>
+    <text data-field="technology" x="556.25" y="2366.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: 2 skills]</text>
+    <text data-field="description" x="556.25" y="2382.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Policy and spend, before and after build</text>
+  </g>
+<g class="node" data-id="red" data-type-label="Container" >
+    <rect x="721.25" y="2293.00" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="841.25" y="2350.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Red team and review</text>
+    <text data-field="technology" x="841.25" y="2366.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: 3 skills]</text>
+    <text data-field="description" x="841.25" y="2382.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Refute the exact candidate</text>
   </g>
 <g class="node" data-id="gates" data-type-label="Container" >
-    <rect x="1150.00" y="1530.00" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
-<text data-field="label" x="1270.00" y="1587.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Deterministic checks</text>
-    <text data-field="technology" x="1270.00" y="1603.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: Scripts, make, test suites]</text>
-    <text data-field="description" x="1270.00" y="1619.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Same result on the same commit</text>
+    <rect x="1101.25" y="2293.00" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="1221.25" y="2342.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Checks</text>
+    <text data-field="technology" x="1221.25" y="2358.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic"><tspan x="1221.25" y="2358.00">[Container: Tests, validators,</tspan><tspan x="1221.25" y="2374.00">foundations, make check]</tspan></text>
+    <text data-field="description" x="1221.25" y="2390.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Same result on the same commit</text>
   </g>
 <g class="node database" data-id="records" data-type-label="Container" >
-    <path d="M 1070.00 1752.00 L 1070.00 1858.00 A 120.00 12 0 0 0 1310.00 1858.00 L 1310.00 1752.00 A 120.00 12 0 0 0 1070.00 1752.00 Z" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
-    <path d="M 1070.00 1752.00 A 120.00 12 0 0 1 1310.00 1752.00" fill="none" stroke="#1168BD" stroke-width="2" />
-<text data-field="label" x="1190.00" y="1789.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Delivery records</text>
-    <text data-field="technology" x="1190.00" y="1805.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: Markdown in the repository]</text>
-    <text data-field="description" x="1190.00" y="1821.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif"><tspan x="1190.00" y="1821.00">VISION ROADMAP STATUS</tspan><tspan x="1190.00" y="1837.00">CHANGELOG</tspan></text>
-  </g>
-<g class="node database" data-id="queue" data-type-label="Container" >
-    <path d="M 1000.00 912.00 L 1000.00 1018.00 A 120.00 12 0 0 0 1240.00 1018.00 L 1240.00 912.00 A 120.00 12 0 0 0 1000.00 912.00 Z" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
-    <path d="M 1000.00 912.00 A 120.00 12 0 0 1 1240.00 912.00" fill="none" stroke="#1168BD" stroke-width="2" />
-<text data-field="label" x="1120.00" y="957.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Human queue (planned)</text>
-    <text data-field="technology" x="1120.00" y="973.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: Local file, not committed]</text>
-    <text data-field="description" x="1120.00" y="989.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">What waits on each person</text>
-  </g>
-<g class="node" data-id="tracker" data-type-label="Software System" >
-    <rect x="745.00" y="1990.00" width="260.00" height="140.00" rx="6" ry="6" fill="#FFFFFF" stroke="#BF101D" stroke-width="2" />
-<text data-field="label" x="875.00" y="2052.00" fill="#BF101D" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Issue tracker</text>
-    <text data-field="technology" x="875.00" y="2068.00" fill="#BF101D" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Software System]</text>
-    <text data-field="description" x="875.00" y="2084.00" fill="#BF101D" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">GitHub or Jira: work and proof</text>
+    <path d="M 1386.25 2298.00 L 1386.25 2418.00 A 120.00 12 0 0 0 1626.25 2418.00 L 1626.25 2298.00 A 120.00 12 0 0 0 1386.25 2298.00 Z" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+    <path d="M 1386.25 2298.00 A 120.00 12 0 0 1 1626.25 2298.00" fill="none" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="1506.25" y="2334.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Delivery records</text>
+    <text data-field="technology" x="1506.25" y="2350.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic"><tspan x="1506.25" y="2350.00">[Container: Repository, TSA/SA tracker,</tspan><tspan x="1506.25" y="2366.00">issue tracker, HITL queue]</tspan></text>
+    <text data-field="description" x="1506.25" y="2382.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif"><tspan x="1506.25" y="2382.00">VISION ROADMAP STATUS</tspan><tspan x="1506.25" y="2398.00">CHANGELOG; work, deltas and waits</tspan></text>
   </g>
 <g class="node" data-id="outcome" data-type-label="Software System" >
-    <rect x="1630.00" y="1990.00" width="260.00" height="140.00" rx="6" ry="6" fill="#FFFFFF" stroke="#ED8609" stroke-width="2" />
-<text data-field="label" x="1760.00" y="2052.00" fill="#B35F00" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Value outcome</text>
-    <text data-field="technology" x="1760.00" y="2068.00" fill="#B35F00" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Software System]</text>
-    <text data-field="description" x="1760.00" y="2084.00" fill="#B35F00" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">The metric the project declared</text>
+    <rect x="1233.75" y="2550.00" width="260.00" height="140.00" rx="6" ry="6" fill="#FFFFFF" stroke="#BF101D" stroke-width="2" />
+<text data-field="label" x="1363.75" y="2612.00" fill="#BF101D" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Value outcome</text>
+    <text data-field="technology" x="1363.75" y="2628.00" fill="#BF101D" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Software System]</text>
+    <text data-field="description" x="1363.75" y="2644.00" fill="#BF101D" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">The metric the project declared</text>
   </g>
     </g>
     <g class="edges">
 <g class="edge" data-id="rel-0">
-    <path class="edge-hit-area" d="M772.90,200.00 L807.50,200.00 L807.50,407.75 L718.49,407.75 L718.49,755.00 L760.00,755.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
-    <path d="M772.90,200.00 L807.50,200.00 L807.50,407.75 L718.49,407.75 L718.49,755.00 L760.00,755.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-sync)" />
-    <text x="718.49" y="644.83" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Sets goals with</text>
+    <path class="edge-hit-area" d="M180.00,286.00 L934.50,479.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M180.00,286.00 L934.50,479.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="557.25" y="376.50" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Starts a session with</text>
   </g>
 <g class="edge" data-id="rel-1">
-    <path class="edge-hit-area" d="M937.50,280.00 L937.50,407.75 L1024.00,407.75 L1024.00,755.00 L1000.00,755.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
-    <path d="M937.50,280.00 L937.50,407.75 L1024.00,407.75 L1024.00,755.00 L1000.00,755.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
-    <text x="1024.00" y="644.83" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Sets intent with</text>
+    <path class="edge-hit-area" d="M934.50,609.00 L934.50,639.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M934.50,609.00 L934.50,639.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-async)" stroke-dasharray="8,4" />
+    <text x="934.50" y="618.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Orients sessions for</text>
   </g>
 <g class="edge" data-id="rel-2">
-    <path class="edge-hit-area" d="M1197.50,280.00 L1197.50,755.00 L1000.00,755.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
-    <path d="M1197.50,280.00 L1197.50,755.00 L1000.00,755.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
-    <text x="1197.50" y="511.50" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Asks progress of</text>
+    <path class="edge-hit-area" d="M180.00,286.00 L180.00,704.00 L814.50,704.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M180.00,286.00 L180.00,704.00 L814.50,704.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-sync)" />
+    <text x="497.25" y="698.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Brings every ask to</text>
   </g>
 <g class="edge" data-id="rel-3">
-    <path class="edge-hit-area" d="M1457.50,280.00 L1457.50,755.00 L1000.00,755.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
-    <path d="M1457.50,280.00 L1457.50,755.00 L1000.00,755.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
-    <text x="1457.50" y="511.50" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Plans and builds via</text>
+    <path class="edge-hit-area" d="M934.50,769.00 L934.50,918.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M934.50,769.00 L934.50,918.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-sync)" />
+    <text x="934.50" y="837.50" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Routes intent to</text>
   </g>
 <g class="edge" data-id="rel-4">
-    <path class="edge-hit-area" d="M1717.50,280.00 L880.00,690.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
-    <path d="M1717.50,280.00 L880.00,690.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
-    <text x="1298.75" y="479.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Asks for proof via</text>
+    <path class="edge-hit-area" d="M440.00,286.00 L440.00,983.00 L814.50,983.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M440.00,286.00 L440.00,983.00 L814.50,983.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="440.00" y="628.50" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Accepts the baseline from</text>
   </g>
 <g class="edge" data-id="rel-5">
-    <path class="edge-hit-area" d="M1977.50,280.00 L880.00,690.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
-    <path d="M1977.50,280.00 L880.00,690.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
-    <text x="1428.75" y="479.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Pursues goals via</text>
+    <path class="edge-hit-area" d="M814.50,983.00 L271.25,983.00 L271.25,2293.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M814.50,983.00 L271.25,983.00 L271.25,2293.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-async)" stroke-dasharray="8,4" />
+    <text x="271.25" y="1632.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Challenged on value by</text>
   </g>
 <g class="edge" data-id="rel-6">
-    <path class="edge-hit-area" d="M880.00,623.50 L880.00,690.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
-    <path d="M880.00,623.50 L880.00,690.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-async)" stroke-dasharray="8,4" />
-    <text x="880.00" y="650.75" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Orients sessions for</text>
+    <path class="edge-hit-area" d="M934.50,1048.00 L934.50,1116.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M934.50,1048.00 L934.50,1116.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-sync)" />
+    <text x="934.50" y="1076.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Hands accepted scope to</text>
   </g>
 <g class="edge" data-id="rel-7">
-    <path class="edge-hit-area" d="M880.00,820.00 L880.00,860.00 L960.00,860.00 L960.00,1805.00 L1070.00,1805.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
-    <path d="M880.00,820.00 L880.00,860.00 L960.00,860.00 L960.00,1805.00 L1070.00,1805.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
-    <text x="960.00" y="1326.50" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Reads state from</text>
+    <path class="edge-hit-area" d="M700.00,286.00 L700.00,1181.00 L814.50,1181.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M700.00,286.00 L700.00,1181.00 L814.50,1181.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="700.00" y="727.50" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Decides TSA and ADRs from</text>
   </g>
 <g class="edge" data-id="rel-8">
-    <path class="edge-hit-area" d="M880.00,820.00 L880.00,860.00 L960.00,860.00 L960.00,1951.00 L875.00,1951.00 L875.00,1990.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
-    <path d="M880.00,820.00 L880.00,860.00 L960.00,860.00 L960.00,1951.00 L875.00,1951.00 L875.00,1990.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
-    <text x="960.00" y="1399.50" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Reads and files in</text>
+    <path class="edge-hit-area" d="M814.50,1181.00 L556.25,1181.00 L556.25,2293.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M814.50,1181.00 L556.25,1181.00 L556.25,2293.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-async)" stroke-dasharray="8,4" />
+    <text x="556.25" y="1731.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Checked on policy and cost by</text>
   </g>
 <g class="edge" data-id="rel-9">
-    <path class="edge-hit-area" d="M880.00,820.00 L1120.00,900.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
-    <path d="M880.00,820.00 L1120.00,900.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
-    <text x="1000.00" y="854.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Lists waits in</text>
+    <path class="edge-hit-area" d="M934.50,1246.00 L934.50,1326.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M934.50,1246.00 L934.50,1326.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-sync)" />
+    <text x="934.50" y="1280.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Dispatches agreed plan to</text>
   </g>
 <g class="edge" data-id="rel-10">
-    <path class="edge-hit-area" d="M880.00,820.00 L200.00,900.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
-    <path d="M880.00,820.00 L200.00,900.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-sync)" />
-    <text x="540.00" y="854.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Confirms scope with</text>
+    <path class="edge-hit-area" d="M1055.40,203.00 L1084.00,203.00 L1084.00,1391.00 L1054.50,1391.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M1055.40,203.00 L1084.00,203.00 L1084.00,1391.00 L1054.50,1391.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="1084.00" y="791.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Answers a halted lane in</text>
   </g>
 <g class="edge" data-id="rel-11">
-    <path class="edge-hit-area" d="M880.00,820.00 L500.00,900.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
-    <path d="M880.00,820.00 L500.00,900.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
-    <text x="690.00" y="854.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Seeks oversight from</text>
+    <path class="edge-hit-area" d="M814.50,1391.00 L638.13,1391.00 L638.13,2226.75 L841.25,2226.75 L841.25,2293.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M814.50,1391.00 L638.13,1391.00 L638.13,2226.75 L841.25,2226.75 L841.25,2293.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-async)" stroke-dasharray="8,4" />
+    <text x="638.13" y="1802.88" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Candidate refuted by</text>
   </g>
 <g class="edge" data-id="rel-12">
-    <path class="edge-hit-area" d="M880.00,820.00 L800.00,900.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
-    <path d="M880.00,820.00 L800.00,900.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
-    <text x="840.00" y="854.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Seeks decisions from</text>
+    <path class="edge-hit-area" d="M934.50,1456.00 L934.50,1536.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M934.50,1456.00 L934.50,1536.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-sync)" />
+    <text x="934.50" y="1490.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Submits work to</text>
   </g>
 <g class="edge" data-id="rel-13">
-    <path class="edge-hit-area" d="M880.00,820.00 L1420.00,900.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
-    <path d="M880.00,820.00 L1420.00,900.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-sync)" />
-    <text x="1150.00" y="854.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Dispatches tickets to</text>
+    <path class="edge-hit-area" d="M1220.00,283.00 L1220.00,1601.00 L1054.50,1601.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M1220.00,283.00 L1220.00,1601.00 L1054.50,1601.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="1220.00" y="936.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Judges proof mapped by</text>
   </g>
 <g class="edge" data-id="rel-14">
-    <path class="edge-hit-area" d="M1420.00,1030.00 L1420.00,1146.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
-    <path d="M1420.00,1030.00 L1420.00,1146.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-sync)" />
-    <text x="1420.00" y="1082.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Submits work to</text>
+    <path class="edge-hit-area" d="M1054.50,1601.00 L1221.25,1601.00 L1221.25,2293.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M1054.50,1601.00 L1221.25,1601.00 L1221.25,2293.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="1221.25" y="1941.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Proves work with</text>
   </g>
 <g class="edge" data-id="rel-15">
-    <path class="edge-hit-area" d="M1420.00,1276.00 L1270.00,1530.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
-    <path d="M1420.00,1276.00 L1270.00,1530.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
-    <text x="1345.00" y="1397.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Proves work with</text>
+    <path class="edge-hit-area" d="M934.50,1666.00 L984.77,1716.50" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M934.50,1666.00 L984.77,1716.50" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-sync)" />
+    <text x="959.64" y="1685.25" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Passes verified candidate to</text>
   </g>
 <g class="edge" data-id="rel-16">
-    <path class="edge-hit-area" d="M1420.00,1276.00 L1560.00,1320.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
-    <path d="M1420.00,1276.00 L1560.00,1320.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-sync)" />
-    <text x="1490.00" y="1292.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Passes candidate to</text>
+    <path class="edge-hit-area" d="M1480.00,283.00 L1480.00,1781.50 L1104.78,1781.50" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M1480.00,283.00 L1480.00,1781.50 L1104.78,1781.50" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="1480.00" y="1026.25" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Approves release prepared by</text>
   </g>
 <g class="edge" data-id="rel-17">
-    <path class="edge-hit-area" d="M1560.00,1450.00 L1270.00,1530.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
-    <path d="M1560.00,1450.00 L1270.00,1530.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
-    <text x="1415.00" y="1484.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Checks release with</text>
+    <path class="edge-hit-area" d="M984.77,1846.50 L1221.25,2293.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M984.77,1846.50 L1221.25,2293.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="1103.01" y="2063.75" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Checks release with</text>
   </g>
 <g class="edge" data-id="rel-18">
-    <path class="edge-hit-area" d="M1560.00,1450.00 L1570.00,1530.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
-    <path d="M1560.00,1450.00 L1570.00,1530.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-sync)" />
-    <text x="1565.00" y="1484.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Reports release to</text>
+    <path class="edge-hit-area" d="M984.77,1846.50 L874.48,1995.50" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M984.77,1846.50 L874.48,1995.50" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-sync)" />
+    <text x="929.63" y="1915.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Hands release evidence to</text>
   </g>
 <g class="edge" data-id="rel-19">
-    <path class="edge-hit-area" d="M1570.00,1660.00 L1190.00,1740.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
-    <path d="M1570.00,1660.00 L1190.00,1740.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-sync)" />
-    <text x="1380.00" y="1694.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Writes entries in</text>
+    <path class="edge-hit-area" d="M1740.00,286.00 L1740.00,2060.50 L994.48,2060.50" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M1740.00,286.00 L1740.00,2060.50 L994.48,2060.50" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="1740.00" y="1167.25" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Judges value from status by</text>
   </g>
 <g class="edge" data-id="rel-20">
-    <path class="edge-hit-area" d="M1190.00,1870.00 L1760.00,1990.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
-    <path d="M1190.00,1870.00 L1760.00,1990.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-sync)" />
-    <text x="1475.00" y="1924.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Evidences movement of</text>
+    <path class="edge-hit-area" d="M994.48,2060.50 L1506.25,2060.50 L1506.25,2286.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M994.48,2060.50 L1506.25,2060.50 L1506.25,2286.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-sync)" />
+    <text x="1250.36" y="2054.50" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Writes entries in</text>
   </g>
 <g class="edge" data-id="rel-21">
-    <path class="edge-hit-area" d="M1197.50,280.00 L1197.50,860.00 L1760.00,860.00 L1760.00,1990.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
-    <path d="M1197.50,280.00 L1197.50,860.00 L1760.00,860.00 L1760.00,1990.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
-    <text x="1760.00" y="1419.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Judges movement of</text>
+    <path class="edge-hit-area" d="M1506.25,2430.00 L1363.75,2550.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M1506.25,2430.00 L1363.75,2550.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-sync)" />
+    <text x="1435.00" y="2484.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Evidence movement of</text>
   </g>
     </g>
   </g>

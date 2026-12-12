@@ -104,6 +104,7 @@ work; a seed validation alone does not make a project ready for production.
 | Shared operating contract | `operating-model-bootstrap` |
 | Work decomposition and routing | `delivery-orchestrator` |
 | System design and ADRs | `the-architect` |
+| Target solution architecture and its delta tracker | `target-solution-architecture` |
 | Requirements and acceptance criteria | `spec-first-delivery` |
 | Adversarial self-review | `adversarial-gate` |
 | Domain correctness | `domain-validator` |

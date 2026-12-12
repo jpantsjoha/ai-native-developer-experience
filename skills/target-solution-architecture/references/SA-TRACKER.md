@@ -19,8 +19,9 @@ living in one person's head.
 | `platform` | An external platform or service changed: released, deprecated, a new region | Platform research ([REVIEW.md](REVIEW.md), research validation) |
 | `standards` | A client standard arrived, changed, or is still missing | Architecture board preparation |
 
-Open statuses: `Open`, `Drift`, `In design`, `Waiting`. Closed: `Closed`, `Agreed`,
-`Superseded`, `Rejected`. A row is closed by the decision or the TSA version that resolved
+Open statuses: `Open`, `Drift`, `In design`, `Waiting`. Closed: `Closed`, `Decided`,
+`Resolved`, `Done`, `Agreed`, `Superseded`, `Rejected`. Escape a pipe inside a cell as
+`\|`; a row with the wrong number of cells should count as open and unclassified. A row is closed by the decision or the TSA version that resolved
 it. Scope itself is decided by scope check and the people who own it, never in the
 tracker: the tracker records the architectural effect and points to the same record.
 
@@ -60,7 +61,9 @@ Vectors (use these words; the harness counts open rows by vector):
 - funding: the target needs something the contract does not fund
 - platform: an external platform or service changed (released, deprecated, new region)
 - standards: a client standard arrived, changed, or is still missing
-Open statuses: Open, Drift, In design, Waiting. Closed: Closed, Agreed, Superseded, Rejected.
+Open statuses: Open, Drift, In design, Waiting. Closed: Closed, Decided, Resolved, Done,
+Agreed, Superseded, Rejected. A row the harness cannot read (wrong number of cells) counts
+as open and unclassified; escape a pipe inside a cell as \|.
 Example row:
 | D-1 | 2030-03-12 | sources | Weekly call, 2030-03-11 | A second news provider proposed | A new source and its licence | Not in the SOW | Data lead | Open |
 -->

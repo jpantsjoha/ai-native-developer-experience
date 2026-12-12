@@ -51,7 +51,8 @@ without anyone remembering to look.
 2. **Propose the TSA change it implies** (a capability row, a source row, a container, a
    tag from `missing` to built, a renamed component) as a diff for the tech lead. Never
    change a capability's SOW position, the status or the owner on your own authority.
-3. **Close the row** with the decision or the TSA version that resolved it.
+3. **Close the row** (`Closed`, `Decided` or `Superseded`) with the decision or the TSA
+   version that resolved it.
 
 Signals feed the tracker: scope check logs `scope`; design and ADR coherence log `build`
 and `design`; signal reconciliation logs `sources` and `scope`; the platform research logs

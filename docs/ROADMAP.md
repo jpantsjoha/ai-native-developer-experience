@@ -8,8 +8,10 @@ detailed plans and experiments are maintained outside this repository.
 code-quality controls (new skills, hooks, or ratchets) are frozen while **Milestone 3**
 produces objective delivery-value evidence. Explicit exemptions: (1) Milestone 3's first
 deliverable — the `OUT-001` Value Outcome Contract schema (reserved ID, to be authored and
-accepted before implementation) and its `validate_delivery.py` check — and (2) surgical
-defect fixes to already-shipped `v0.8.0` controls. Milestones 4 and 5 are paused for
+accepted before implementation) and its `validate_delivery.py` check — (2) surgical
+defect fixes to already-shipped `v0.8.0` controls, and (3) the
+`target-solution-architecture` skill, a delivery method rather than a control, exempted by
+JP on 12 December 2026. Milestones 4 and 5 are paused for
 net-new controls while Milestone 3 takes priority for `v0.9.0`. The freeze is lifted or
 revised only by JP (`@jpantsjoha`) once the Milestone 3 trial reports its findings
 (whether positive, null, or negative).

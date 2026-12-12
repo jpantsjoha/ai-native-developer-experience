@@ -68,8 +68,10 @@ or an agreed target container). Quote the row. Anything other than aligned goes 
 tech lead and product owner as a warning with that evidence; `product-owner` and
 `the-architect` own the decision, and the work is built only once a decision is recorded.
 An agent never changes a capability's SOW position itself. Where an engagement past week
-six has no TSA, say so and offer to start one with `the-architect`.
-The [TSA template](../the-architect/references/TSA-TEMPLATE.md) has the full table.
+six has no TSA, say so and offer to start one with `target-solution-architecture`, and log anything other than
+aligned as a delta in its SA tracker. Its
+[outline](../target-solution-architecture/references/TSA-OUTLINE.md#scope-delta-cross-check)
+has the full table.
 
 ## Who asks, and which roles answer
 

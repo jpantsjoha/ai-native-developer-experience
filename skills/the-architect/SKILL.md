@@ -20,11 +20,10 @@ This skill is for decisions that persist — the ones that are expensive to reve
 ## Target solution architecture (TSA)
 
 Every engagement writes a TSA by the end of week six: the shared "where we're going" that
-people and agents steer by, because a statement of work is too generic to. Use
-[the TSA template](references/TSA-TEMPLATE.md): purpose and North Star, horizons,
-capabilities with an `In SOW: Yes / Partly / No` column and one epic each, C4 containers
-today and at the target with discussed items dashed, gaps linked to ADRs, and delivery
-items kept in a separate tracker.
+people and agents steer by, because a statement of work is too generic to. The
+[`target-solution-architecture`](../target-solution-architecture/SKILL.md) skill creates,
+updates and reviews it, with its outline, C4 views, delta tracker and review. This skill
+owns the decisions the TSA's "Gaps and decisions" table points to: each one is an ADR.
 
 - **The tech lead owns it.** The tech lead accepts each version and keeps it current;
   agents draft, diagram and cross-check, but never accept a version or change a

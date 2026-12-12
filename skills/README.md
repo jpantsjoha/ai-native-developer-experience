@@ -14,7 +14,7 @@ assistant expects a different location; do not maintain divergent skill constitu
 
 ---
 
-## The 27 Skills
+## The 28 Skills
 
 | Skill | One-line purpose |
 |---|---|
@@ -28,6 +28,7 @@ assistant expects a different location; do not maintain divergent skill constitu
 | [`release-manager`](./release-manager/SKILL.md) | SemVer release process governance: ADR, changelog discipline, tag authority, pipeline wiring |
 | [`delivery-orchestrator`](./delivery-orchestrator/SKILL.md) | Decompose an epic into atomic parallel tasks; route to the right skill; owns delivery controls |
 | [`the-architect`](./the-architect/SKILL.md) | Architecture decisions, trade-off analysis, ADR authoring — routes cloud decisions to the matching vendor expert |
+| [`target-solution-architecture`](./target-solution-architecture/SKILL.md) | Create, update and review the engagement's target solution architecture: outline, C4 views as text, delta tracker by vector, coherence and research review |
 | [`governance-guardrail`](./governance-guardrail/SKILL.md) | Enterprise policy, compliance, and approved-vendor alignment — triggered at R2/R3, feeds adversarial-gate |
 | [`cloud-expert`](./cloud-expert/SKILL.md) | Cloud guardrails for GCP, AWS, Azure and Alibaba Cloud: identity least-privilege, mechanical policy, data boundaries, residency, cost, official-source validation — one procedure, four vendor references |
 | [`adk-expert`](./adk-expert/SKILL.md) | Google ADK orchestration patterns; boundaries not tutorials |

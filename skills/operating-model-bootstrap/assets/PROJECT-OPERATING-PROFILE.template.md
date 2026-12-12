@@ -151,6 +151,7 @@ never grants authority.
 | Acceptance-to-check coverage | `test-strategy` | <path or equivalent> | <owner / trigger> |
 | Decomposition and routing | `delivery-orchestrator` | <path or equivalent> | <owner / trigger> |
 | System design and ADRs | `the-architect` | <path or equivalent> | <owner / trigger> |
+| Target solution architecture and its delta tracker | `target-solution-architecture` | <docs repo>/docs/tsa/ | <tech lead / by week six, monthly, on each delta> |
 | Requirements and acceptance contract | `spec-first-delivery` | <path or equivalent> | <owner / trigger> |
 | Adversarial self-refutation | `adversarial-gate` | <path or equivalent> | <owner / trigger> |
 | Domain-specific correctness | `domain-validator` | <path or equivalent> | <owner / trigger> |

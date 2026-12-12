@@ -10,6 +10,18 @@ packaging version (originally `join-the-team`, now DevEx Charter) declared in th
 
 ## [Unreleased]
 
+### Added
+
+- `target-solution-architecture` skill: creates, updates and reviews an engagement's target
+  solution architecture (TSA) from its intent, with an eleven-section outline, C4 views as
+  text (C4X), a solution architecture tracker that records deltas by vector (scope, build,
+  design, sources, naming, funding, platform, standards), and a facts, coherence, research
+  and quality review before a version leaves draft. The TSA outline moves here from
+  `the-architect`. Exempted from the control-scope freeze by JP on 12 December 2026.
+- Week-six TSA milestone in `operating-model-bootstrap` (initialised, customised, enabled),
+  with a deterministic session-start reminder pattern; TSA cross-check for new work in
+  `delivery-orchestrator`.
+
 ## [0.8.1](https://github.com/jpantsjoha/ai-native-developer-experience/releases/tag/v0.8.1) — 2026-12-01
 
 ### Fixed

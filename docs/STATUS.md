@@ -2,16 +2,18 @@
 
 ## Current release
 
-As of 30 November 2026 the latest published release is
-[v0.8.0](https://github.com/jpantsjoha/ai-native-developer-experience/releases/tag/v0.8.0)
-(released 26 November 2026; annotated tag `bed252cecf652b3a23b367b6450c5d3441f10c5e` on the
-[release pull request 51](https://github.com/jpantsjoha/ai-native-developer-experience/pull/51)
-merge commit `8dd02dfb2eb1a2e95d7df46b06c51cd2f64f2e54`, tree
-`e55cca8215e5cadaa3d031d5f3af40a0ab077de6` identical to reviewed candidate `3d2e094`, GitHub
-release verified). It carries `design-steward` (27 skills), `scripts/literal_ratchet.py`,
-the hook templates and existing-repo adoption flags (`--adopt-only`, `--register-settings`,
-`--install-precommit`, `--make-targets`), and the operator-queue validator and migration
-tooling (`scripts/hitl_queue.py`, `HITL/OPERATOR/README.md`, `make hitl`).
+As of 12 December 2026 the latest published release is
+[v0.8.1](https://github.com/jpantsjoha/ai-native-developer-experience/releases/tag/v0.8.1)
+(released 1 December 2026 on `main` commit `05096e2`, shipping
+[pull request 56](https://github.com/jpantsjoha/ai-native-developer-experience/pull/56)
+and [pull request 57](https://github.com/jpantsjoha/ai-native-developer-experience/pull/57):
+`ADR-007` acceptance, the 30 November 2026 control-scope freeze, and surgical defect fixes
+for [#53](https://github.com/jpantsjoha/ai-native-developer-experience/issues/53),
+[#54](https://github.com/jpantsjoha/ai-native-developer-experience/issues/54), and
+[#55](https://github.com/jpantsjoha/ai-native-developer-experience/issues/55)).
+Earlier [v0.8.0](https://github.com/jpantsjoha/ai-native-developer-experience/releases/tag/v0.8.0)
+(26 November 2026) introduced `design-steward`, `scripts/literal_ratchet.py`, the hook
+templates, existing-repo adoption flags, and `scripts/hitl_queue.py`.
 The 0.6 line onward keeps the rename backward compatible: `devex-charter` for new
 installs, `join-the-team` as a legacy alias. Existing installations do not update
 automatically: follow the [migration guide](install/rebrand.md). The tag/release record
@@ -21,20 +23,22 @@ owns publication state; a version in a manifest alone is not publication. See th
 
 ## Merged, not yet released
 
-- **0.8.1** is the patch release candidate in
-  [pull request 56](https://github.com/jpantsjoha/ai-native-developer-experience/pull/56):
-  the manifests read `0.8.1` and [CHANGELOG](../CHANGELOG.md) carries its section. It
-  ships [pull request 57](https://github.com/jpantsjoha/ai-native-developer-experience/pull/57)
-  (fixing [#53](https://github.com/jpantsjoha/ai-native-developer-experience/issues/53),
-  [#54](https://github.com/jpantsjoha/ai-native-developer-experience/issues/54), and
-  [#55](https://github.com/jpantsjoha/ai-native-developer-experience/issues/55)), the
-  `ADR-007` acceptance, and the 30 November 2026 control-scope freeze. Publication is
-  recorded under Current release once the `v0.8.1` tag and GitHub release are verified.
+- **0.9.0** is the minor release candidate in
+  [pull request 58](https://github.com/jpantsjoha/ai-native-developer-experience/pull/58):
+  the manifests read `0.9.0` and [CHANGELOG](../CHANGELOG.md) carries its section. It
+  ships `target-solution-architecture` (28 skills), the week-six TSA adoption stages,
+  opt-in deterministic `foundations-check` and `foundations-config` SessionStart /
+  SA-tracker templates, the operating profile's linked-repository and external
+  source-of-truth registry tables, draft `TCO-001`, [ABOUT.md](../ABOUT.md), the updated
+  [README.md](../README.md) Charter overview, and updated 28-skill C4X diagrams (vertical
+  4-band operating model and full delivery-value orchestration). Publication is recorded
+  under Current release once the `v0.9.0` tag and GitHub release are verified.
 
 ## Active policy and recent decisions
 
-- **Control-scope freeze (30 November 2026):** Policy, exemptions and exit rule are owned
-  by [ROADMAP](ROADMAP.md) (Milestone 3 is the active priority for `v0.9.0`).
+- **Control-scope freeze (30 November 2026; exemption #3 on 12 December 2026):** Policy,
+  exemptions and exit rule are owned by [ROADMAP](ROADMAP.md) (Milestone 3 is the active
+  priority for `v0.10.0`).
 - **[ADR-007](../architecture/decisions/ADR-007-canonical-adr-format.md) accepted
   (30 November 2026):** JP ratified the canonical ADR format and Python 3.9+ local floor
   decision (shipped in `v0.7.1`,
@@ -49,9 +53,9 @@ owns publication state; a version in a manifest alone is not publication. See th
   in [pull request 57](https://github.com/jpantsjoha/ai-native-developer-experience/pull/57)
   for `v0.8.1`. Remaining open follow-ups:
   [issue #52](https://github.com/jpantsjoha/ai-native-developer-experience/issues/52)
-  (first-setup `make doctor` warnings), updating both C4X diagrams to include
-  `design-steward` (26 of 27 skills currently drawn), and preserving `.claude/settings.json`
-  formatting on registration (cosmetic, tracked in development issue 38).
+  (first-setup `make doctor` warnings) and preserving `.claude/settings.json` formatting
+  on registration (cosmetic, tracked in development issue 38). Both C4X diagrams now cover
+  all 28 skills (`design-steward` and `target-solution-architecture` included).
 - **Adoption modes and the human-in-the-loop queue**: specification
   [AMH-001](../requirements/ADOPTION-MODES-HITL.md) and
   [ADR-006](../architecture/decisions/ADR-006-adoption-modes-and-hitl-queue.md) were
@@ -60,9 +64,10 @@ owns publication state; a version in a manifest alone is not publication. See th
   scope freeze).
 - **The orchestrator as the default entry**: released in 0.7.0 (session commands aligned in
   0.7.1, [pull request 46](https://github.com/jpantsjoha/ai-native-developer-experience/pull/46)).
-  All 25 specialist skills (including `design-steward`) pass `tests/test_orchestrator_entry.py`
-  for entry and proof declarations. Live routing evaluation on Claude Code and Codex
-  predates `design-steward` (24 specialists covered; `design-steward` prompt pending). See
+  All 26 specialist skills (including `design-steward` and `target-solution-architecture`)
+  pass `tests/test_orchestrator_entry.py` for entry, routing table and proof declarations.
+  Live routing evaluation on Claude Code and Codex predates `design-steward` and
+  `target-solution-architecture` (24 specialists covered; new prompts pending). See
   the [routing evaluation](../evals/routing/README.md).
 
 The offline `make planning` gate (part of `make check`) validates the declared delivery

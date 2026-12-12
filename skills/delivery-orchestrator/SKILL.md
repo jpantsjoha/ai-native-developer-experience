@@ -56,22 +56,33 @@ question; do not answer it from memory.
 | The issue tracker | The scope and Definition of Done of each piece of work |
 | The human queue (`HITL/OPERATOR/`, where the project has adopted it) | Decisions and actions waiting on this person |
 | The project profile and `DELIVERY-WORKFLOW.md` | Authority, risk tiers and the checks this project runs |
-| The target solution architecture (the path in the profile's `the-architect` row, for example `docs/tsa/TSA.md` in the documentation repository) | Where the solution is going and what the SOW covers; the test of scope delta |
+| The target solution architecture and its SA tracker (the paths in the profile's `target-solution-architecture` row, for example `docs/tsa/TSA.md` and `docs/tsa/sa-tracker.md`) | Where the solution is going, what the SOW or declared scope covers, and open architectural deltas; the test of scope delta |
 
 ## Cross-check new work against the TSA
 
-Before planning a new requirement, ticket, design or ask, read the TSA and say which row
-covers it: **aligned** (an agreed capability, `In SOW: Yes`, with an epic), **partly
-covered** (`Partly` in the SOW, only discussed, or no epic yet), **scope delta** (no
-capability covers it, or `In SOW: No`) or **contradicts** (it works against the North Star
-or an agreed target container). Quote the row. Anything other than aligned goes to the
-tech lead and product owner as a warning with that evidence; `product-owner` and
-`the-architect` own the decision, and the work is built only once a decision is recorded.
-An agent never changes a capability's SOW position itself. Where an engagement past week
-six has no TSA, say so and offer to start one with `target-solution-architecture`, and log anything other than
-aligned as a delta in its SA tracker. Its
-[outline](../target-solution-architecture/references/TSA-OUTLINE.md#scope-delta-cross-check)
-has the full table.
+Before planning a new requirement, ticket, design or ask, read the TSA (when the project
+has one) and state the match in one line, quoting the row: **aligned** (an agreed
+capability, `In SOW: Yes` or in declared scope, with an epic), **partly covered**
+(`Partly` in the SOW, only discussed, or no epic yet), **scope delta** (no capability
+covers it, or `In SOW: No`) or **contradicts** (it works against the North Star or an
+agreed target container).
+
+Anything other than **aligned** is a loud warning to the tech lead (architect archetype)
+and product owner with that evidence:
+
+1. Bring in `target-solution-architecture` (Update mode) to log the delta in the SA
+   tracker with its vector (`scope`, `build`, `design`, `sources`, `naming`, `funding`,
+   `platform`, `standards`) and advise whether to review or revise the TSA.
+2. `product-owner` and the tech lead (`the-architect` for ADRs) own the decision; the work
+   is built only once a decision is recorded. An agent never changes a capability's SOW
+   position or TSA status on its own authority.
+
+Where an engagement past week six has no TSA, say so and offer to start one with
+`target-solution-architecture`. Adopting the opt-in deterministic `foundations-check`
+SessionStart hook surfaces both the week-four/six TSA milestone and open or aging
+SA-tracker deltas at every session start. See the
+[TSA outline](../target-solution-architecture/references/TSA-OUTLINE.md#scope-delta-cross-check)
+and [SA tracker](../target-solution-architecture/references/SA-TRACKER.md).
 
 ## Who asks, and which roles answer
 
@@ -83,7 +94,7 @@ each domain; a solo owner holds every row.
 | Solo owner | "get this done", "plan it", "create a ticket", "what next" | All, in the order the work needs |
 | Product owner | priority, requirement, user journey, adoption, "aligned with the vision" | `product-owner`, `spec-first-delivery`, `cxo-oversight` |
 | Delivery director | progress, blocked, "on track", "waits on me", golden thread | `sitrep`, `release-manager`, `wrap-it-up` |
-| Technical lead | decision, trade-off, design, review, "break this into tasks" | `the-architect`, `adversarial-gate`, `pr-reviewer`, `cloud-expert`, `adk-expert` |
+| Technical lead | decision, trade-off, design, target architecture, TSA, review, "break this into tasks" | `the-architect`, `target-solution-architecture`, `adversarial-gate`, `pr-reviewer`, `cloud-expert`, `adk-expert` |
 | Designer or UI lead | screen, panel, menu, widget, theme, "inconsistent UI", design language | `design-steward`, `test-strategy` |
 | QA lead | quality, proof, definition of done, evidence, "try to break it" | The quality sequence below |
 | Data or SRE specialist | live, errors, cost, performance, "ready to release" | `cloud-checkup`, `release-readiness`, `cost-guardrail`, `frontend-performance-audit`, `system-performance-guardrail` |
@@ -169,6 +180,7 @@ dependencies, status and delivery links. Check in-flight owners before selecting
 | Material strategic, cost/risk or operating ownership decision | `cxo-oversight` |
 | Acceptance coverage and executable user-path checks | `test-strategy` |
 | Architecture decision or trade-off | `the-architect` |
+| Target solution architecture (TSA), week-six target, SA delta tracker, or scope-delta review | `target-solution-architecture` |
 | High-stakes design review | `adversarial-gate` |
 | Pre-deployment go/no-go | `release-readiness` |
 | Release process governance, SemVer, ADR, changelog | `release-manager` |

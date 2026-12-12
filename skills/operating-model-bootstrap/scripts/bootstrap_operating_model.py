@@ -61,6 +61,14 @@ ADOPT_STEPS = {
         "starter literal-ratchet config (edit globs and rules; then --update-baseline once)",
         [("ratchet.config.example.json", ".devex/ratchet.config.json")],
     ),
+    "foundations-check": (
+        "deterministic SessionStart TSA milestone and SA-tracker delta check (warn-only)",
+        [("foundations-check.py", ".devex/hooks/foundations-check.py")],
+    ),
+    "foundations-config": (
+        "starter foundations config (.devex/foundations.json; set start_date to activate)",
+        [("foundations.config.example.json", ".devex/foundations.json")],
+    ),
 }
 # A step that loads another step's file needs it beside it.
 ADOPT_NEEDS = {"config-guard": ["records-guard"]}
@@ -69,6 +77,10 @@ HOOK_EVENTS = {
     "config-guard": ("PreToolUse", "Edit|Write|MultiEdit|NotebookEdit|Bash"),
     "ui-context": ("PreToolUse", "Edit|Write|MultiEdit"),
     "post-edit-ratchet": ("PostToolUse", "Edit|Write|MultiEdit"),
+    "foundations-check": ("SessionStart", "startup|clear|compact"),
+}
+HOOK_ARGS = {
+    "foundations-check": " --session-start",
 }
 
 
@@ -145,7 +157,7 @@ def parse_args() -> argparse.Namespace:
         "--make-targets",
         action="store_true",
         help="Write .devex/harness.mk (harness-install, harness-status, ratchet, "
-        "ratchet-raise, registration-audit) and add one include line to an existing Makefile.",
+        "ratchet-raise, registration-audit, foundations) and add one include line to an existing Makefile.",
     )
     parser.add_argument(
         "--dry-run",
@@ -192,7 +204,7 @@ def assets_dir() -> Path:
 def hook_command(name: str) -> str:
     """Settings command for a hook step; $CLAUDE_PROJECT_DIR finds it from any session cwd."""
 
-    return f'python3 "$CLAUDE_PROJECT_DIR"/.devex/hooks/{name}.py'
+    return f'python3 "$CLAUDE_PROJECT_DIR"/.devex/hooks/{name}.py{HOOK_ARGS.get(name, "")}'
 
 
 def plan_settings(target: Path, steps: list[str]) -> tuple[dict | None, list[str], str | None]:
@@ -470,7 +482,7 @@ def main() -> int:
                 event, matcher = HOOK_EVENTS[name]
                 print(f"NEXT register {name} yourself in .claude/settings.json under hooks."
                       f"{event} (matcher \"{matcher}\"): command "
-                      f"\"python3 $CLAUDE_PROJECT_DIR/.devex/hooks/{name}.py\"; "
+                      f"'{hook_command(name)}'; "
                       "nothing is enabled automatically (or rerun with --register-settings)")
 
     if args.install_precommit:

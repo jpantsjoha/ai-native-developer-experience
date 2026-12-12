@@ -22,8 +22,9 @@ bottom up. It starts where the work is done, with one owner or one team and the 
 plan, build, prove and release, and gives them the means to deliver value outcomes at pace
 and scale. There are [two ways to adopt it](#two-adoption-modes): solo, where one owner
 directs the whole AI team, and team, where a named lead is accountable for each domain.
-The workflow, gates and records are the same in both. More of the thinking behind it is at
-[jpantsjoha.com](https://jpantsjoha.com).
+The workflow, gates and records are the same in both. For the story behind why I built
+this — PDLC over SDLC, the management problem, and where it has been tested — read
+[ABOUT.md](ABOUT.md) or visit [jpantsjoha.com](https://jpantsjoha.com).
 
 `devex-charter` brings planning, delivery and ticket management, model selection,
 testing, independent review and release practices into one reusable plugin. Install it
@@ -54,8 +55,60 @@ your issue tracker, provision CI, deploy an application or guarantee a performan
 [bootstrap a project](BOOTSTRAP.md). Existing projects keep their records; bootstrap
 reports conflicting contracts before writing.
 
-[Current source status](docs/STATUS.md) · [Roadmap](docs/ROADMAP.md) ·
+[About](ABOUT.md) · [Current source status](docs/STATUS.md) · [Roadmap](docs/ROADMAP.md) ·
 [Releases](https://github.com/jpantsjoha/ai-native-developer-experience/releases)
+
+## What the charter is — and how to use it
+
+DevEx Charter is an opinionated operating model for human–AI delivery. As AI agents
+commoditise routine SDLC execution, the harness standardises the mechanics — specs before
+code, risk tiers, isolated lanes, deterministic checks, independent review and release
+readiness — so you and your team can focus on the **PDLC**: user journeys, user
+experience, requirements, design and business value outcomes. Keep your Agile rituals
+(Scrum, stand-ups, Kanban) and adapt the controls to your ways of working; accountability,
+ownership and definition of done stay constant.
+
+### Documentation structure and choosing your source of truth
+
+Bootstrap seeds a default documentation layout inside your repository, and `/devex-charter:init`
+lets you keep that baseline or point to your own destination:
+
+```text
+docs/
+├── operating-model/
+│   ├── OPERATING-MANUAL.md          # unchanged universal kernel
+│   ├── PROJECT-OPERATING-PROFILE.md # roster, authority, linked repos & source-of-truth map
+│   └── DELIVERY-WORKFLOW.md         # lifecycle & Definition of Done ladder
+├── VISION.md                        # why the product exists and what success looks like
+├── ROADMAP.md                       # ordered milestones and gates
+├── STATUS.md                        # current in-flight state and blockers
+└── tsa/                             # (optional / team engagements by week 6)
+    ├── TSA.md                       # target solution architecture
+    └── sa-tracker.md                # open architectural deltas by vector
+architecture/
+└── decisions/ADR-NNN-<slug>.md      # immutable architecture decision records
+CHANGELOG.md                         # proven, merged and released history
+```
+
+**Your project decides where truth lives.** The default baseline uses this repository's
+Markdown records plus GitHub Issues. If your team keeps architecture and ADRs in a
+separate documentation/KB repository, Confluence or Notion, tracks work in Jira, Linear
+or GitLab, or shares context through Google Drive, SharePoint, Miro, Granola or Zoom,
+record those exact canonical destinations in `PROJECT-OPERATING-PROFILE.md` during
+`/devex-charter:init`. Every teammate — regardless of host (Claude Code, Antigravity,
+Kimi Code or Codex) — then grounds on the same shared context.
+
+### Incremental adoption and team-size scope
+
+Start small: initialise one repository as a solo builder or lead, verify the profile and
+source of truth, and grow adoption incrementally across the team on that same shared
+context. This harness grew out of solo/weekend projects, validation with individuals and
+small groups in the Google Developer Expert (GDE) community, and two team deliveries of
+up to roughly a dozen people owning one product and one Target Solution Architecture
+(TSA). Beyond a single product or business-value artefact (multiple sub-products or
+offshoots), replicate a separate harness and TSA per product team rather than stretching
+one shared context across everything. See [ABOUT.md](ABOUT.md) for the full context and
+links to the companion Substack essays.
 
 ## Delivery value orchestration
 
@@ -66,7 +119,7 @@ delivery team that works inside the same gates whoever is asking.
 
 ### The operating model
 
-![DevEx Charter operating model, drawn in C4X: six kinds of people set goals through one entry point, delivery-orchestrator, which reads the delivery records, the issue tracker and the human queue, brings in product, oversight, architecture, build, quality, release and record roles, proves the work with deterministic checks and writes the records that evidence the value outcome.](docs/diagrams/operating-model.svg)
+![DevEx Charter operating model, drawn in C4X in four bands. People decide: anyone with a goal brings every ask to one entry point, and the product owner, lead architect, domain lead, QA lead, operator and sponsor each hold one decision. Agent partners prepare: the delivery coordinator (delivery-orchestrator) routes each ask through the setup, product, architecture, build, assurance, release and operations, and record partners, 22 skills in all. Six independent challenger skills sit beside that flow and report to the person who decides. Deterministic checks prove the work, and the delivery records, TSA/SA tracker, issue tracker and HITL queue carry the state that evidences the value outcome.](docs/diagrams/operating-model.svg)
 
 Drawn with [C4X](https://github.com/jpantsjoha/c4x-vscode-extension) in the `c4-model`
 theme from [the diagram source](docs/diagrams/operating-model.c4x).
@@ -85,15 +138,21 @@ theme from [the diagram source](docs/diagrams/operating-model.c4x).
 
 | Role group | Skills |
 | --- | --- |
-| Entry point | `delivery-orchestrator` |
-| Setup | `using-the-harness`, `operating-model-bootstrap` |
-| Product | `product-owner`, `spec-first-delivery` |
-| Oversight | `cxo-oversight`, `governance-guardrail`, `cost-guardrail` |
-| Architecture | `the-architect`, `target-solution-architecture`, `cloud-expert`, `adk-expert`, `mcp-server-scaffold` |
-| Build | `get-it-done`, `design-steward` |
-| Quality | `test-strategy`, `domain-validator`, `adversarial-gate`, `pr-reviewer` |
-| Release and SRE | `release-readiness`, `release-manager`, `github-manager`, `plugin-submission`, `cloud-checkup`, `frontend-performance-audit`, `system-performance-guardrail` |
-| Record | `sitrep`, `wrap-it-up` |
+| Delivery coordinator (entry point) | `delivery-orchestrator` |
+| Setup partner | `using-the-harness`, `operating-model-bootstrap` |
+| Product partner | `product-owner`, `spec-first-delivery` |
+| Architecture partner | `the-architect`, `target-solution-architecture`, `cloud-expert`, `adk-expert`, `mcp-server-scaffold` |
+| Builder lanes | `get-it-done`, `design-steward` |
+| Assurance partner | `test-strategy` |
+| Release and operations partner | `release-readiness`, `release-manager`, `github-manager`, `plugin-submission`, `cloud-checkup`, `frontend-performance-audit`, `system-performance-guardrail` |
+| Record keepers | `sitrep`, `wrap-it-up` |
+| Independent challengers: value | `cxo-oversight` |
+| Independent challengers: policy and cost | `governance-guardrail`, `cost-guardrail` |
+| Independent challengers: red team and review | `domain-validator`, `adversarial-gate`, `pr-reviewer` |
+
+The titles are display names for groups of skills; the skill names are unchanged. A partner
+drafts, checks, flags and recommends. A person accepts, decides and approves. A challenger
+reports to the person who decides, never to the partner it challenges.
 
 **What the orchestrator reads, and why:**
 
@@ -162,11 +221,9 @@ who holds the decisions.
 | Skills | You direct the whole AI team | The same shared skills; a lead may own and improve a specialist skill |
 | Records | One set, kept by you | One set, shared; each entry links its issue or pull request |
 | Value | You deliver whole epics and milestones at pace | Leads work on different parts of the system and their output still fits together |
-| Human queue (planned) | `HITL/OPERATOR/Master-TODO.md` | `HITL/OPERATOR/<gh-id>-TODO.md` for each person |
+| Human queue (`AMH-001`, tooling shipped) | `HITL/OPERATOR/Master-TODO.md` | `HITL/OPERATOR/<gh-id>-TODO.md` for each person |
 
-The human queue is planned, not yet shipped. It will list what waits on each person and
-what each item unblocks. It stays on that person's machine and is never committed;
-`STATUS.md` remains the shared record of what waits on whom.
+The local queue validator and migration tooling (`scripts/hitl_queue.py`, `HITL/OPERATOR/README.md`, `make hitl`) shipped in `v0.8.0`/`v0.8.1`; bootstrap creation and tracker-backed escalation (`AMH-001` FR-1/2/4/5/7/8) remain planned on the roadmap. Each queue stays on that person's machine and is never committed; `STATUS.md` remains the shared record of what waits on whom.
 
 A lead who brings context from outside the repository, such as meeting notes, chat or
 shared documents, checks it against the project vision and records it as a requirement,
@@ -657,6 +714,10 @@ both decisions and the trade-offs behind them.
 
 ## What’s inside this repo
 
+- **[ABOUT.md](ABOUT.md)**
+  Why I built DevEx Charter — PDLC over SDLC, the management problem, honest team-size
+  scope (solo to ~12-person product teams), and links to the companion Substack essays,
+  book and LinkedIn.
 - **[BOOTSTRAP.md](BOOTSTRAP.md)**
   The drop-in, fifteen-minute path for a new team project.
 - **[DEVELOPER_EXPERIENCE.md](DEVELOPER_EXPERIENCE.md)** (DX-001)

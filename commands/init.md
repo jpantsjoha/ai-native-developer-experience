@@ -36,7 +36,17 @@ supply capability; named humans supply authority.
    <trigger>` placeholder — never invent a person or a scope.
 6. Reconcile the profile's **Authority and approval roles** table and escalation path
    with the roster so the two agree.
-7. Run `/devex-charter:validate` and report the result.
-8. Remind the user: roster seats are humans, not agents; an agent may *route* a
+7. Ground the profile's **Linked repositories and external context sources** section:
+   - Record any sibling repositories (docs/KB repo, app, services, infra) and their
+     expected local relative paths.
+   - Confirm the canonical **System of record** for work tracking (default: GitHub Issues
+     with `ROADMAP.md`/`STATUS.md`, or Jira/Linear/GitLab), architecture/TSA (this repo,
+     separate docs repo, Confluence, Notion), requirements/contract (repo, Google Drive,
+     SharePoint), and design visuals (repo tokens, Figma, Miro).
+   - Record shared external context sources (Google Workspace, MS 365, Granola, Zoom,
+     Miro, Slack/Teams) with exact canonical project scope (folder, board, channel) and
+     authority class (`record` vs `signal`), or mark `not applicable — repo only`.
+8. Run `/devex-charter:validate` and report the result.
+9. Remind the user: roster seats are humans, not agents; an agent may *route* a
    question to a seat but can never hold one. Insufficient evidence = lane stops and
    the seat is tagged; silence never converts to permission.

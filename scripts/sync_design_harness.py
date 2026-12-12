@@ -28,6 +28,8 @@ SOURCES = {
     "harness.mk": ROOT / "hooks/templates/harness.mk",
     "registration-audit.py": ROOT / "scripts/registration_audit.py",
     "gate-log.py": ROOT / "scripts/gate_log.py",
+    "foundations-check.py": ROOT / "hooks/templates/foundations-check.py",
+    "foundations.config.example.json": ROOT / "hooks/templates/foundations.config.example.json",
 }
 
 

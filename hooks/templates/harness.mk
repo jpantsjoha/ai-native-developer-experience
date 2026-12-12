@@ -3,7 +3,7 @@
 PYTHON ?= python3
 RATCHET_BASE ?= origin/main
 
-.PHONY: harness-install harness-status ratchet ratchet-raise registration-audit
+.PHONY: harness-install harness-status ratchet ratchet-raise registration-audit foundations
 
 harness-install: ## install the harness pre-commit into this clone (never writes outside it)
 	$(PYTHON) .devex/hooks/install-precommit.py
@@ -22,3 +22,6 @@ ratchet-raise: ## baseline may not rise against $(RATCHET_BASE) without a reason
 
 registration-audit: ## every test script is registered with a runner or excluded with a reason
 	$(PYTHON) .devex/tools/registration-audit.py
+
+foundations: ## deterministic TSA milestone and SA-tracker delta check (warn-only; pass STRICT=1 for CI)
+	$(PYTHON) .devex/hooks/foundations-check.py $(if $(STRICT),--strict,) $(if $(JSON),--json,)

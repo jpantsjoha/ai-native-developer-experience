@@ -26,6 +26,16 @@ class OrchestratorEntryTests(unittest.TestCase):
         for record in ('ROADMAP.md', 'STATUS.md', 'CHANGELOG.md', 'HITL/OPERATOR/'):
             self.assertIn(record, text.split('## Read first')[1].split('\n## ')[0])
 
+    def test_routing_table_lists_every_skill(self):
+        """Every skill except orientation must have a row in delivery-orchestrator's routing table."""
+        text = read(ENTRY)
+        table = text.split('## Skill routing table')[1].split('\n## ')[0]
+        for name in SKILLS:
+            if name == ORIENTATION:
+                continue
+            with self.subTest(skill=name):
+                self.assertIn(f'`{name}`', table)
+
     def test_orientation_routes_through_the_entry_and_keeps_no_specialist_table(self):
         text = read(ORIENTATION)
         self.assertIn(f'Every delivery ask enters through `{ENTRY}`', text)

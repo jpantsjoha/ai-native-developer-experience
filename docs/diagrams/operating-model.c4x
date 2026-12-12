@@ -1,56 +1,78 @@
 %%{ c4: container }%%
 graph TB
-%% DevEx Charter operating model: people set goals, one entry point, roles do the work,
-%% deterministic checks prove it, records carry the state. Level 1; the skills flow in
-%% delivery-value-orchestration.c4x is level 2.
+%% DevEx Charter operating model (level 1): people decide, agent partners prepare,
+%% independent challengers challenge, deterministic checks prove, records carry the state.
+%% The skills flow in delivery-value-orchestration.c4x is level 2.
+%% Titles are display names; skill slugs are unchanged. All 28 skills, by group:
+%%   Setup partner (2): using-the-harness, operating-model-bootstrap
+%%   Delivery coordinator (1): delivery-orchestrator
+%%   Product partner (2): product-owner, spec-first-delivery
+%%   Architecture partner (5): the-architect, target-solution-architecture, cloud-expert,
+%%     adk-expert, mcp-server-scaffold
+%%   Builder lanes (2): get-it-done, design-steward
+%%   Assurance partner (1): test-strategy
+%%   Release and operations partner (7): release-readiness, release-manager, github-manager,
+%%     plugin-submission, cloud-checkup, frontend-performance-audit, system-performance-guardrail
+%%   Record keepers (2): sitrep, wrap-it-up
+%%   Value challenger (1): cxo-oversight
+%%   Policy and cost guardrails (2): governance-guardrail, cost-guardrail
+%%   Red team and review (3): domain-validator, adversarial-gate, pr-reviewer
+%% An agent drafts, checks, flags and recommends. A person accepts, decides and approves.
 %% Draw: node <c4x>/cli/c4x.cjs render --theme c4-model <this file> -o operating-model.svg
 
-Enterprise_Boundary(people, "People who set goals") {
-    Person(solo, "Solo owner", "Holds every role alone")
-    Person(owner, "Product owner", "Intent and acceptance")
-    Person(director, "Delivery director", "Scope, progress and value")
-    Person(tech, "Technical lead", "Design and build goals")
-    Person(qa, "QA lead", "Proof and quality goals")
-    Person(sme, "Data or SRE specialist", "Domain and platform goals")
+Enterprise_Boundary(people, "People decide") {
+    Person(anyone, "Anyone with a goal", "Any seat, or a solo owner holding them all")
+    Person(owner, "Product owner", "Accepts the requirement baseline")
+    Person(arch, "Lead architect", "Decides designs, TSA and ADRs")
+    Person(sme, "Domain lead", "Answers a halted lane")
+    Person(qa, "QA lead", "Judges what counts as proof")
+    Person(operator, "Operator or SRE", "Approves release and rollback")
+    Person(sponsor, "Sponsor", "Judges whether the value moved")
 }
 
-System_Boundary(harness, "DevEx Charter: one AI delivery team") {
-    Container(setup, "Setup roles", "2 skills", "Orient and adopt the contract")
-    Container(orch, "delivery-orchestrator", "Entry point", "Plans, routes, tracks the goal")
-    Container(product, "Product roles", "2 skills", "Vision, scope, acceptance")
-    Container(oversight, "Oversight roles", "3 skills", "Value, policy and spend")
-    Container(design, "Architecture roles", "4 skills", "Decisions, cloud, agent design")
-    Container(build, "Build roles", "1 skill", "Builder lanes, one ticket each")
-    Container(quality, "Quality roles", "4 skills", "Checks, red team, review")
-    Container(ops, "Release and SRE roles", "7 skills", "Readiness, release, operations")
-    Container(record, "Record roles", "2 skills", "Status and session close")
-    Container(gates, "Deterministic checks", "Scripts, make, test suites", "Same result on the same commit")
-    ContainerDb(records, "Delivery records", "Markdown in the repository", "VISION ROADMAP STATUS CHANGELOG")
-    ContainerDb(queue, "Human queue (planned)", "Local file, not committed", "What waits on each person")
+System_Boundary(prepare, "Agent partners prepare: 22 skills routed in sequence") {
+    Container(setup, "Setup partner", "2 skills", "Orients the session, adopts the contract")
+    Container(coord, "Delivery coordinator", "1 skill, the entry point", "Reads records, TSA, tracker and queue; routes work; flags drift. Decides nothing")
+    Container(product, "1 Product partner", "2 skills", "Drafts vision, journeys, versioned requirements")
+    Container(design, "2 Architecture partner", "5 skills", "Drafts TSA, C4 views, designs and ADRs")
+    Container(build, "3 Builder lanes", "2 skills", "One ticket each; design language and tokens")
+    Container(assure, "4 Assurance partner", "1 skill", "Maps journeys and criteria to checks")
+    Container(release, "5 Release and operations partner", "7 skills", "Prepares go or no-go, rollback, operations")
+    Container(record, "6 Record keepers", "2 skills", "Status from evidence")
 }
 
-System_Ext(tracker, "Issue tracker", "GitHub or Jira: work and proof")
+System_Boundary(challenge, "Independent challengers: 6 skills reporting to deciders") {
+    Container(value, "Value challenger", "1 skill", "Is it worth it? Who owns the outcome?")
+    Container(guard, "Policy and cost guardrails", "2 skills", "Policy and spend, before and after build")
+    Container(red, "Red team and review", "3 skills", "Refute the exact candidate")
+}
+
+System_Boundary(prove, "Deterministic checks prove; records carry the state") {
+    Container(gates, "Checks", "Tests, validators, foundations, make check", "Same result on the same commit")
+    ContainerDb(records, "Delivery records", "Repository, TSA/SA tracker, issue tracker, HITL queue", "VISION ROADMAP STATUS CHANGELOG; work, deltas and waits")
+}
+
 System_Ext(outcome, "Value outcome", "The metric the project declared")
 
-solo ==>|Sets goals with| orch
-owner -->|Sets intent with| orch
-director -->|Asks progress of| orch
-tech -->|Plans and builds via| orch
-qa -->|Asks for proof via| orch
-sme -->|Pursues goals via| orch
-setup -.->|Orients sessions for| orch
-orch -->|Reads state from| records
-orch -->|Reads and files in| tracker
-orch -->|Lists waits in| queue
-orch ==>|Confirms scope with| product
-orch -->|Seeks oversight from| oversight
-orch -->|Seeks decisions from| design
-orch ==>|Dispatches tickets to| build
-build ==>|Submits work to| quality
-quality -->|Proves work with| gates
-quality ==>|Passes candidate to| ops
-ops -->|Checks release with| gates
-ops ==>|Reports release to| record
+anyone -->|Starts a session with| setup
+setup -.->|Orients sessions for| coord
+anyone ==>|Brings every ask to| coord
+coord ==>|Routes intent to| product
+owner -->|Accepts the baseline from| product
+product -.->|Challenged on value by| value
+product ==>|Hands accepted scope to| design
+arch -->|Decides TSA and ADRs from| design
+design -.->|Checked on policy and cost by| guard
+design ==>|Dispatches agreed plan to| build
+sme -->|Answers a halted lane in| build
+build -.->|Candidate refuted by| red
+build ==>|Submits work to| assure
+qa -->|Judges proof mapped by| assure
+assure -->|Proves work with| gates
+assure ==>|Passes verified candidate to| release
+operator -->|Approves release prepared by| release
+release -->|Checks release with| gates
+release ==>|Hands release evidence to| record
+sponsor -->|Judges value from status by| record
 record ==>|Writes entries in| records
-records ==>|Evidences movement of| outcome
-director -->|Judges movement of| outcome
+records ==>|Evidence movement of| outcome

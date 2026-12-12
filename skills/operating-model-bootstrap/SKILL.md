@@ -121,13 +121,20 @@ work needs `active`, whatever the stage. Record each stage change in `docs/STATU
 |---|---|---|
 | **Initialised** | The initializer has run and the team, roster and documentation repository are named. That repository exists with a README saying what lives where, a designs folder and a decision-record folder. The baseline ADR is `Proposed`; the first status entry records the open unknowns | End of week one |
 | **Customised** | The harness is personalised to the client's documentation: the seven areas hold verified facts or owned unknowns, and the documentation repository carries the templates the team will use (high- and low-level design, release notes, the client presentation template and its design language). The tech lead has started the target solution architecture (TSA) from `the-architect`'s [template](../the-architect/references/TSA-TEMPLATE.md) | End of week four |
-| **Enabled** | **The tech lead has agreed TSA v1**: purpose and North Star, horizons, capabilities with their SOW position and epic, containers today and at the target, gaps linked to ADRs. Agents cross-check new work against it for scope delta (see `delivery-orchestrator`) | **End of week six** |
+| **Enabled** | **The tech lead has agreed TSA v1**: purpose and North Star, horizons, capabilities with their SOW position and epic, containers today and at the target, gaps linked to ADRs. Agents cross-check new work against it for scope delta (see `delivery-orchestrator`). From then on it is reviewed at least every 30 days | **End of week six** |
 
 The weeks count from the engagement's start, not from the day the harness was installed.
 The TSA is due by the end of week six whatever else is ready; a late TSA is recorded in
 `docs/STATUS.md` with an owner and a new date, not skipped. Keep the checklist where the
 team can see it, or automate it with a read-only check that reports each item and what
 is overdue; either way it warns, it does not gate merges.
+
+Make the reminder deterministic rather than remembered: run the check at every session
+start (for example a SessionStart hook). Show a small amber line while no TSA exists at
+its recorded location; from week four, show the full result until the TSA is agreed and
+reviewed in the last 30 days; after that, give agents a neutral pointer to it so they
+ground new work against it. Only a recorded override (who, why, until when) silences
+the reminder, and it lapses on its date. An agent never sets one on its own authority.
 
 ## Portability boundary
 

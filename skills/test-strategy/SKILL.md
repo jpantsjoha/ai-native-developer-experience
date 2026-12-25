@@ -22,6 +22,15 @@ in an isolated fixture; do not damage a shared working tree. Avoid tests that me
 repeat wording or implementation. Return uncovered acceptance to product-owner and
 delivery-orchestrator; never weaken a requirement to make a suite pass.
 
+## Environment parity
+
+A test must exercise the production-like content plane: the provider, lease, deadline,
+auth and config shape that production uses. A test that passes only because a local
+stand-in lacks a production constraint is not evidence. Name the parity gap in the
+coverage map, or add a production-shaped fixture. Example: a scanner's 404 became a 503 in
+production because a response hook checked a deadline that had no lease; the unit tests
+passed because they ran without the hosted content plane.
+
 ## Entry and proof
 
 - **Entry:** `delivery-orchestrator` brings this role in. Enter here directly only for a bounded read-only question.

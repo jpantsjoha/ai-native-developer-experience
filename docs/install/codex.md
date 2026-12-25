@@ -1,6 +1,7 @@
 # Install — Codex (CLI and App)
 
-Upgrading from `join-the-team`? It keeps working; see [the migration guide](rebrand.md).
+Upgrading from `join-the-team`? Codex cannot upgrade the old name in place: move to
+`devex-charter` with the two commands in [the migration guide](rebrand.md).
 
 
 Choose one source of the skills for each working context. Use the Codex Plugins

@@ -16,7 +16,7 @@ BOOTSTRAP = SKILL_ROOT / "scripts" / "bootstrap_operating_model.py"
 VALIDATE = SKILL_ROOT / "scripts" / "validate_operating_model.py"
 
 
-MANUAL_VERSION_UNDER_TEST = "2.2.0"
+MANUAL_VERSION_UNDER_TEST = "2.3.0"
 
 
 def run_script(script: Path, *arguments: str) -> subprocess.CompletedProcess[str]:
@@ -237,7 +237,7 @@ class OperatingModelBootstrapTests(unittest.TestCase):
         evidence = self.target / "evidence.yaml"
         checkpoint.write_text(
             "operating_contract:\n"
-            "  manual_version: 2.2.0\n"
+            "  manual_version: 2.3.0\n"
             f"  manual_sha256: {digest}\n"
             "risk_tier: R2\n"
             "candidate_sha_or_tree_digest: candidate-a\n",
@@ -245,7 +245,7 @@ class OperatingModelBootstrapTests(unittest.TestCase):
         )
         evidence.write_text(
             "operating_contract:\n"
-            "  manual_version: 2.2.0\n"
+            "  manual_version: 2.3.0\n"
             f"  manual_sha256: {digest}\n"
             "candidate:\n"
             "  sha_or_digest: candidate-b\n",

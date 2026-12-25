@@ -245,3 +245,9 @@ draft and propose, never execute. `wrap-it-up` gets the work ready to tag; the o
 
 - **Entry:** `delivery-orchestrator` brings this role in. Enter here directly only for a bounded read-only question.
 - **Proof:** `scripts/lane_hygiene.py` and the project's convergence command on the merged baseline. `scripts/` here means the plugin root; a copy of this skill directory alone does not carry it, so name the project's equivalent there.
+
+## Final delivery narrative
+
+Before handoff, reconcile commit/PR summaries and closed versus open tickets using
+[the delivery narrative contract](../../docs/DELIVERY-RECORDS.md#commit-pr-and-release-narrative).
+Keep rollout-dependent acceptance open and name the records task owner.

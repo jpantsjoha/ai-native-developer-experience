@@ -13,7 +13,9 @@ defect fixes to already-shipped `v0.8.0` controls, and (3) the
 `target-solution-architecture` skill, a delivery method rather than a control — together
 with its opt-in `foundations-check` SessionStart/SA-tracker reminder and the operating
 profile's linked-repository and external-context registry tables — exempted by JP on
-12 December 2026. Milestones 4 and 5 (including `TCO-001` `--join` on-ramp) remain paused
+12 December 2026, and (4) the maturity stages and the delivery narrative templates, already
+merged in development and included in `v0.9.1` at JP's direction of 25 December 2026.
+Milestones 4 and 5 (including `TCO-001` `--join` on-ramp) remain paused
 for net-new controls while Milestone 3 takes priority for `v0.10.0`. The freeze is lifted or
 revised only by JP (`@jpantsjoha`) once the Milestone 3 trial reports its findings
 (whether positive, null, or negative).

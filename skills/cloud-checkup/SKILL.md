@@ -66,6 +66,12 @@ can mint a token for a different principal than the one you asked for.
 3. **Record the observed default** alongside the pinned account, so drift is visible
    without being acted on.
 
+## Stage-aware rows
+
+Rows 17-19 (traffic-class shares, alert openings per week, false-positive rate) feed the
+stage triggers in the Charter [stage model](../delivery-orchestrator/references/workflow-audit.md#product-maturity-stages).
+Report the measured value beside each trigger so `delivery-orchestrator` can see stage drift.
+
 ## Manifest
 
 Everything project-specific lives in one YAML file. Copy `manifest.example.yaml` to the

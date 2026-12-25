@@ -26,6 +26,9 @@
 | 14 | Data store: backup | Backup policy in force and a recent snapshot; a restore demonstrated at least once | store module | | | |
 | 15 | Cost | Month-to-date spend, or the instance-hours and request volume behind it, against the expected run rate | billing / metrics | | | |
 | 16 | Local jobs | Every entry in `local_jobs[]` loaded, with last exit 0, and writing what it exists to write | launchctl / systemctl | | | |
+| 17 | Traffic classes | Shares of human, crawler, scanner and other automated requests over the window; own uptime checks excluded; WARN above `bot_share_warn` (default 10%) | log review | | | |
+| 18 | Alert openings | Alert incidents opened per week, by policy; WARN above `alert_openings_per_week_warn` (default 3) | monitoring list | | | |
+| 19 | Alert false-positive rate | Share of openings that needed no action (from the ticket map or operator notes); INCONCLUSIVE if not recorded | monitoring + notes | | | |
 <!-- markdownlint-disable MD055 MD056 -->
 {{EXTRA_ROWS}}
 <!-- markdownlint-enable MD055 MD056 -->

@@ -46,7 +46,7 @@ invent a capability, epic, owner, date or SOW position to fill a row.
 # <Engagement or product name> — target solution architecture
 
 **Version:** <0.1>
-**Status:** <draft | in review | agreed | superseded by vN>
+**Status:** <draft | in review | agreed (only a version or date may follow) | superseded by vN>
 **Owner:** <tech lead role>
 **Peer reviewer:** <named before the status leaves draft>
 **Audience:** <for example the client's architecture board, the client's IT operations, the team>

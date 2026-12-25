@@ -2,18 +2,17 @@
 
 ## Current release
 
-As of 12 December 2026 the latest published release is
-[v0.8.1](https://github.com/jpantsjoha/ai-native-developer-experience/releases/tag/v0.8.1)
-(released 1 December 2026 on `main` commit `05096e2`, shipping
-[pull request 56](https://github.com/jpantsjoha/ai-native-developer-experience/pull/56)
-and [pull request 57](https://github.com/jpantsjoha/ai-native-developer-experience/pull/57):
-`ADR-007` acceptance, the 30 November 2026 control-scope freeze, and surgical defect fixes
-for [#53](https://github.com/jpantsjoha/ai-native-developer-experience/issues/53),
-[#54](https://github.com/jpantsjoha/ai-native-developer-experience/issues/54), and
-[#55](https://github.com/jpantsjoha/ai-native-developer-experience/issues/55)).
-Earlier [v0.8.0](https://github.com/jpantsjoha/ai-native-developer-experience/releases/tag/v0.8.0)
-(26 November 2026) introduced `design-steward`, `scripts/literal_ratchet.py`, the hook
-templates, existing-repo adoption flags, and `scripts/hitl_queue.py`.
+The [releases page](https://github.com/jpantsjoha/ai-native-developer-experience/releases)
+owns which version is published. As of 25 December 2026:
+
+- **0.9.0** is `main` commit `bb27568`, merged on 12 December 2026 in
+  [pull request 58](https://github.com/jpantsjoha/ai-native-developer-experience/pull/58) and
+  independently reviewed for release on 25 December. It ships `target-solution-architecture`
+  (28 skills), the week-six TSA adoption stages, the opt-in `foundations-check` templates,
+  the profile's source-of-truth tables, draft `TCO-001` and [ABOUT.md](../ABOUT.md).
+- [v0.8.1](https://github.com/jpantsjoha/ai-native-developer-experience/releases/tag/v0.8.1)
+  (1 December 2026) carried the control-scope freeze and three defect fixes.
+
 The 0.6 line onward keeps the rename backward compatible: `devex-charter` for new
 installs, `join-the-team` as a legacy alias. Existing installations do not update
 automatically: follow the [migration guide](install/rebrand.md). The tag/release record
@@ -23,20 +22,14 @@ owns publication state; a version in a manifest alone is not publication. See th
 
 ## Merged, not yet released
 
-- **0.9.0** is the minor release candidate in
-  [pull request 58](https://github.com/jpantsjoha/ai-native-developer-experience/pull/58):
-  the manifests read `0.9.0` and [CHANGELOG](../CHANGELOG.md) carries its section. It
-  ships `target-solution-architecture` (28 skills), the week-six TSA adoption stages,
-  opt-in deterministic `foundations-check` and `foundations-config` SessionStart /
-  SA-tracker templates, the operating profile's linked-repository and external
-  source-of-truth registry tables, draft `TCO-001`, [ABOUT.md](../ABOUT.md), the updated
-  [README.md](../README.md) Charter overview, and updated 28-skill C4X diagrams (vertical
-  4-band operating model and full delivery-value orchestration). Publication is recorded
-  under Current release once the `v0.9.0` tag and GitHub release are verified.
+- **0.9.1** is the patch release this tree prepares: the manifests read `0.9.1` and the
+  [CHANGELOG](../CHANGELOG.md) carries its section. It adds the product maturity stages, the
+  commit, pull request and release narrative templates, fixes to `foundations-check` and
+  the corrected Codex migration guidance. The `v0.9.1` tag and release page own its publication state.
 
 ## Active policy and recent decisions
 
-- **Control-scope freeze (30 November 2026; exemption #3 on 12 December 2026):** Policy,
+- **Control-scope freeze (30 November 2026; exemptions on 12 and 25 December 2026):** Policy,
   exemptions and exit rule are owned by [ROADMAP](ROADMAP.md) (Milestone 3 is the active
   priority for `v0.10.0`).
 - **[ADR-007](../architecture/decisions/ADR-007-canonical-adr-format.md) accepted
@@ -54,7 +47,9 @@ owns publication state; a version in a manifest alone is not publication. See th
   for `v0.8.1`. Remaining open follow-ups:
   [issue #52](https://github.com/jpantsjoha/ai-native-developer-experience/issues/52)
   (first-setup `make doctor` warnings) and preserving `.claude/settings.json` formatting
-  on registration (cosmetic, tracked in development issue 38). Both C4X diagrams now cover
+  on registration (cosmetic, tracked in development issue 38). Codex still rejects the
+  legacy `join-the-team` alias, so those installs cannot upgrade in place (open, development
+  issue 42). Both C4X diagrams now cover
   all 28 skills (`design-steward` and `target-solution-architecture` included).
 - **Adoption modes and the human-in-the-loop queue**: specification
   [AMH-001](../requirements/ADOPTION-MODES-HITL.md) and

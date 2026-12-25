@@ -389,6 +389,65 @@ class FoundationsCheckTests(unittest.TestCase):
         self.write_file("docs/tsa/TSA.md", multi_cap)
         self.assertTrue(json.loads(self.run_check("--json").stdout)["tsa_capabilities_ok"])
 
+    def test_qualified_agreement_is_not_agreed(self) -> None:
+        self.write_config({"start_date": "2026-10-01"})
+        for status, expected in (
+            ("agreed, not yet", "unknown"),
+            ("agreed (not yet; pending client)", "unknown"),
+            ("agreed (rejected by client)", "unknown"),
+            ("agreed (JP to confirm)", "unknown"),
+            ("agreed in principle", "unknown"),
+            ("agreed \u00b7 not yet", "unknown"),
+            ("agreed \u00b7 v1.0 \u00b7 not yet", "unknown"),
+            ("agreed (v1.0, 12 December 2026)", "agreed"),
+            ("agreed 2026-12-12", "agreed"),
+            ("agreed, v1.0", "agreed"),
+            ("agreed \u00b7 v1.0", "agreed"),
+            ("agreed \u00b7 **Notes:** not yet costed", "agreed"),
+        ):
+            with self.subTest(status=status):
+                self.write_file("docs/tsa/TSA.md", VALID_TSA.replace("**Status:** agreed", f"**Status:** {status}"))
+                data = json.loads(self.run_check("--json").stdout)
+                self.assertEqual(data["tsa_status"], expected)
+                self.assertEqual(data["tsa_ready"], expected == "agreed")
+
+    def test_extreme_config_never_crashes_a_session(self) -> None:
+        for config in (
+            {"start_date": "2026-10-01", "due_week": 10**12},
+            {"start_date": "2026-10-01", "reminder_from_week": 10**12},
+            {"start_date": "9999-12-30"},
+            {"start_date": "2026-10-01", "docs_repo": ".."},
+            "[" * 200_000,
+        ):
+            with self.subTest(config=str(config)[:60]):
+                self.write_config(config)
+                proc = self.run_check("--session-start")
+                self.assertEqual(proc.returncode, 0, proc.stderr[-300:])
+                self.assertNotIn("Traceback", proc.stderr)
+                self.assertTrue(proc.stdout.strip(), "a broken or early config must stay visible")
+
+    def test_long_status_line_cannot_stall_a_session(self) -> None:
+        self.write_config({"start_date": "2026-10-01"})
+        pad = " " * 100_000
+        for status in (f"agreed{pad}1{pad}1{pad}x", "agreed " + "1" * 300_000 + "x", "agreed \u00b7 " + "1" * 300_000):
+            with self.subTest(status=status[:12]):
+                self.write_file("docs/tsa/TSA.md", VALID_TSA.replace("**Status:** agreed", f"**Status:** {status}"))
+                proc = subprocess.run(
+                    [sys.executable, str(SCRIPT), "--root", str(self.repo), "--today", "2026-12-12", "--json"],
+                    text=True, capture_output=True, env=self.env, timeout=10,
+                )
+                self.assertEqual(json.loads(proc.stdout)["tsa_status"], "unknown")
+
+    def test_unclosed_comments_scan_in_linear_time(self) -> None:
+        self.write_config({"start_date": "2026-10-01"})
+        self.write_file("docs/tsa/TSA.md", VALID_TSA + "<!--" * 200_000)
+        env = self.env
+        proc = subprocess.run(
+            [sys.executable, str(SCRIPT), "--root", str(self.repo), "--today", "2026-12-12", "--json"],
+            text=True, capture_output=True, env=env, timeout=20,
+        )
+        self.assertTrue(json.loads(proc.stdout)["tsa_exists"])
+
     def test_non_string_start_date_strict_override_and_early_week_stale_tsa(self) -> None:
         # Non-string start_date must error, not stay silent
         for bad in (20261001, True, []):

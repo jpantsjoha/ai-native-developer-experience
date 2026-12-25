@@ -1,0 +1,9 @@
+<Outcome-led subject> (#<tracking issue>)
+
+Why: <Prior failure or need and its consequence.>
+Change: <Final behaviour and reason for the approach; documentation-only if applicable.>
+Safeguards: <Compatibility, recovery or remediation; None if inapplicable.>
+Validation: <Candidate/tree, environment, executed checks and results.>
+Limits: <Remaining risks, untested paths and follow-ups; None if established.>
+
+Refs #<issue> — <remaining acceptance, or use a closing keyword only when merge completes it>

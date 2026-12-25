@@ -224,6 +224,11 @@ Track lane identity/effort, mutation boundary, budget, expected output and accep
 command; check actual lane health before reporting progress. A registry entry is
 not proof that a model or reviewer ran.
 
+- Stage check: on each sitrep or release, read **Stage** and **Next stage triggers** from
+  the project profile and compare them with measured evidence (weekly active users,
+  non-human share, incidents). When evidence crosses a trigger in the
+  [stage model](references/workflow-audit.md#product-maturity-stages), raise a
+  "stage drift" finding and a promotion decision for the operator. Do not promote silently.
 - Task breakdown: tracks, atomic tasks, dependencies
 - Skill routing: task → skill mapping
 - Parallel execution plan with integration validation step, naming the integration

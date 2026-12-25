@@ -45,13 +45,23 @@ claude plugin marketplace update join-the-team-marketplace
    `/devex-charter:validate` in an adopted project.
 6. Rollback: uninstall `devex-charter` and reinstall `join-the-team` in the same scope.
 
-Staying on `join-the-team` is supported; moving is optional. Kimi, Codex and Antigravity
-install from the repository URL and are unaffected by the Claude marketplace.
+On Claude Code, staying on `join-the-team` is supported; moving is optional. Kimi and
+Antigravity install from the repository URL and are unaffected by the Claude marketplace.
+
+**Codex must move to the new name.** `codex plugin marketplace upgrade` fails for an install
+made as `join-the-team`, because the plugin's name no longer matches the marketplace entry,
+so that install stays at its old version. Install the new name, then remove the old one:
+
+```bash
+codex plugin add devex-charter@join-the-team-marketplace
+codex plugin remove join-the-team@join-the-team-marketplace
+```
 
 ## Adopted projects and the operating manual
 
-v0.6.0 ships operating manual 2.2.0. A project adopted at 2.1.0 pins its own copy by
-version and SHA-256, so upgrading the plugin does not fail its validation. Re-adopting
-2.2.0 is a deliberate project change: replace the manual, update the profile's
-**Manual version** and **Manual SHA-256**, and re-run `/devex-charter:validate`.
+v0.6.0 ships operating manual 2.2.0 and v0.9.1 ships 2.3.0. An adopted project pins its own
+copy by version and SHA-256, so upgrading the plugin does not fail its validation.
+Re-adopting a newer manual is a deliberate project change: replace the manual, update the
+**Manual version** and **Manual SHA-256** in the profile and in each adapter (`AGENTS.md`,
+`CLAUDE.md`, `GEMINI.md`), and re-run `/devex-charter:validate`.
 Bootstrap refuses to overwrite a different existing manual; that refusal is the guard.

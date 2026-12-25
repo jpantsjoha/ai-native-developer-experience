@@ -2,13 +2,16 @@
 
 **Profile schema:** 1.0.0
 **Manual path:** `docs/operating-model/OPERATING-MANUAL.md`
-**Manual version:** 2.2.0
+**Manual version:** 2.3.0
 **Manual SHA-256:** <digest>
 **Adoption status:** <seed|active|superseded>
 **Adopted on:** <YYYY-MM-DD>
 **Profile owner:** <accountable human or role>
 **Last verified:** <YYYY-MM-DD>
 **Review trigger:** <cadence and material-change triggers>
+**Stage:** <S0|S1|S2|S3> (model: `skills/delivery-orchestrator/references/workflow-audit.md`, "Product maturity stages")
+**Stage evidence:** <measured figures and dates: weekly active users, non-human traffic share, incidents>
+**Next stage triggers:** <the triggers for the next stage, each with its current measured value>
 
 This tracked profile supplies project-specific authority, invariants, commands, and
 delivery controls for the model-, vendor-, and IDE-neutral operating manual.

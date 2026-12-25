@@ -115,7 +115,9 @@ agent that later reads the profile.
 
 An engagement moves through three adoption stages as the harness takes on its context.
 They are separate from the profile's `Adoption status`: that stays `seed` until R2/R3
-work needs `active`, whatever the stage. Record each stage change in `docs/STATUS.md`.
+work needs `active`, whatever the stage. They are also separate from the profile's
+product maturity `Stage` (S0 to S3), which records who depends on the product, not how far
+the harness is adopted. Record each adoption stage change in `docs/STATUS.md`.
 
 | Stage | What is true | By |
 |---|---|---|
@@ -133,7 +135,7 @@ Make the reminder deterministic rather than remembered: adopt the opt-in
 `foundations-check` and `foundations-config` templates (`bootstrap_operating_model.py
 --adopt-only --adopt foundations-check --adopt foundations-config --register-settings
 --make-targets --apply <repo>`) and set `start_date` in `.devex/foundations.json`. It
-runs at every session start (via `SessionStart` hook, or `make foundations` on hosts
+runs when a session starts, is cleared or is compacted, but not on resume (via `SessionStart` hook, or `make foundations` on hosts
 without a hook): a small amber line before week four while no TSA exists; from week four,
 the full status until the TSA is agreed, owned and reviewed in the last 30 days; after
 that, a neutral grounding pointer to the TSA plus a live open-delta summary from the SA

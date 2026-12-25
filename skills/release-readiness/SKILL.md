@@ -51,7 +51,16 @@ This skill enforces the production bar. It produces a go / no-go verdict with a 
 
 8. **Check data boundaries** — does the release touch PII, regulated data, or cross a tenant boundary? If yes, confirm the appropriate controls are in place.
 
-9. **Sign off** — record: who reviewed, what was checked, what was accepted as known risk, and the go/no-go verdict.
+9. **Stage 2 block** — mandatory when the profile **Stage** is S2 or above (see the
+   [stage model](../delivery-orchestrator/references/workflow-audit.md#product-maturity-stages)).
+   If **Stage** is unset, check the triggers first (cloud-checkup rows 17-19, analytics). No go without:
+   - threat model current (refreshed within the quarter or since the last request-path change);
+   - SLO set, with a named error budget;
+   - alert quality reviewed (alert openings per week, false-positive rate, paging versus ticket);
+   - rollback rehearsed, not only written;
+   - tested against the production-shaped content plane (see `test-strategy`, environment parity).
+
+10. **Sign off** — record: who reviewed, what was checked, what was accepted as known risk, and the go/no-go verdict.
 
 ## Outputs
 

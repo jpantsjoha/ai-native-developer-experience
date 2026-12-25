@@ -11,7 +11,7 @@ unified multi-repo and connector context, and deterministic TSA delta feedback. 
 12 December 2026 freeze exemption in [`docs/ROADMAP.md`](../docs/ROADMAP.md), the profile
 template registry tables, `/devex-charter:init` prompts, opt-in `foundations-check.py`
 SessionStart/SA-tracker automation (FR-4(1)), and `delivery-orchestrator` intake delta
-nudge (FR-4(2)) are built on this branch; FR-2 (`--join` teammate on-ramp), FR-4(3)
+nudge (FR-4(2)) shipped in v0.9.0; FR-2 (`--join` teammate on-ramp), FR-4(3)
 (`validate_delivery.py` PR/ADR TSA reference check), and full team-mode integration
 remain Draft / not built pending Product Owner acceptance and sequencing against
 Milestone 3.
@@ -22,8 +22,8 @@ Milestone 3.
 
 **Related vision:** [`docs/VISION.md`](../docs/VISION.md)
 **Related specifications:** [`AMH-001`](ADOPTION-MODES-HITL.md) (adoption modes and HITL
-queue); `AAU-001` (draft agent autonomy: assisted vs directed, currently on unmerged
-branch `feat/agent-eval-contract-assisted-mode`).
+queue); `AAU-001` (draft agent autonomy: assisted vs directed, not yet
+published).
 
 ## Problem
 

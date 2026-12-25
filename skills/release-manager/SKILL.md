@@ -106,6 +106,8 @@ Confirm the following are in place (coordinate with `github-manager` for CI conf
   Missing required lanes remain blocking, including during hosted-CI outages; any
   substitute must already be authorised and retain equivalent required evidence.
 
+Before preparing notes, follow [the delivery narrative contract](../../docs/DELIVERY-RECORDS.md#commit-pr-and-release-narrative) and the [portable release template](assets/release-notes.template.md). Reconcile actual ticket states and candidate-bound validation; publication alone does not complete acceptance.
+
 ### 4. Define the release checklist
 
 The release owner applies the declared mode, not an unconditional CI checklist:

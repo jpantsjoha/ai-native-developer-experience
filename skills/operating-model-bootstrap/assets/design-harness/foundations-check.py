@@ -52,6 +52,15 @@ CONFIG_REL = Path(".devex/foundations.json")
 MAX_FILE_BYTES = 1_048_576
 MAX_PATH_LEN = 200
 MAX_OVERRIDE_DAYS = 30
+MAX_WEEK = 520
+MAX_STATUS_LEN = 80
+# What may follow "agreed": a version and/or a date. A list of forbidden words can always be
+# worded around, so anything else is not read as agreement and stays visible.
+_MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*"
+_AGREED_DETAIL = rf"(?:v?\d+(?:\.\d+)*|\d{{4}}-\d{{2}}-\d{{2}}|\d{{1,2}} {_MONTH} \d{{4}})"
+AGREED_RE = re.compile(
+    rf"agreed(?:\s*[,(]?\s*(?:on )?{_AGREED_DETAIL}(?:\s*,?\s*(?:on )?{_AGREED_DETAIL})?\s*\)?)?"
+)
 ALLOWED_STATUSES = ("draft", "in review", "agreed", "superseded")
 KNOWN_VECTORS = (
     "scope",
@@ -195,7 +204,7 @@ def validate_rel_path(raw: object, field_name: str, allow_single_parent: bool = 
     if allow_single_parent:
         if any(p == ".." for p in parts[1:]):
             return None, f"{field_name} may traverse at most one sibling directory"
-        if parts and parts[0] == ".." and len(parts) > 2:
+        if parts and parts[0] == ".." and len(parts) != 2:
             return None, f"{field_name} must point to '.' or a single sibling repo ('../<name>')"
     else:
         if any(p == ".." for p in parts):
@@ -242,15 +251,26 @@ def read_bounded_utf8(path: Path) -> tuple[str | None, str | None]:
 def normalise_status(raw: str | None) -> str:
     """Map raw TSA `**Status:**` text onto an allowlisted status token.
 
-    Edge case: strips inline Markdown backticks/emphasis, rejects negated suffixes like
-    `agreed-not-yet` or `agreed? no`, and never echoes untrusted text to agent context.
+    Edge case: `agreed` counts only when bare or followed by a version or date; notes such as
+    `agreed, not yet` or `agreed (JP to confirm)` return "unknown", in the first segment or in
+    any later one that is not a labelled field. Untrusted text is never echoed.
     """
     if not raw:
         return "unknown"
-    head = strip_md_inline(raw.split("·", 1)[0].split("|", 1)[0]).lower()
+    # Collapse whitespace and bound the length first, so matching stays cheap on hostile input.
+    segments = [" ".join(strip_md_inline(part).lower().split()) for part in re.split(r"[·|]", raw)]
+    head = segments[0]
+    if len(head) > MAX_STATUS_LEN:
+        return "unknown"
     if re.fullmatch(r"superseded(?:\s+by\s+[a-z0-9._-]+)?", head):
         return "superseded"
-    for token in ("draft", "in review", "agreed"):
+    if head.startswith("agreed"):
+        notes = [part for part in segments[1:] if part and ":" not in part]
+        clean = AGREED_RE.fullmatch(head) and all(
+            len(part) <= MAX_STATUS_LEN and re.fullmatch(_AGREED_DETAIL, part) for part in notes
+        )
+        return "agreed" if clean else "unknown"
+    for token in ("draft", "in review"):
         if re.fullmatch(rf"{re.escape(token)}(?:\s*(?:\([^)]*\)|,.*))?", head):
             return token
     return "unknown"
@@ -296,7 +316,17 @@ def strip_non_content(text: str) -> str:
 
     Edge case: tracks fence character (backtick or tilde) and length per CommonMark rules.
     """
-    no_comments = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
+    kept: list[str] = []
+    pos = 0
+    while True:  # linear scan: a lazy regex is quadratic on unclosed comments
+        start = text.find("<!--", pos)
+        end = text.find("-->", start + 4) if start != -1 else -1
+        if end == -1:
+            kept.append(text[pos:])
+            break
+        kept.append(text[pos:start])
+        pos = end + 3
+    no_comments = "".join(kept)
     out: list[str] = []
     in_fence_char: str | None = None
     in_fence_len = 0
@@ -633,7 +663,7 @@ def evaluate(root: Path, today: date | None = None, config_path: Path | None = N
 
     try:
         data = json.loads(raw_cfg)
-    except ValueError as exc:
+    except (ValueError, RecursionError) as exc:
         return _config_error(result, f"{CONFIG_REL} is not readable JSON ({exc})")
 
     if not isinstance(data, dict):
@@ -654,12 +684,14 @@ def evaluate(root: Path, today: date | None = None, config_path: Path | None = N
     if start is None:
         return _config_error(result, f"invalid start_date in {CONFIG_REL} (expected YYYY-MM-DD)")
 
-    def _int_opt(key: str, default: int, minimum: int = 1) -> int:
+    def _int_opt(key: str, default: int, minimum: int = 1, maximum: int | None = None) -> int:
         val = data.get(key, default)
-        return val if isinstance(val, int) and not isinstance(val, bool) and val >= minimum else default
+        if not isinstance(val, int) or isinstance(val, bool) or val < minimum:
+            return default
+        return default if maximum is not None and val > maximum else val
 
-    reminder_from_week = _int_opt("reminder_from_week", 4)
-    due_week = max(_int_opt("due_week", 6), reminder_from_week)
+    reminder_from_week = _int_opt("reminder_from_week", 4, maximum=MAX_WEEK)
+    due_week = max(_int_opt("due_week", 6, maximum=MAX_WEEK), reminder_from_week)
     freshness_days = _int_opt("freshness_days", 30)
     delta_age_days = _int_opt("delta_age_days", 14)
     delta_count_threshold = _int_opt("delta_count_threshold", 3)
@@ -696,8 +728,11 @@ def evaluate(root: Path, today: date | None = None, config_path: Path | None = N
 
     elapsed = (now - start).days
     week = 1 if elapsed < 0 else (elapsed // 7) + 1
-    draft_due = start + timedelta(days=reminder_from_week * 7 - 1)
-    tsa_due = start + timedelta(days=due_week * 7 - 1)
+    try:
+        draft_due = start + timedelta(days=reminder_from_week * 7 - 1)
+        tsa_due = start + timedelta(days=due_week * 7 - 1)
+    except OverflowError:
+        return _config_error(result, f"start_date in {CONFIG_REL} is out of range")
 
     result.start_date = start.isoformat()
     result.week = week
@@ -724,7 +759,8 @@ def evaluate(root: Path, today: date | None = None, config_path: Path | None = N
         if not result.tsa_capabilities_ok:
             issues.append("Capabilities table needs an In SOW/In scope row")
         if result.tsa_status != "agreed":
-            issues.append(f"TSA status is {result.tsa_status} (not agreed)")
+            hint = "; write `agreed`, with only a version or date after it" if result.tsa_status == "unknown" else ""
+            issues.append(f"TSA status is {result.tsa_status} (not agreed{hint})")
         if not result.tsa_owner_ok:
             issues.append("TSA Owner missing or placeholder")
         if not result.tsa_fresh_ok:

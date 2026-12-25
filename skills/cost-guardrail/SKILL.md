@@ -61,6 +61,13 @@ LLM cost is not a finance problem — it is an architecture problem. The design 
 
 7. **Document the cost model** — in the ADR or design doc, record: model tiers chosen, rationale, estimated monthly cost at target scale, and the controls in place.
 
+## Edge-security cost-benefit
+
+Abuse and bot traffic is a cost vector too. Edge-security purchases (WAF, Cloud Armor,
+rate-based ban) follow the cost-benefit rule in the
+[stage model](../delivery-orchestrator/references/workflow-audit.md#product-maturity-stages).
+Try free controls first (cache headers, rate limits, cheap 404s).
+
 ## Outputs
 
 For engineering-agent routing, use the task/effort matrix in

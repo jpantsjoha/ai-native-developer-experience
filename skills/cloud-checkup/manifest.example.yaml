@@ -50,6 +50,10 @@ security_header_expectations:
 # Window in days for `severity>=ERROR` and 5xx counts. 7 matches a weekly cadence.
 log_review_days: 7
 
+# Stage-aware rows 17-18: WARN thresholds (defaults shown).
+bot_share_warn: 0.10              # share of requests, own uptime checks excluded
+alert_openings_per_week_warn: 3
+
 # ── Data stores ────────────────────────────────────────────────────────────
 # One status block per store. See modules/<type>.md for the per-type routine.
 # type: mongodb-atlas | firestore | bigquery | cloud-sql

@@ -181,3 +181,56 @@ Six questions. Each has a command, so the answer is derived rather than asserted
 
 **Route the audit to a reviewer that did not write the records.** Self-auditing planning
 documents finds what you remember, not what you missed.
+
+## Commit, PR and release narrative
+
+Write for a reader who has not seen the author’s conversation. Lead with the concrete
+outcome and why it matters. Scale detail to risk: a small documentation change needs
+only a few sentences and its checks. Do not invent features, evidence or ticket closure.
+Keep confidential diagnostics out of public records.
+
+### Commits
+
+Use an outcome-led subject and tracking reference, for example
+`Reject expired session handoffs (#123)`. The body explains the prior need or failure,
+what changed and why, safeguards or compatibility, validation and remaining limits.
+State when a change is documentation-only. Use the portable
+[commit template](../skills/github-manager/assets/commit-message.template.txt).
+Carry the reviewed outcome and issue references into a squash or merge commit; inspect
+the final message rather than accepting a generic branch title.
+
+### Pull requests
+
+Use the repository's adopted PR template, including through CLI tools. The portable
+[PR template](../skills/github-manager/assets/pull-request.template.md) is a starting
+point, not permission to overwrite an existing template. Describe the final diff:
+rewrite the title and body when scope changes. Explain features, fixes and remediation
+where applicable, and name affected records for the orchestrator's records task.
+
+Record the tested candidate SHA (or exact pre-commit tree), environment, commands,
+results and coverage gaps. A fresh commit or changed diff requires corresponding
+validation and independent review under the project's gates. Process exit alone is
+not substantive review approval.
+
+Use `Closes` or `Fixes` only when merging completes the issue's acceptance criteria.
+Use `Refs` for partial work, rollout-dependent acceptance or a follow-up. Before merge,
+refresh actual ticket states and outstanding criteria. Pending deployment, migrations
+or user journeys stay open when required for acceptance.
+
+### Releases
+
+Inspect the diff and merged PRs since the previous release before drafting notes.
+Reconcile the version, changelog, status and relevant decisions with the records owner.
+Prepare one reviewed candidate summary for the tag annotation and release page using
+[the release template](../skills/release-manager/assets/release-notes.template.md).
+Keep the project's existing changelog format; these are content fields, not a new
+versioning scheme or deployment path. Replace all placeholders; write `None.` for
+empty categories. Explain which change each ticket covers.
+
+After authorised publication or deployment, add observed validation, immutable artifact
+identity where applicable, recovery and ticket outcomes. Verify the release page, tag
+and actual ticket states by reading them back. List only verified closures under
+closed tickets; unverified states are explicitly pending verification under open
+work. A tag, merged PR or successful build alone does not establish delivery.
+Never move a published tag to correct wording: correct the release page and record
+the correction. Existing authority, independent review and release gates still apply.

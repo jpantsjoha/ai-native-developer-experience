@@ -14,7 +14,7 @@ from datetime import date
 from pathlib import Path
 
 
-MANUAL_VERSION = "2.2.0"
+MANUAL_VERSION = "2.3.0"
 SURFACE_FILES = {
     "agents": "AGENTS.md",
     "claude": "CLAUDE.md",

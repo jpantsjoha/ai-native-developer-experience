@@ -10,6 +10,42 @@ packaging version (originally `join-the-team`, now DevEx Charter) declared in th
 
 ## [Unreleased]
 
+## [0.9.1](https://github.com/jpantsjoha/ai-native-developer-experience/releases/tag/v0.9.1) — 2026-12-25
+
+A patch number although it adds guidance: `v0.10.0` is reserved for the delivery-value trial
+(Milestone 3), and nothing here is enabled by default.
+
+### Added
+
+- Product maturity stages S0 to S3, with measurable entry triggers and stage-aware gates, in
+  the `delivery-orchestrator` workflow audit; the operating profile gains `Stage`,
+  `Stage evidence` and `Next stage triggers`, and `release-readiness`, `cloud-checkup` and
+  `cost-guardrail` point to the model. `test-strategy` gains an environment-parity rule. The operating-model validator does
+  not yet warn on a missing stage. Development pull request 45.
+- Operating manual 2.3.0: the product stage decides which gates are mandatory. Projects
+  adopted at 2.2.0 or earlier keep their pinned copy until they choose to re-adopt.
+- Commit, pull request and release narrative contract in
+  [DELIVERY-RECORDS](docs/DELIVERY-RECORDS.md#commit-pr-and-release-narrative), with portable
+  commit, PR and release-notes templates, used by `github-manager`, `release-manager` and
+  `wrap-it-up`. Development pull request 47 (issue 46).
+
+### Fixed
+
+- The migration and Codex install guides said a `join-the-team` install keeps working on
+  Codex. It cannot upgrade in place; both guides now give the two commands to move to
+  `devex-charter`. The packaging test for this mismatch is still open (development issue 42).
+- `foundations-check`: `agreed` now counts only when bare or followed by a version or date, so
+  `agreed, not yet` no longer passes; a note or name after it is reported as not agreed.
+  Extreme dates, week numbers and deeply nested JSON give a visible configuration error or the
+  default instead of a traceback, unclosed HTML comments no longer make the scan slow, and
+  `docs_repo` no longer accepts a bare `..`. Regression tests in
+  `tests/test_foundations_check.py`. **Upgrade:** adoption never overwrites a copied hook, so
+  delete `.devex/hooks/foundations-check.py` and re-run `--adopt foundations-check`.
+- Corrections to 0.9.0 text: the Antigravity guide's skill count, `TCO-001` pointing to an
+  unpublished branch, when the `foundations-check` hook runs, and a changelog line about an
+  outline that no released version contained. 0.9.0 also moved Milestone 3 from `v0.9.0` to
+  `v0.10.0` without saying so here.
+
 ## [0.9.0](https://github.com/jpantsjoha/ai-native-developer-experience/releases/tag/v0.9.0) — 2026-12-12
 
 ### Added
@@ -18,8 +54,8 @@ packaging version (originally `join-the-team`, now DevEx Charter) declared in th
   solution architecture (TSA) from its intent, with an eleven-section outline, C4 views as
   text (C4X), a solution architecture tracker that records deltas by vector (scope, build,
   design, sources, naming, funding, platform, standards), and a facts, coherence, research
-  and quality review before a version leaves draft. The TSA outline moves here from
-  `the-architect`. Exempted from the control-scope freeze by JP on 12 December 2026.
+  and quality review before a version leaves draft. Exempted from the control-scope freeze
+  by JP on 12 December 2026.
 - Week-six TSA milestone in `operating-model-bootstrap` (initialised, customised, enabled),
   with opt-in deterministic `foundations-check` and `foundations-config` SessionStart /
   CLI templates (`hooks/templates/foundations-check.py`, `make foundations`,

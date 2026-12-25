@@ -61,7 +61,8 @@ local execution as equivalent without review of the required evidence.
 ### 3. Structure issues and tracking
 
 - Every issue states a **problem or outcome** and has **acceptance criteria**.
-- Link PRs to issues (`Closes #123` or `Refs #123`).
+- Follow [commit, PR and release narrative](../../docs/DELIVERY-RECORDS.md#commit-pr-and-release-narrative). Use the portable templates in `assets/` when adopting repository conventions; do not overwrite existing templates without reconciling them.
+- Use closing keywords only when merge completes acceptance; use `Refs` for partial or rollout-dependent work.
 - Close issues with a concise note explaining what changed and where.
 - Use milestones or projects for release-scope tracking, not long-lived catch-all issues.
 

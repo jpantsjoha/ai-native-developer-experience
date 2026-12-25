@@ -1,9 +1,9 @@
 # Operating Manual — Evidence-Bound Agent Work
 
-**Version:** 2.2.0
+**Version:** 2.3.0
 **Owner:** operating-model maintainers
-**Released:** 2026-11-09
-**Last verified:** 2026-11-09
+**Released:** 2026-12-25
+**Last verified:** 2026-12-25
 **Scope:** universal kernel for any project; each project supplies a versioned profile
 **Review trigger:** a material failure, a changed authority model, or 90 days without verification
 **Status:** released reference kernel; normative only when a project profile adopts this exact version and SHA-256 digest
@@ -72,6 +72,10 @@ Use the highest strand score as the task tier:
 | **R1 — reversible** | Small local edit, easy rollback, loud failure | Success test, isolated edit, focused verification |
 | **R2 — consequential** | Multi-file/state, shared interfaces, costly regression | Durable plan, worktree, regression-first, convergence gate |
 | **R3 — protected** | Money, security, production, destructive/external action, constitution/risk controls | Explicit authority, domain invariant tests, independent review, exact evidence binding, rollback and observation |
+
+The product stage (profile **Stage**; model in the Charter's `workflow-audit.md`, "Product maturity
+stages") decides which gates are mandatory. At S2 and above, changes to the request path, auth,
+edge or alerts are R3, and `release-readiness` runs its Stage 2 block. At S0/S1 they follow the table.
 
 Apply the full process to R2/R3. Do not spend an R3 ritual budget on a loud, reversible R0 task.
 Record a time/cost ceiling for expensive agents, network calls, datasets, or compute. If the ceiling
@@ -424,6 +428,10 @@ An honest “unknown” may be the correct answer. If it changes the decision, v
 
 ## Change history
 
+- **2.3.0 — 2026-12-25:** the profile's product stage (S0 to S3) decides which gates are
+  mandatory; at S2 and above, changes to the request path, auth, edge or alerts are R3.
+  Projects adopted at 2.2.0 or earlier keep validating against their own pinned copy until
+  they re-adopt.
 - **2.2.0 — 2026-11-09:** named handoffs H1–H4 as acknowledged records on existing transitions
   (no new states); added the R2/R3 no-progress limit (activity is not progress); added lane
   cleanup to the COMPLETE guard, integration duties, and pre-merge checks. Additive: projects

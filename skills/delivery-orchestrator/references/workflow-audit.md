@@ -148,6 +148,32 @@ security/privacy, operations/recovery, distribution and commercial validation.
 | Production | Accepted service/security objectives, operational owner, proven recovery, approved release controls and live observation |
 | Production iteration X | Compare candidate to prior baseline, prove regression/upgrade/rollback, evaluate outcome change and new risks |
 
+### Product maturity stages
+
+This is the one canonical stage model. Other skills point here; do not copy it.
+A stage is a fact about who depends on the product, not a version label. `0.x`
+does not keep a public product at S0: when several rows match, the highest stage applies.
+Measure; do not self-declare.
+
+| Stage | Entry (any one) | Priorities |
+| --- | --- | --- |
+| S0 Build | v0.x, private or beta | Capability, cost floor |
+| S1 Pilot / UAT | Invited users | Function, cost, basic alerts |
+| S2 Public v1 | Public and indexed; or >=100 weekly active users; or >5% non-human traffic; or first scanner or security incident | Reliability for real users, alert quality, threat model, SLO, bot and traffic panel, client-IP logging, WAF triggers defined |
+| S3 Scale | >=10k users; or revenue dependence; or enterprise buyers; or a WAF trigger fires | Edge WAF, rate-based ban, reCAPTCHA or App Check, DDoS posture, compliance |
+
+Promotion is one-way and a decision for the operator. Declare the stage and the
+evidence in the project profile (**Stage**, **Next stage triggers**).
+
+**Edge-security cost-benefit rule.** Buy a control only when abuse cost is at least
+3x its price, or bot share stays above 10-20%, or real users were hurt. Record the
+decision either way.
+
+**WAF triggers** (worked example, tune per project; any one fires S3 review):
+bot share >20% for 7 days excluding own uptime checks; >50k abusive requests a day;
+bot-attributable spend >$10 a month; a burst >10k requests a minute reaching origin;
+saturation that hurts real users; credential stuffing; an enterprise customer asks.
+
 Each dimension has evidence, threshold, current state, owner and next action. Never
 average away a blocking security or recovery gap. A commercial hypothesis may
 remain unvalidated even when engineering readiness passes.

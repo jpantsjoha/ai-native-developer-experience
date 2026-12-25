@@ -10,6 +10,16 @@ packaging version (originally `join-the-team`, now DevEx Charter) declared in th
 
 ## [Unreleased]
 
+### Changed
+
+- README: a short "Where it fits" comparison with six popular harnesses, by focus area, that
+  says what is shown and what is not yet measured. Get Shit Done now points to GSD Core, and
+  the evidence row no longer implies that a script binds test runs to a commit.
+
+### Removed
+
+- The maintainer's employment details from `NOTICE` and the README.
+
 ## [0.9.1](https://github.com/jpantsjoha/ai-native-developer-experience/releases/tag/v0.9.1) — 2026-12-25
 
 A patch number although it adds guidance: `v0.10.0` is reserved for the delivery-value trial

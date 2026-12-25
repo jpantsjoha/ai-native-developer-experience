@@ -17,6 +17,30 @@ The AI-native developer experience harness.
 **Shared ways of working for you, your team and your AI agents — from a new idea to a
 change running live.**
 
+## Where it fits
+
+Most popular harnesses make an agent better at planning, building or shipping a change.
+DevEx Charter is the contract the whole team works inside, people and agents together:
+who decides, how much proof a change needs, and what is true right now. Run one of these
+inside it. Each to their own.
+
+| Project | What it focuses on | Where we overlap | What the Charter adds |
+| --- | --- | --- | --- |
+| [Superpowers](https://github.com/obra/superpowers) | A test-first development method for coding agents | Fresh reviewers, evidence before claims | Named human owners, risk tiers, delivery records |
+| [Spec Kit](https://github.com/github/spec-kit) | An extensible, spec-driven process | Specs and acceptance before code | Who accepts, and the route to live |
+| [OpenSpec](https://github.com/Fission-AI/OpenSpec) | Light change specs, shareable across repositories | Agreed requirements | Review by risk, release and operation |
+| [BMAD](https://github.com/bmad-code-org/BMAD-METHOD) | Agile roles, from idea to working software | Roles, planning, review | Accountable people behind the roles |
+| [GSD Core](https://github.com/open-gsd/gsd-core) | Fresh context through a phased build loop | Plan, verify, ship | Shared decisions and status across a team |
+| [gstack](https://github.com/garrytan/gstack) | Plan, review and open a pull request | Evidence tied to the exact code | One contract across a team and its hosts |
+
+**What we can show:** a script refuses a review of anything but the exact change, and
+0.9.1 passed the repository's own checks and an independent review. **What we can't yet:** that a team delivers
+faster or better with it. That trial is [Milestone 3](docs/ROADMAP.md). gstack is ahead of us
+there: it publishes its results, losses included. Focus areas come from each project's own
+repository, read on 25 December 2026. [Longer comparison](#how-it-compares).
+
+## The longer journey
+
 DevEx Charter is one step on a longer journey: building an agentic enterprise from the
 bottom up. It starts where the work is done, with one owner or one team and the way they
 plan, build, prove and release, and gives them the means to deliver value outcomes at pace
@@ -457,7 +481,7 @@ each description is the project's own.
 | [github/spec-kit](https://github.com/github/spec-kit) | 151k | "Toolkit to help you get started with SDD or any other process!" |
 | [ruvnet/ruflo](https://github.com/ruvnet/ruflo) | 82k | "Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems." |
 | [Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec) | 75k | "Spec-driven development (SDD) for AI coding assistants." |
-| [gsd-build/get-shit-done](https://github.com/gsd-build/get-shit-done) | 64k | "A light-weight and powerful meta-prompting, context engineering and spec-driven development system for Claude Code by TÂCHES." |
+| [gsd-build/get-shit-done](https://github.com/gsd-build/get-shit-done), now [GSD Core](https://github.com/open-gsd/gsd-core) | 64k | "A light-weight and powerful meta-prompting, context engineering and spec-driven development system for Claude Code by TÂCHES." |
 | [bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) | 56k | "Breakthrough Method for Agile Ai Driven Development" |
 | [wshobson/agents](https://github.com/wshobson/agents) | 43k | "Plugins, agents, skills, and commands for Claude Code, Codex CLI, Cursor, OpenCode" and other hosts |
 | [eyaltoledano/claude-task-master](https://github.com/eyaltoledano/claude-task-master) | 28k | "An AI-powered task-management system you can drop into Cursor, Lovable, Windsurf, Roo, and others." |
@@ -471,7 +495,7 @@ allowed and what counts as proof.
 | --- | --- |
 | Named human authority | A roster of accountable roles; a lane halts until its owner answers |
 | Gates by risk | Risk tiers R0 to R3 set how much review a change needs |
-| Proof, not test counts | Evidence bound to the exact commit; independent review before merge |
+| Proof, not test counts | Independent review bound to the exact commit by a script; test evidence required, not yet bound by one |
 | One set of delivery records | Issues, `ROADMAP`, `STATUS` and `CHANGELOG`, each answering one question |
 | The route to live | Release readiness, promotion authority, rollback and observation |
 
@@ -791,8 +815,6 @@ These ideas were not written in isolation — they were forged while building, s
 
 ## My Thoughts on this Agentic Ways of Working
 
-- [The New Ways of Working: Leading with Agent-Powered Hybrid Teams](https://www.cognizant.com/uk/en/insights/blog/articles/the-new-ways-of-working-leading-with-agent-powered-hybrid-teams)
-  The published thesis behind this harness, with reflection on hybrid human-and-agent teams, the harness over the model, machine-readable contracts, and orchestration as the new core skill, and more
 - **Medium**: https://jaroslav-pantsjoha.medium.com  My GDE and Technical write-ups
   Typical subjects i cover:
 
@@ -808,7 +830,7 @@ Relevant posts will be cross-linked here as this harness evolves.
 
 ## About the author
 
-Created and maintained by **Jaroslav Pantsjoha** — Technical Director and Enterprise Agent Solution Architect, Google Developer Expert (Google Cloud), speaker, and consulting thought leader on AI systems and adoption. Prolific builder, learner, and the author of the **"Ways of Working and AI Adoption at the Enterprise"** series and two books:
+Created and maintained by **Jaroslav Pantsjoha**, Google Developer Expert (Google Cloud), speaker and author. Prolific builder, learner, and the author of the **"Ways of Working and AI Adoption at the Enterprise"** series and two books:
 
 - *Building the Agentic Enterprise on Google Cloud* (Packt) — a practical field guide to designing, deploying, and operating agentic AI systems.
 - *Mastering Multi-Agent Systems on Google Cloud* (AVA Publishing, Co-Author with Anupam Phoghat) — build, deploy, and operate production agentic AI with ADK, Vertex AI, and the complete GCP stack.

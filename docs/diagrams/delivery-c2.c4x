@@ -1,0 +1,17 @@
+%%{ c4: container }%%
+graph TB
+Person(team, "Team", "Owns intent and acceptance")
+System_Boundary(flow, "Project delivery environment") {
+Container(host, "Agent host", "Coding assistant", "Applies Charter skills to a ticket")
+Container(repo, "Project workspace", "Git", "Holds the declaration and candidate")
+Container(checks, "Local checks", "Python and project tests", "Validate records and test behaviour")
+Container(records, "Delivery records", "Markdown and receipts", "Link checks to a revision")
+}
+Person(reviewer, "Independent reviewer", "Checks scope and evidence")
+Person(owner, "Release owner", "Accepts risk or requests changes")
+team -->|Sets scope| host
+host -->|Prepares change| "Git" repo
+repo -->|Supplies inputs| "Files" checks
+checks -->|Team records results| "Markdown" records
+records -->|Supports assessment| reviewer
+reviewer -->|Recommends a decision| owner

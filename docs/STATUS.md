@@ -3,7 +3,13 @@
 ## Current release
 
 The [releases page](https://github.com/jpantsjoha/ai-native-developer-experience/releases)
-owns which version is published. As of 25 December 2026:
+owns which version is published. As of 29 December 2026:
+
+- **v0.9.2** covers the optional outcome check and [delivery journey](SOFTWARE-FACTORY.md).
+  Confirm publication on the releases page. Existing policies need no migration.
+- [v0.9.1](https://github.com/jpantsjoha/ai-native-developer-experience/releases/tag/v0.9.1)
+  shipped on 25 December in [PR 59](https://github.com/jpantsjoha/ai-native-developer-experience/pull/59).
+  It adds product maturity stages and delivery record templates, with setup and migration fixes.
 
 - **0.9.0** is `main` commit `bb27568`, merged on 12 December 2026 in
   [pull request 58](https://github.com/jpantsjoha/ai-native-developer-experience/pull/58) and
@@ -20,13 +26,6 @@ owns publication state; a version in a manifest alone is not publication. See th
 [source-release decision](../architecture/decisions/ADR-003-source-release.md) and the
 [CHANGELOG](../CHANGELOG.md).
 
-## Merged, not yet released
-
-- **0.9.1** is the patch release this tree prepares: the manifests read `0.9.1` and the
-  [CHANGELOG](../CHANGELOG.md) carries its section. It adds the product maturity stages, the
-  commit, pull request and release narrative templates, fixes to `foundations-check` and
-  the corrected Codex migration guidance. The `v0.9.1` tag and release page own its publication state.
-
 ## Active policy and recent decisions
 
 - **Control-scope freeze (30 November 2026; exemptions on 12 and 25 December 2026):** Policy,
@@ -38,6 +37,11 @@ owns publication state; a version in a manifest alone is not publication. See th
   [pull request 46](https://github.com/jpantsjoha/ai-native-developer-experience/pull/46)).
 
 ## In progress
+
+- **Delivery value.** The [worked example](DELIVERY-RECORDS.md#following-one-change)
+  describes the intended practice. The [opt-in pilot](../requirements/OUT-001.md)
+  now checks the declaration in this repository. The team workflow trial and
+  integrated Software Factory remain open. No productivity or customer impact claim follows.
 
 - **Design harness follow-ups:** `design-steward`, `literal_ratchet.py`, hook templates
   and existing-repo adoption flags landed in

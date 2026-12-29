@@ -1,18 +1,27 @@
 # Vision — Shared Delivery Practices for Human–AI Teams
 
-`devex-charter` can be installed for one project or made available across a user’s
-projects. Adoption establishes shared practices for planning, tickets, model choice,
-testing, review and the route to live, with authority and controls owned by each project.
+A team should be able to change its mind about a product based on evidence. The product
+owner names the user problem and decides whether the result merits more investment.
+The technical lead explains what changed and what the team verified. The release owner
+decides whether to expose the change to users. In a solo project one person may hold
+all three responsibilities. Independent review still needs a separate reviewer.
 
-`devex-charter` should make a mixed human–AI delivery team behave like one coherent
-delivery system. Human Product Owners and subject-matter experts retain authority over
-intent, priority, acceptance, architecture, risk, and external effects. AI planners and
-workers increase throughput inside those boundaries without fragmenting decisions,
-duplicating work, or spending unbounded time and tokens.
+The business case is less time reconstructing decisions, less rework after handoffs
+and earlier detection of work that fails to help users. We will measure those effects
+before claiming a gain. Teams can adopt Charter with their existing tickets, repositories
+and release tools. The [delivery record](DELIVERY-RECORDS.md#following-one-change) links
+those sources so that a change of tool does not erase the decision.
 
-The unit of delivery is not a prompt or an agent session. It is an accepted outcome
-contract that can be decomposed into owned, independently verifiable work and traced
-through implementation, review, release, observation, and learning.
+### Where automation belongs
+
+The Software Factory belongs within Charter as an optional execution capability.
+A deterministic check can compare revisions, inspect named results and report a mismatch.
+People decide whether the tests address the need, whether risk is acceptable and what to
+do after release. A dashboard such as DevDash may display the evidence. Neither a dashboard
+nor a personal knowledge system is required to use Charter.
+
+An accepted outcome gives the team a reason to start. Observation gives it a reason to
+continue, revise or stop. A discovery task may end with a documented decision to stop.
 
 The harness succeeds when it makes these behaviours routine:
 

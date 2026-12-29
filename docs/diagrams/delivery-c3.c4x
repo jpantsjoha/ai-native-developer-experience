@@ -1,0 +1,17 @@
+%%{ c4: component }%%
+graph TB
+Container_Ext(policy, "Project policy", "JSON", "Optional outcome declaration")
+Container_Boundary(gate, "Local delivery validator") {
+Component(load, "Gate.policy", "Python", "Rejects duplicate keys and unknown fields")
+Component(outcome, "Gate.check_outcome", "Python", "Checks required fields or a reasoned exemption")
+Component(records, "Gate.run", "Python", "Checks documents and linked records")
+Component(report, "Validation result", "CLI", "Reports findings and exit status")
+}
+Person(lead, "Delivery lead", "Resolves findings and requests separate tests")
+policy -->|Read offline| "JSON" load
+load -->|If outcome present| outcome
+load -->|If omitted| records
+outcome -->|Valid declaration| records
+outcome -->|Invalid declaration| report
+records -->|Returns findings| report
+report -->|Informs next step| lead

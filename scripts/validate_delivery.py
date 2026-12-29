@@ -9,6 +9,7 @@ See docs/DETERMINISTIC-GATES.md for the supported Markdown grammar and trust bou
 from __future__ import annotations
 
 import argparse
+from datetime import date
 import json
 import os
 from pathlib import Path
@@ -235,14 +236,45 @@ class Gate:
             self.fail("FILE", path, str(exc))
             return None
 
+    @staticmethod
+    def check_outcome(value: object) -> None:
+        """Check the optional OUT-001 declaration without dereferencing sources."""
+        def known(item: object) -> bool:
+            return isinstance(item, str) and item.strip().casefold() not in {"", "none", "unknown"}
+
+        if not isinstance(value, dict) or not known(value.get("owner")):
+            raise ValueError("OUT-001 requires an owner")
+        if value.get("mode") == "none":
+            if set(value) != {"mode", "owner", "reason"} or not known(value.get("reason")):
+                raise ValueError("OUT-001 exemption requires only mode, owner and reason")
+            return
+        fields = {"owner", "user_action", "metric", "denominator", "target", "source", "window"}
+        if set(value) != fields | {"baseline", "guardrails", "decision_date"}:
+            raise ValueError("OUT-001 missing or extra fields, see requirements/OUT-001.md")
+        for field in sorted(fields):
+            if not known(value[field]):
+                raise ValueError(f"OUT-001 requires {field}")
+        if value["baseline"] != "unknown" and not known(value["baseline"]):
+            raise ValueError("OUT-001 requires a baseline or unknown")
+        guards = value["guardrails"]
+        if not isinstance(guards, list) or not guards or not all(map(known, guards)):
+            raise ValueError("OUT-001 requires guardrails")
+        day = value["decision_date"]
+        if not isinstance(day, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", day):
+            raise ValueError("OUT-001 requires decision_date as YYYY-MM-DD")
+        try:
+            date.fromisoformat(day)
+        except ValueError as exc:
+            raise ValueError("OUT-001 invalid decision_date") from exc
+
     def policy(self, relative: str) -> dict | None:
         """Load a closed, nonempty project inventory with no duplicate JSON keys."""
         path = self.path(relative, self.root)
         text = self.read(path) if path else None
         try:
             policy = json.loads(text or "", object_pairs_hook=unique_object)
-            if not isinstance(policy, dict) or set(policy) != {"version", "documents", "records"}:
-                raise ValueError("expected version, documents and records only")
+            if not isinstance(policy, dict) or set(policy) - {"outcome"} != {"version", "documents", "records"}:
+                raise ValueError("expected version, documents, records and optional outcome")
             if type(policy["version"]) is not int or policy["version"] != 1:
                 raise ValueError("version must be integer 1")
             for key in ("documents", "records"):
@@ -256,6 +288,8 @@ class Gate:
                 raise ValueError("documents must name vision, roadmap, status and changelog")
             if not policy["records"].keys() <= STATES.keys():
                 raise ValueError("unknown record kind")
+            if "outcome" in policy:
+                self.check_outcome(policy["outcome"])
             return policy
         except (ValueError, TypeError) as exc:
             self.fail("POLICY", relative, str(exc))

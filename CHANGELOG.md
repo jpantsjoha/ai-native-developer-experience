@@ -10,6 +10,22 @@ packaging version (originally `join-the-team`, now DevEx Charter) declared in th
 
 ## [Unreleased]
 
+## [0.9.2](https://github.com/jpantsjoha/ai-native-developer-experience/releases/tag/v0.9.2) — 2026-12-29
+
+This opt-in pilot leaves the full delivery trial for v0.10.0.
+
+### Added
+
+- Optional [outcome contract](requirements/OUT-001.md) for release decisions. Existing policies remain valid.
+
+### Changed
+
+- Explained how a team decides what to build, verifies a change and observes its
+  effects. Added a [worked example](docs/DELIVERY-RECORDS.md#following-one-change)
+  and separated the Charter trial from a possible later Software Factory trial.
+  Added [three C4X views and pilot findings](docs/SOFTWARE-FACTORY.md).
+  No new automatic checks, agent runner or installation changes.
+
 ## [0.9.1](https://github.com/jpantsjoha/ai-native-developer-experience/releases/tag/v0.9.1) — 2026-12-25
 
 A patch number although it adds guidance: `v0.10.0` is reserved for the delivery-value trial

@@ -1,5 +1,17 @@
 {
   "version": 1,
+  "outcome": {
+    "owner": "DevEx Charter maintainer",
+    "user_action": "Open the primary evidence for a release handover",
+    "metric": "Correct primary documents opened automatically",
+    "denominator": "Five evidence roles per project across four pinned projects",
+    "baseline": "unknown",
+    "target": "More correct reads than default discovery across 20 roles",
+    "source": "Paired local reader receipts against preselected primary paths",
+    "window": "One paired replay on 29 December 2026",
+    "guardrails": ["No project loses coverage", "No wrong primary selection"],
+    "decision_date": "2026-12-29"
+  },
   "documents": {
     "vision": "docs/VISION.md",
     "roadmap": "docs/ROADMAP.md",

@@ -14,28 +14,46 @@ The AI-native developer experience harness.
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-conformant-blue)](https://agentskills.io/specification)
 [![Listed on ClaudePluginHub](https://www.claudepluginhub.com/badge/jpantsjoha-devex-charter)](https://www.claudepluginhub.com/plugins/jpantsjoha-devex-charter?ref=badge)
 
-**Shared ways of working for you, your team and your AI agents — from a new idea to a
-change running live.**
+**DevEx Charter gives people and AI agents a shared way to decide what to build, verify the work with deterministic checks and use evidence from each release to improve the next.**
 
-DevEx Charter is one step on a longer journey: building an agentic enterprise from the
-bottom up. It starts where the work is done, with one owner or one team and the way they
-plan, build, prove and release, and gives them the means to deliver value outcomes at pace
-and scale. There are [two ways to adopt it](#two-adoption-modes): solo, where one owner
-directs the whole AI team, and team, where a named lead is accountable for each domain.
-The workflow, gates and records are the same in both. For the story behind why I built
-this — PDLC over SDLC, the management problem, and where it has been tested — read
-[ABOUT.md](ABOUT.md) or visit [jpantsjoha.com](https://jpantsjoha.com).
+DevEx Charter connects a user need to a ticket, an accountable person, the checks on a
+specific change and a decision after release. When an agent hands work to a colleague,
+that colleague can see what was agreed, what passed and what still needs a decision.
+[One owner or a whole team](#two-adoption-modes) can use the same approach with their
+existing tools. The project decides who can spend, merge and release.
 
-`devex-charter` brings planning, delivery and ticket management, model selection,
-testing, independent review and release practices into one reusable plugin. Install it
-for a project or across your own projects, then give each project a shared operating
-contract: what you are building, who owns the decisions, how work is tracked and what
-must pass before delivery.
+| Question | What the team does | Evidence in a practice app |
+| --- | --- | --- |
+| Are we building the right thing? | Ask who struggles and what they need to do. Agree a small test of the idea. | A learner who signs in again should resume at the last saved question. |
+| Are we building it right? | Run the agreed checks and independently review the same revision. | A test restores the right question and refuses access to another learner’s session. |
+| What should change in the next release? | Use the [optional outcome contract](requirements/OUT-001.md) to compare the observed result with the baseline and decide what to change. | Of returning learners with a saved session, how many resumed successfully within seven days? |
 
-The aim is reliable delivery with less repeated setup, lost context and avoidable
-rework. The plugin supplies skills, templates and executable checks; your project
-supplies its goals, people, tools and authority. Installation makes those capabilities
-available. Adoption makes them part of how the team works.
+The example is illustrative. A passing test can establish that a particular case worked.
+It cannot establish how many learners benefited. [Follow the example through delivery](docs/DELIVERY-RECORDS.md#following-one-change).
+
+### The Software Factory workflow
+
+**Build the right thing. Build it right.** Agree the user action before coding.
+Run repeatable checks against a specific revision, ask an independent reviewer
+to challenge it and let the release owner decide. Use the next observation to
+choose what to change.
+
+![Delivery from product intent to the running product and back](docs/diagrams/delivery-c1.svg)
+
+[Follow one change through C1, C2 and C3](docs/SOFTWARE-FACTORY.md) to see who
+decides, where evidence comes from and what the local check can reject.
+
+Run `make planning` here to check delivery records. The optional
+[OUT-001 declaration](requirements/OUT-001.md) catches missing measurement
+fields before a team relies on the plan. Existing projects keep their current
+gates. Teams coordinate the steps today. An integrated runner remains experimental.
+
+[See the two pilot comparisons](docs/SOFTWARE-FACTORY.md#what-we-measured).
+Workflow paths helped find six more documents. A checklist added time when
+reviewers already had the evidence.
+
+Install the plugin once, then adopt the practices project by project.
+[ABOUT.md](ABOUT.md) explains the product delivery lifecycle and the role of human judgement.
 
 | From intent to live | What the harness provides |
 | --- | --- |

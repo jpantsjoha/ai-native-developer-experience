@@ -1,0 +1,12 @@
+%%{ c4: context }%%
+graph TB
+Person(owner, "Product owner", "Defines the user action and target")
+System(charter, "DevEx Charter", "Shared delivery rules for people and AI agents")
+System_Ext(repo, "Project repository", "Ticket, candidate and test evidence")
+Person(operator, "Release owner", "Decides whether to release")
+System_Ext(product, "Running product", "Records eligible actions and outcomes")
+owner -->|Agrees intent| charter
+charter -->|Guides work on a revision| repo
+repo -->|Supplies review evidence| operator
+operator -->|Authorises a release| product
+product -->|Informs the next decision| owner

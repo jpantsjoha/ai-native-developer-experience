@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 607.65 1346" role="img">
+  <rect x="0" y="0" width="607.65" height="1346" fill="#FFFFFF" />
+
+      <defs>
+        <filter id="drop-shadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+          <feOffset in="blur" dx="3" dy="3" result="offsetBlur"/>
+          <feComponentTransfer>
+            <feFuncA type="linear" slope="0.3"/>
+          </feComponentTransfer>
+          <feMerge>
+            <feMergeNode/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <marker id="c4x-arrow-uses" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L10,3.5 L0,7 z" fill="#444444" fill-opacity="1" />
+        </marker>
+        <marker id="c4x-arrow-async" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L10,3.5 L0,7 z" fill="#444444" fill-opacity="1" />
+        </marker>
+        <marker id="c4x-arrow-sync" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L10,3.5 L0,7 z" fill="#444444" fill-opacity="1" />
+        </marker>
+      </defs>
+
+  <g class="diagram-content" transform="translate(0, 0)">
+    <g class="boundaries">
+<g class="boundary" data-id="local-delivery-validator-boundary-0" data-label-position="bottom-left" data-label-reserve="48" data-label-min-width="176">
+    <rect x="0.00" y="250.00" width="557.65" height="828.00"
+          rx="8" ry="8"
+          fill="none"
+          stroke="#1168BD"
+          stroke-width="1"
+          opacity="1" />
+    <text x="10.00" y="1052.00"
+          fill="#1168BD"
+          font-size="14"
+          font-family="Arial, sans-serif"
+          font-weight="bold">Local delivery validator</text>
+    <text class="boundary-type" x="10.00" y="1068.00"
+          fill="#1168BD"
+          font-size="12"
+          font-family="Arial, sans-serif">[Container]</text>
+  </g>
+    </g>
+    <g class="nodes">
+<g class="node" data-id="load" data-type-label="Component" >
+    <rect x="158.50" y="310.00" width="220.00" height="120.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="268.50" y="354.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Gate.policy</text>
+    <text data-field="technology" x="268.50" y="370.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Component: Python]</text>
+    <text data-field="description" x="268.50" y="386.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif"><tspan x="268.50" y="386.00">Rejects duplicate keys and unknown</tspan><tspan x="268.50" y="402.00">fields</tspan></text>
+  </g>
+<g class="node" data-id="outcome" data-type-label="Component" >
+    <rect x="40.00" y="510.00" width="220.00" height="120.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="150.00" y="554.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Gate.check_outcome</text>
+    <text data-field="technology" x="150.00" y="570.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Component: Python]</text>
+    <text data-field="description" x="150.00" y="586.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif"><tspan x="150.00" y="586.00">Checks required fields or a reasoned</tspan><tspan x="150.00" y="602.00">exemption</tspan></text>
+  </g>
+<g class="node" data-id="records" data-type-label="Component" >
+    <rect x="297.65" y="710.00" width="220.00" height="120.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="407.65" y="762.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Gate.run</text>
+    <text data-field="technology" x="407.65" y="778.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Component: Python]</text>
+    <text data-field="description" x="407.65" y="794.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Checks documents and linked records</text>
+  </g>
+<g class="node" data-id="report" data-type-label="Component" >
+    <rect x="168.50" y="910.00" width="220.00" height="120.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="278.50" y="962.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Validation result</text>
+    <text data-field="technology" x="278.50" y="978.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Component: CLI]</text>
+    <text data-field="description" x="278.50" y="994.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Reports findings and exit status</text>
+  </g>
+<g class="node" data-id="policy" data-type-label="Container" >
+    <rect x="153.50" y="40.00" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#BF101D" stroke-width="2" />
+<text data-field="label" x="273.50" y="97.00" fill="#BF101D" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Project policy</text>
+    <text data-field="technology" x="273.50" y="113.00" fill="#BF101D" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: JSON]</text>
+    <text data-field="description" x="273.50" y="129.00" fill="#BF101D" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Optional outcome declaration</text>
+  </g>
+<g class="node" data-id="lead" data-shape="person" data-type-label="Person" >
+    <rect x="173.50" y="1193.91" width="200.00" height="102.09" rx="36.00" ry="36.00" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
+    <circle cx="273.50" cy="1166.52" r="36.52" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
+<text data-field="label" x="273.50" y="1228.95" fill="#297E06" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Delivery lead</text>
+    <text data-field="technology" x="273.50" y="1244.95" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Person]</text>
+    <text data-field="description" x="273.50" y="1260.95" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif"><tspan x="273.50" y="1260.95">Resolves findings and</tspan><tspan x="273.50" y="1276.95">requests separate tests</tspan></text>
+  </g>
+    </g>
+    <g class="edges">
+<g class="edge" data-id="rel-0">
+    <path class="edge-hit-area" d="M273.50,170.00 L268.50,310.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M273.50,170.00 L268.50,310.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="271.00" y="230.50" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Read offline</text>
+    <text data-field="relationship-technology" x="271.00" y="243.50" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="11" font-style="italic" font-family="Arial, sans-serif">[JSON]</text>
+  </g>
+<g class="edge" data-id="rel-1">
+    <path class="edge-hit-area" d="M268.50,430.00 L150.00,510.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M268.50,430.00 L150.00,510.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="209.25" y="464.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">If outcome present</text>
+  </g>
+<g class="edge" data-id="rel-2">
+    <path class="edge-hit-area" d="M268.50,430.00 L407.65,710.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M268.50,430.00 L407.65,710.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="338.07" y="564.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">If omitted</text>
+  </g>
+<g class="edge" data-id="rel-3">
+    <path class="edge-hit-area" d="M150.00,630.00 L407.65,710.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M150.00,630.00 L407.65,710.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="278.82" y="664.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Valid declaration</text>
+  </g>
+<g class="edge" data-id="rel-4">
+    <path class="edge-hit-area" d="M150.00,630.00 L278.50,910.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M150.00,630.00 L278.50,910.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="214.25" y="764.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Invalid declaration</text>
+  </g>
+<g class="edge" data-id="rel-5">
+    <path class="edge-hit-area" d="M407.65,830.00 L278.50,910.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M407.65,830.00 L278.50,910.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="343.07" y="864.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Returns findings</text>
+  </g>
+<g class="edge" data-id="rel-6">
+    <path class="edge-hit-area" d="M278.50,1030.00 L273.50,1130.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M278.50,1030.00 L273.50,1130.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="276.00" y="1074.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Informs next step</text>
+  </g>
+    </g>
+  </g>
+</svg>

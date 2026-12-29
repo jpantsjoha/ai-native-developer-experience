@@ -234,3 +234,28 @@ closed tickets; unverified states are explicitly pending verification under open
 work. A tag, merged PR or successful build alone does not establish delivery.
 Never move a published tag to correct wording: correct the release page and record
 the correction. Existing authority, independent review and release gates still apply.
+
+## Following one change
+
+Use the team's existing records. Link each fact to the place that owns it. The example
+below uses the [accepted opt-in outcome contract](../requirements/OUT-001.md).
+
+1. **Agree the need.** In the ticket, name the learner who loses their place. Define
+   success as returning to the saved question. Record the decision owner, baseline,
+   target, eligible population, observation window and source. Keep sign-in failures
+   as a guardrail. If there is no baseline, collect one before claiming improvement.
+2. **Check the change.** Link the requirement to the ticket and change. Record the
+   tested revision, environment, named test results and independent verdict. If the
+   implementation changes, identify which checks and review must run again.
+3. **Confirm availability.** Link a deployment receipt to the artifact, environment
+   and time. Preserve rollback instructions. A published version alone leaves the
+   running version unknown.
+4. **Decide what follows.** Compare the seven-day resume rate with the agreed baseline
+   for comparable cohorts. Record the sample size, sign-in failures and any competing
+   explanations. If observation is unavailable, name the owner and next check date.
+   If the rate worsens, investigate before expanding. Record the decision in status.
+
+For example, one requirement may span several tickets. Link it once to their milestone
+and follow the links to the changes. Teams can keep requirements in an authorised
+external tracker. Preserve the source reference and access limits. Avoid copying the
+same checklist into every document.
